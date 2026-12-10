@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sans-auto-calibrate"
+version = "0.1.0"
+description = "Automated ISIS SANS calibration, auto-masking, and TOML writer with IPC trigger server and interactive PyQt GUI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "h5py",
+    "qtpy",
+]
+
+[project.scripts]
+sans-auto-calibrate = "sans_auto_calibrate.gui.main_window:main"
+
+[tool.setuptools.packages.find]
+include = ["sans_auto_calibrate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
