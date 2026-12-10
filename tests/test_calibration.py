@@ -102,3 +102,50 @@ def test_mock_calibration_pipeline_sasview(tmp_path):
     assert res.output_toml is not None
     assert "fit_plot" in res.artifacts["step_files"]
     assert "fit_curve" in res.artifacts["step_files"]
+
+
+def test_wavelength_slices_and_anisotropic_sectors(tmp_path):
+    """Verify generation of 2A wavelength slices and 4 anisotropic sectors (20 deg every 90 deg)."""
+    from sans_auto_calibrate.calibration.common import make_wavelength_slices, make_anisotropic_sectors
+    from pathlib import Path
+
+    # Verify helper generation
+    slices = make_wavelength_slices(4.3, 16.5, step=2.0)
+    assert len(slices) == 7
+    assert slices[0] == (4.3, 6.3)
+    assert slices[1] == (6.3, 8.3)
+    assert slices[-1] == (16.3, 16.5)
+
+    sectors = make_anisotropic_sectors(opening_angle=20.0, step_angle=90.0, num_sectors=4)
+    assert len(sectors) == 4
+    assert sectors[0]["center"] == 0.0 and sectors[0]["phi_min"] == -10.0 and sectors[0]["phi_max"] == 10.0
+    assert sectors[1]["center"] == 90.0 and sectors[1]["phi_min"] == 80.0 and sectors[1]["phi_max"] == 100.0
+    assert sectors[2]["center"] == 180.0 and sectors[2]["phi_min"] == 170.0 and sectors[2]["phi_max"] == 190.0
+    assert sectors[3]["center"] == 270.0 and sectors[3]["phi_min"] == 260.0 and sectors[3]["phi_max"] == 280.0
+
+    # Run mock calibration with both enabled
+    settings = AppSettings(output_dir=str(tmp_path))
+    req = CalibrationRequest(
+        sample_run="55946",
+        instrument="ZOOM",
+        enable_wavelength_slices=True,
+        enable_anisotropic_sectors=True,
+    )
+    res = run_mock_calibration(req, settings, log=lambda m: None)
+
+    assert res.status == "completed"
+    wav_files = res.artifacts.get("wavelength_slices", [])
+    assert len(wav_files) == 7
+    for f in wav_files:
+        assert Path(f).exists()
+
+    sec_files = res.artifacts.get("anisotropic_sectors", [])
+    assert len(sec_files) == 4
+    for f in sec_files:
+        assert Path(f).exists()
+
+    # Verify PNG inspection plots
+    assert "wavelength_slices_plot" in res.artifacts["step_files"]
+    assert Path(res.artifacts["step_files"]["wavelength_slices_plot"]).exists()
+    assert "anisotropic_sectors_plot" in res.artifacts["step_files"]
+    assert Path(res.artifacts["step_files"]["anisotropic_sectors_plot"]).exists()

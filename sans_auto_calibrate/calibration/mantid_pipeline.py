@@ -9,6 +9,8 @@ import numpy as np
 
 from sans_auto_calibrate.calibration.common import (
     ResolvedCalibParams,
+    make_anisotropic_sectors,
+    make_wavelength_slices,
     resolve_calib_params,
     run_output_dir,
     sample_run_token,
@@ -27,9 +29,11 @@ from sans_auto_calibrate.config import AppSettings
 from sans_auto_calibrate.io.nxcansas import save_transmission_ascii
 from sans_auto_calibrate.io.toml_writer import create_default_sans_toml, dump_toml, load_toml, update_sans_toml
 from sans_auto_calibrate.models import CalibrationRequest, CalibrationResult
-
-
-from sans_auto_calibrate.calibration.plotting import plot_polymer_fit
+from sans_auto_calibrate.calibration.plotting import (
+    plot_anisotropic_sectors,
+    plot_polymer_fit,
+    plot_wavelength_slices,
+)
 
 def _import_mantid():
     try:
@@ -260,7 +264,7 @@ def run_mantid_calibration(
     run_tok = sample_run_token(request.sample_run)
     prefix = sanitize_stem(request.output_prefix or f"{params.instrument}_{run_tok}_cal")
 
-    ConfigService, Fit, Load, _, _, _, mtd, ici = _import_mantid()
+    ConfigService, Fit, Load, SaveNXcanSAS, SaveNexus, Scale, mtd, ici = _import_mantid()
     search_dirs = settings.mantid_search_dirs_string()
     if search_dirs:
         ConfigService.setDataSearchDirs(search_dirs)
@@ -649,6 +653,109 @@ def run_mantid_calibration(
     output_files.extend(final_files)
     if final_files:
         artifacts["step_files"]["final_1d"] = final_files[0]
+
+    # Step 6: 2Å Wavelength Slices across the used wavelength band
+    wavelength_slice_files: List[str] = []
+    if params.enable_wavelength_slices and params.wav_min is not None and params.wav_max is not None:
+        log(
+            f"Generating {params.wavelength_slice_step:g}Å wavelength slices "
+            f"over [{params.wav_min}, {params.wav_max}] Å..."
+        )
+        slices = make_wavelength_slices(params.wav_min, params.wav_max, step=params.wavelength_slice_step)
+        slice_plot_data: List[Dict[str, Any]] = []
+
+        for wmin, wmax in slices:
+            try:
+                ws_slice_ret = ici.WavRangeReduction(wmin, wmax, ici.DefaultTrans)
+                slice_ws_name = _find_reduced_ws(mtd, request.sample_run, ws_slice_ret)
+                stem_slice = f"{prefix}_wav_{wmin:g}_to_{wmax:g}A"
+                if settings.save_nxcansas:
+                    h5_slice = out_dir / f"{stem_slice}.h5"
+                    SaveNXcanSAS(InputWorkspace=mtd[slice_ws_name], Filename=str(h5_slice))
+                    wavelength_slice_files.append(str(h5_slice))
+                    output_files.append(str(h5_slice))
+
+                ws_obj = mtd[slice_ws_name]
+                qx = np.asarray(ws_obj.readX(0), dtype=np.float64)
+                if len(qx) == len(ws_obj.readY(0)) + 1:
+                    qx = 0.5 * (qx[:-1] + qx[1:])
+                slice_plot_data.append({
+                    "wmin": wmin,
+                    "wmax": wmax,
+                    "label": f"{wmin:g} - {wmax:g} Å",
+                    "q": qx,
+                    "y": np.asarray(ws_obj.readY(0), dtype=np.float64),
+                    "e": np.asarray(ws_obj.readE(0), dtype=np.float64),
+                })
+            except Exception as exc:
+                log(f"Wavelength slice {wmin}-{wmax}Å failed: {exc}")
+
+        if settings.save_png_artifacts and slice_plot_data:
+            wav_png = out_dir / f"{prefix}_wavelength_slices.png"
+            plot_wavelength_slices(
+                slice_plot_data,
+                wav_png,
+                title=f"{params.instrument} {request.sample_run} 2Å Wavelength Slices",
+            )
+            output_files.append(str(wav_png))
+            artifacts["step_files"]["wavelength_slices_plot"] = str(wav_png)
+
+        artifacts["wavelength_slices"] = wavelength_slice_files
+
+    # Step 7: 4 Anisotropic Sectors (20° opening every 90°, no mirrored sectors)
+    anisotropic_sector_files: List[str] = []
+    if params.enable_anisotropic_sectors:
+        log("Generating 4 anisotropic sectors (20° opening every 90°, no mirror)...")
+        sectors = make_anisotropic_sectors(
+            opening_angle=params.sector_opening_angle,
+            step_angle=params.sector_step_angle,
+            start_angle=0.0,
+            num_sectors=4,
+        )
+        sector_plot_data: List[Dict[str, Any]] = []
+
+        for sec in sectors:
+            try:
+                ici.SetPhiLimit(sec["phi_min"], sec["phi_max"], use_mirror=False)
+                ws_sec_ret = ici.WavRangeReduction(params.wav_min, params.wav_max, ici.DefaultTrans)
+                sec_ws_name = _find_reduced_ws(mtd, request.sample_run, ws_sec_ret)
+                stem_sec = f"{prefix}_{sec['stem_suffix']}"
+                if settings.save_nxcansas:
+                    h5_sec = out_dir / f"{stem_sec}.h5"
+                    SaveNXcanSAS(InputWorkspace=mtd[sec_ws_name], Filename=str(h5_sec))
+                    anisotropic_sector_files.append(str(h5_sec))
+                    output_files.append(str(h5_sec))
+
+                ws_obj = mtd[sec_ws_name]
+                qx = np.asarray(ws_obj.readX(0), dtype=np.float64)
+                if len(qx) == len(ws_obj.readY(0)) + 1:
+                    qx = 0.5 * (qx[:-1] + qx[1:])
+                sector_plot_data.append({
+                    "center": sec["center"],
+                    "label": sec["label"],
+                    "q": qx,
+                    "y": np.asarray(ws_obj.readY(0), dtype=np.float64),
+                    "e": np.asarray(ws_obj.readE(0), dtype=np.float64),
+                })
+            except Exception as exc:
+                log(f"Anisotropic sector {sec['label']} failed: {exc}")
+            finally:
+                try:
+                    ici.SetPhiLimit(-180.0, 180.0, use_mirror=False)
+                except Exception:
+                    pass
+
+        if settings.save_png_artifacts and sector_plot_data:
+            sec_png = out_dir / f"{prefix}_anisotropic_sectors.png"
+            plot_anisotropic_sectors(
+                sector_plot_data,
+                sec_png,
+                title=f"{params.instrument} {request.sample_run} Anisotropic Sectors (20° every 90°)",
+            )
+            output_files.append(str(sec_png))
+            artifacts["step_files"]["anisotropic_sectors_plot"] = str(sec_png)
+
+        artifacts["anisotropic_sectors"] = anisotropic_sector_files
 
     summary = {
         "job_id": request.job_id,

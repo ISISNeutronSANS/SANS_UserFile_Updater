@@ -81,6 +81,11 @@ class ResolvedCalibParams:
     enable_beam_centre: bool
     enable_scale_fit: bool
     enable_metadata_extraction: bool
+    enable_wavelength_slices: bool
+    enable_anisotropic_sectors: bool
+    wavelength_slice_step: float
+    sector_opening_angle: float
+    sector_step_angle: float
 
 
 def resolve_calib_params(request: CalibrationRequest, settings: AppSettings) -> ResolvedCalibParams:
@@ -169,7 +174,66 @@ def resolve_calib_params(request: CalibrationRequest, settings: AppSettings) -> 
         enable_beam_centre=bool(enable_beam_centre),
         enable_scale_fit=bool(enable_scale_fit),
         enable_metadata_extraction=bool(enable_metadata_extraction),
+        enable_wavelength_slices=bool(
+            request.enable_wavelength_slices
+            if request.enable_wavelength_slices is not None
+            else settings.enable_wavelength_slices
+        ),
+        enable_anisotropic_sectors=bool(
+            request.enable_anisotropic_sectors
+            if request.enable_anisotropic_sectors is not None
+            else settings.enable_anisotropic_sectors
+        ),
+        wavelength_slice_step=float(
+            _pick(request.wavelength_slice_step, settings.wavelength_slice_step, 2.0)
+        ),
+        sector_opening_angle=float(
+            _pick(request.sector_opening_angle, settings.sector_opening_angle, 20.0)
+        ),
+        sector_step_angle=float(
+            _pick(request.sector_step_angle, settings.sector_step_angle, 90.0)
+        ),
     )
+
+
+def make_wavelength_slices(
+    wav_min: float,
+    wav_max: float,
+    step: float = 2.0,
+) -> List[Tuple[float, float]]:
+    """Generate 2A (or custom step) wavelength slices across the used wavelength band."""
+    slices: List[Tuple[float, float]] = []
+    w = float(wav_min)
+    w_end = float(wav_max)
+    while w < w_end - 1e-4:
+        w_next = min(w + step, w_end)
+        slices.append((round(w, 2), round(w_next, 2)))
+        w = w_next
+    return slices
+
+
+def make_anisotropic_sectors(
+    opening_angle: float = 20.0,
+    step_angle: float = 90.0,
+    start_angle: float = 0.0,
+    num_sectors: int = 4,
+) -> List[Dict[str, Any]]:
+    """Generate 4 sectors with 20 deg opening every 90 deg (no mirrored sectors)."""
+    half_opening = opening_angle / 2.0
+    sectors = []
+    for i in range(num_sectors):
+        center = start_angle + i * step_angle
+        phi_min = center - half_opening
+        phi_max = center + half_opening
+        sectors.append({
+            "center": center,
+            "phi_min": phi_min,
+            "phi_max": phi_max,
+            "opening": opening_angle,
+            "label": f"Sector {center:g}° (phi [{phi_min:g}°, {phi_max:g}°])",
+            "stem_suffix": f"phi_{center:g}deg_{opening_angle:g}deg",
+        })
+    return sectors
 
 
 def save_fit_curve_ascii(

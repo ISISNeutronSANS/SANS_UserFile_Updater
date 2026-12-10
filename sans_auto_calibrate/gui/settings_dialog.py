@@ -136,6 +136,14 @@ class SettingsDialog(QDialog):
         extra_save_row.addStretch(1)
         mantid_form.addRow("Additional Outputs:", extra_save_row)
 
+        self.enable_wav_slices_check = QCheckBox("Generate 2Å Wavelength Slices")
+        self.enable_aniso_sectors_check = QCheckBox("Generate 4 Anisotropic Sectors (20° every 90°)")
+        diag_row = QHBoxLayout()
+        diag_row.addWidget(self.enable_wav_slices_check)
+        diag_row.addWidget(self.enable_aniso_sectors_check)
+        diag_row.addStretch(1)
+        mantid_form.addRow("Diagnostic Slices & Sectors:", diag_row)
+
         self.conda_env_edit = QLineEdit()
         mantid_form.addRow("Mantid Conda Environment:", self.conda_env_edit)
 
@@ -254,6 +262,8 @@ class SettingsDialog(QDialog):
         self.save_nexus_check.setChecked(s.save_nexus)
         self.save_trans_check.setChecked(s.save_transmission)
         self.save_unsub_can_check.setChecked(s.save_unsubtracted_and_can)
+        self.enable_wav_slices_check.setChecked(s.enable_wavelength_slices)
+        self.enable_aniso_sectors_check.setChecked(s.enable_anisotropic_sectors)
         self.conda_env_edit.setText(s.conda_env)
         self.conda_exe_edit.setText(s.conda_executable)
         self.python_exe_edit.setText(s.python_executable)
@@ -294,6 +304,8 @@ class SettingsDialog(QDialog):
             save_nexus=self.save_nexus_check.isChecked(),
             save_transmission=self.save_trans_check.isChecked(),
             save_unsubtracted_and_can=self.save_unsub_can_check.isChecked(),
+            enable_wavelength_slices=self.enable_wav_slices_check.isChecked(),
+            enable_anisotropic_sectors=self.enable_aniso_sectors_check.isChecked(),
             custom_strategies_dir=self.custom_strategies_edit.text().strip(),
             conda_env=self.conda_env_edit.text().strip(),
             conda_executable=self.conda_exe_edit.text().strip() or "conda",

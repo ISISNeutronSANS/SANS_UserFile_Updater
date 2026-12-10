@@ -64,3 +64,86 @@ def plot_polymer_fit(
     
     plt.savefig(str(output_path), dpi=150)
     plt.close()
+
+
+def plot_wavelength_slices(
+    slice_data: List[Dict[str, Any]],
+    output_path: str | Path,
+    title: str = "Wavelength Slices (2Å)",
+) -> None:
+    """Generate a multi-curve plot comparing 2Å wavelength slices."""
+    plt.figure(figsize=(9, 6))
+    cmap = plt.get_cmap("turbo")
+    n = max(len(slice_data), 1)
+
+    for i, s in enumerate(slice_data):
+        color = cmap(i / max(n - 1, 1))
+        label = s.get("label", f"{s.get('wmin', 0):g}-{s.get('wmax', 0):g} Å")
+        q = np.asarray(s["q"], dtype=np.float64)
+        y = np.asarray(s["y"], dtype=np.float64)
+        e = np.asarray(s.get("e", np.zeros_like(y)), dtype=np.float64)
+        mask = (q > 0) & (y > 0) & np.isfinite(q) & np.isfinite(y)
+        if np.any(mask):
+            plt.errorbar(
+                q[mask],
+                y[mask],
+                yerr=e[mask] if np.any(e[mask] > 0) else None,
+                fmt=".-",
+                markersize=3,
+                linewidth=1.2,
+                color=color,
+                alpha=0.8,
+                label=label,
+            )
+
+    plt.xscale("log")
+    plt.yscale("log")
+    plt.xlabel(r"$Q \ (\AA^{-1})$")
+    plt.ylabel(r"$I(Q) \ (\mathrm{cm}^{-1})$")
+    plt.title(title)
+    plt.legend(loc="best", fontsize=8, ncol=2 if len(slice_data) > 4 else 1)
+    plt.grid(True, which="both", ls="--", alpha=0.5)
+    plt.tight_layout()
+    plt.savefig(str(output_path), dpi=150)
+    plt.close()
+
+
+def plot_anisotropic_sectors(
+    sector_data: List[Dict[str, Any]],
+    output_path: str | Path,
+    title: str = "Anisotropic Phi Sectors (20° opening every 90°)",
+) -> None:
+    """Generate a multi-curve plot comparing 4 phi sectors (no mirror) to check anisotropy."""
+    plt.figure(figsize=(9, 6))
+    colors = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"]
+
+    for i, s in enumerate(sector_data):
+        color = colors[i % len(colors)]
+        label = s.get("label", f"Sector {s.get('center', 0):g}°")
+        q = np.asarray(s["q"], dtype=np.float64)
+        y = np.asarray(s["y"], dtype=np.float64)
+        e = np.asarray(s.get("e", np.zeros_like(y)), dtype=np.float64)
+        mask = (q > 0) & (y > 0) & np.isfinite(q) & np.isfinite(y)
+        if np.any(mask):
+            plt.errorbar(
+                q[mask],
+                y[mask],
+                yerr=e[mask] if np.any(e[mask] > 0) else None,
+                fmt=".-",
+                markersize=3,
+                linewidth=1.3,
+                color=color,
+                alpha=0.85,
+                label=label,
+            )
+
+    plt.xscale("log")
+    plt.yscale("log")
+    plt.xlabel(r"$Q \ (\AA^{-1})$")
+    plt.ylabel(r"$I(Q) \ (\mathrm{cm}^{-1})$")
+    plt.title(title)
+    plt.legend(loc="best", fontsize=9)
+    plt.grid(True, which="both", ls="--", alpha=0.5)
+    plt.tight_layout()
+    plt.savefig(str(output_path), dpi=150)
+    plt.close()

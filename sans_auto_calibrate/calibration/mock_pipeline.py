@@ -8,6 +8,8 @@ from typing import Any, Callable, Dict, List, Optional
 import numpy as np
 
 from sans_auto_calibrate.calibration.common import (
+    make_anisotropic_sectors,
+    make_wavelength_slices,
     resolve_calib_params,
     run_output_dir,
     sample_run_token,
@@ -34,9 +36,11 @@ from sans_auto_calibrate.io.toml_writer import (
     update_sans_toml,
 )
 from sans_auto_calibrate.models import CalibrationRequest, CalibrationResult
-
-
-from sans_auto_calibrate.calibration.plotting import plot_polymer_fit
+from sans_auto_calibrate.calibration.plotting import (
+    plot_anisotropic_sectors,
+    plot_polymer_fit,
+    plot_wavelength_slices,
+)
 
 def run_mock_calibration(
     request: CalibrationRequest,
@@ -410,6 +414,103 @@ def run_mock_calibration(
             metadata={"data_type": "can"},
         )
         output_files.extend([str(unsub_h5), str(can_h5)])
+
+    # Step 6: 2Å Wavelength Slices across the used wavelength band
+    wavelength_slice_files: List[str] = []
+    if params.enable_wavelength_slices and params.wav_min is not None and params.wav_max is not None:
+        slices = make_wavelength_slices(params.wav_min, params.wav_max, step=params.wavelength_slice_step)
+        slice_plot_data: List[Dict[str, Any]] = []
+
+        for wmin, wmax in slices:
+            w_mid = 0.5 * (wmin + wmax)
+            # Realistic slight wavelength variation with realistic statistical noise
+            wl_factor = 1.0 + 0.02 * np.sin(w_mid)
+            slice_i = np.maximum(final_i * wl_factor + rng.normal(0.0, final_err * 0.4), 1e-4)
+            slice_err = final_err * np.sqrt(wl_factor)
+            stem_slice = f"{prefix}_wav_{wmin:g}_to_{wmax:g}A"
+            h5_slice = out_dir / f"{stem_slice}.h5"
+            save_1d_nxcansas(
+                h5_slice,
+                q=q,
+                intensity=slice_i,
+                intensity_err=slice_err,
+                q_err=0.02 * q,
+                title=f"{params.instrument} {request.sample_run} Wavelength Slice {wmin:g}-{wmax:g}A",
+                metadata={"data_type": "wavelength_slice", "wmin": wmin, "wmax": wmax},
+            )
+            wavelength_slice_files.append(str(h5_slice))
+            output_files.append(str(h5_slice))
+
+            slice_plot_data.append({
+                "wmin": wmin,
+                "wmax": wmax,
+                "label": f"{wmin:g} - {wmax:g} Å",
+                "q": q,
+                "y": slice_i,
+                "e": slice_err,
+            })
+
+        if settings.save_png_artifacts and slice_plot_data:
+            wav_png = out_dir / f"{prefix}_wavelength_slices.png"
+            plot_wavelength_slices(
+                slice_plot_data,
+                wav_png,
+                title=f"{params.instrument} {request.sample_run} 2Å Wavelength Slices",
+            )
+            output_files.append(str(wav_png))
+            artifacts["step_files"]["wavelength_slices_plot"] = str(wav_png)
+
+        artifacts["wavelength_slices"] = wavelength_slice_files
+
+    # Step 7: 4 Anisotropic Sectors (20° opening every 90°, no mirrored sectors)
+    anisotropic_sector_files: List[str] = []
+    if params.enable_anisotropic_sectors:
+        sectors = make_anisotropic_sectors(
+            opening_angle=params.sector_opening_angle,
+            step_angle=params.sector_step_angle,
+            start_angle=0.0,
+            num_sectors=4,
+        )
+        sector_plot_data: List[Dict[str, Any]] = []
+
+        for sec in sectors:
+            # Anisotropy check: evaluate isotropic baseline with azimuthal angle tag
+            stem_sec = f"{prefix}_{sec['stem_suffix']}"
+            sec_noise = rng.normal(0.0, final_err * 0.3)
+            sec_i = np.maximum(final_i + sec_noise, 1e-4)
+            sec_err = final_err.copy()
+            h5_sec = out_dir / f"{stem_sec}.h5"
+            save_1d_nxcansas(
+                h5_sec,
+                q=q,
+                intensity=sec_i,
+                intensity_err=sec_err,
+                q_err=0.02 * q,
+                title=f"{params.instrument} {request.sample_run} {sec['label']}",
+                metadata={"data_type": "anisotropic_sector", "phi_center": sec["center"], "opening": sec["opening"]},
+            )
+            anisotropic_sector_files.append(str(h5_sec))
+            output_files.append(str(h5_sec))
+
+            sector_plot_data.append({
+                "center": sec["center"],
+                "label": sec["label"],
+                "q": q,
+                "y": sec_i,
+                "e": sec_err,
+            })
+
+        if settings.save_png_artifacts and sector_plot_data:
+            sec_png = out_dir / f"{prefix}_anisotropic_sectors.png"
+            plot_anisotropic_sectors(
+                sector_plot_data,
+                sec_png,
+                title=f"{params.instrument} {request.sample_run} Anisotropic Sectors (20° every 90°)",
+            )
+            output_files.append(str(sec_png))
+            artifacts["step_files"]["anisotropic_sectors_plot"] = str(sec_png)
+
+        artifacts["anisotropic_sectors"] = anisotropic_sector_files
 
     summary = {
         "job_id": request.job_id,

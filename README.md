@@ -262,6 +262,22 @@ print("Output TOML:", result.output_toml)
 - Writes a validated Mantid V1 TOML file (`*_final.toml`).
 - Executes a final verification reduction using the newly created TOML, saving publication-ready NXcanSAS `.h5` files.
 
+### 6. Wavelength Slices & Scattering Anisotropy Verification (Final Step Diagnostics)
+- **2Å Wavelength Slices**:
+  - Automatically slices the active wavelength band ($[\lambda_{\min}, \lambda_{\max}]$) into consecutive 2Å intervals (e.g. $4.3-6.3\ \text{\AA}, 6.3-8.3\ \text{\AA}, \dots$).
+  - Evaluates reductions for each individual slice to verify wavelength overlap, multiple scattering consistency, and inelastic effects.
+  - Saves each slice as an independent NXcanSAS `.h5` (`*_wav_<min>_to_<max>A.h5`).
+  - Automatically renders an overlaid multi-slice diagnostic plot (`*_wavelength_slices.png`).
+- **4 Anisotropic Sectors (20° opening every 90°, no mirrored sectors)**:
+  - Generates 4 azimuthal sector reductions centered on the principal detector axes:
+    - Sector 0°: $\phi \in [-10^\circ, +10^\circ]$
+    - Sector 90°: $\phi \in [80^\circ, 100^\circ]$
+    - Sector 180°: $\phi \in [170^\circ, 190^\circ]$
+    - Sector 270°: $\phi \in [260^\circ, 280^\circ]$ (or $[-100^\circ, -80^\circ]$)
+  - Uses `ici.SetPhiLimit(phi_min, phi_max, use_mirror=False)` without mirroring to detect flow alignment, strain, or 2D detector asymmetries.
+  - Saves each sector as an independent NXcanSAS `.h5` (`*_phi_<center>deg_20deg.h5`).
+  - Automatically renders an overlaid 4-sector comparison plot (`*_anisotropic_sectors.png`).
+
 ---
 
 ## Configuration Settings (`settings.json`)
@@ -281,6 +297,11 @@ Key settings configurable via GUI (**File -> Settings...**) or JSON file:
 | `enable_beam_centre` | Whether to run `FindBeamCentre` | `true` |
 | `enable_scale_fit` | Whether to fit polymer standard and scale | `true` |
 | `fit_backend` | Fitting backend (`"mantid"`, `"sasview"`, or `"scipy"`) | `"mantid"` |
+| `enable_wavelength_slices` | Generate 2Å wavelength slices across band | `true` |
+| `enable_anisotropic_sectors` | Generate 4 anisotropic sectors (20° every 90°) | `true` |
+| `wavelength_slice_step` | Wavelength slice step size in Å | `2.0` |
+| `sector_opening_angle` | Sector opening width in degrees | `20.0` |
+| `sector_step_angle` | Angular spacing between sectors in degrees | `90.0` |
 | `save_png_artifacts` | Automatically export `.png` plots of fits | `true` |
 | `save_nxcansas` | Save outputs as NXcanSAS `.h5` | `true` |
 

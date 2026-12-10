@@ -233,6 +233,11 @@ class AppSettings:
     enable_beam_centre: bool = True
     enable_scale_fit: bool = True
     enable_metadata_extraction: bool = True
+    enable_wavelength_slices: bool = True
+    enable_anisotropic_sectors: bool = True
+    wavelength_slice_step: float = 2.0
+    sector_opening_angle: float = 20.0
+    sector_step_angle: float = 90.0
 
     # Output options
     save_nxcansas: bool = True

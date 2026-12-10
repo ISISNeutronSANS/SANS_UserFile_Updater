@@ -66,6 +66,13 @@ class CalibrationRequest:
     fit_module_name: Optional[str] = None
     fit_backend: Optional[str] = None  # "mantid", "sasview" / "sasmodels", or "scipy"
 
+    # Wavelength slice & anisotropic sector analysis
+    enable_wavelength_slices: Optional[bool] = None
+    enable_anisotropic_sectors: Optional[bool] = None
+    wavelength_slice_step: Optional[float] = None
+    sector_opening_angle: Optional[float] = None
+    sector_step_angle: Optional[float] = None
+
     # TOML overrides
     norm_monitor: Optional[str] = None
     trans_monitor: Optional[str] = None
