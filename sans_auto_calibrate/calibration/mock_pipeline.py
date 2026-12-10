@@ -18,6 +18,7 @@ from sans_auto_calibrate.calibration.common import (
 )
 from sans_auto_calibrate.calibration.masking import run_mock_auto_mask
 from sans_auto_calibrate.calibration.poly_gauss_coil import (
+    fit_poly_gauss_coil_sasview,
     fit_poly_gauss_coil_scipy,
     poly_gauss_coil_eval,
 )
@@ -215,29 +216,64 @@ def run_mock_calibration(
         output_files.append(str(bc_h5))
         artifacts["step_files"]["beamcentre_1d"] = str(bc_h5)
 
-    # Step 4: Polymer Standard Fit (polyGaussCoil via SciPy)
+    # Step 4: Polymer Standard Fit (polyGaussCoil via SasView or SciPy)
     scale_factor: Optional[float] = None
     rear_scale_after: Optional[float] = initial_rear_scale
     fit_params: Dict[str, Any] = {}
     if params.enable_scale_fit:
-        fit_res = fit_poly_gauss_coil_scipy(
-            q,
-            bc_i,
-            bc_err,
-            q1=params.q1,
-            q2=params.q2,
-            i0_init=params.i0_expected,
-            rg_init=params.rg,
-            mw_by_mn_init=params.mw_by_mn,
-            background_init=params.background,
-            ties=params.fit_ties,
-        )
+        backend_choice = (params.fit_backend or "mantid").lower()
+        if backend_choice in ("sasview", "sasmodels"):
+            try:
+                log(
+                    f"Fitting polymer standard using SasView / sasmodels (poly_gauss_coil) "
+                    f"in Q range [{params.q1}, {params.q2}] with i_zero={params.i0_expected}, "
+                    f"rg={params.rg}, polydispersity={params.mw_by_mn} fixed; fitting scale and background."
+                )
+                fit_res = fit_poly_gauss_coil_sasview(
+                    q,
+                    bc_i,
+                    bc_err,
+                    q1=params.q1,
+                    q2=params.q2,
+                    i0_expected=params.i0_expected,
+                    rg=params.rg,
+                    mw_by_mn=params.mw_by_mn,
+                    background_init=params.background,
+                )
+            except Exception as exc:
+                log(f"SasView fit failed ({exc}); falling back to SciPy fit.")
+                fit_res = fit_poly_gauss_coil_scipy(
+                    q,
+                    bc_i,
+                    bc_err,
+                    q1=params.q1,
+                    q2=params.q2,
+                    i0_init=params.i0_expected,
+                    rg_init=params.rg,
+                    mw_by_mn_init=params.mw_by_mn,
+                    background_init=params.background,
+                    ties=params.fit_ties,
+                )
+        else:
+            fit_res = fit_poly_gauss_coil_scipy(
+                q,
+                bc_i,
+                bc_err,
+                q1=params.q1,
+                q2=params.q2,
+                i0_init=params.i0_expected,
+                rg_init=params.rg,
+                mw_by_mn_init=params.mw_by_mn,
+                background_init=params.background,
+                ties=params.fit_ties,
+            )
+
         i0_fit = float(fit_res["I0"])
-        scale_factor = i0_fit / params.i0_expected
+        scale_factor = float(fit_res["scale_factor"])
         rear_scale_after = initial_rear_scale / scale_factor
         fit_params = {
             "I0_fit": i0_fit,
-            "I0_err": float(fit_res["I0_err"]),
+            "I0_err": float(fit_res.get("I0_err", 0.0)),
             "I0_expected": params.i0_expected,
             "Rg": float(fit_res["Rg"]),
             "Mw_by_Mn": float(fit_res["Mw_by_Mn"]),
@@ -248,10 +284,10 @@ def run_mock_calibration(
             "rear_scale_before": initial_rear_scale,
             "rear_scale_after": rear_scale_after,
             "chi2": float(fit_res["chi2"]),
-            "backend": "scipy",
+            "backend": str(fit_res.get("backend", "scipy")),
         }
         log(
-            f"Mock polyGaussCoil fit: I0_fit={i0_fit:.4f}, scale_factor={scale_factor:.5f}, "
+            f"Mock polyGaussCoil fit ({fit_params['backend']}): I0_fit={i0_fit:.4f}, scale_factor={scale_factor:.5f}, "
             f"rear_scale={rear_scale_after:.5f}"
         )
         fit_dat = out_dir / f"{prefix}_polymer_fit.dat"
@@ -268,9 +304,9 @@ def run_mock_calibration(
         if settings.save_png_artifacts:
             png_path = out_dir / f"{prefix}_polymer_fit.png"
             plot_polymer_fit(
-                mock_1d["q"],
-                mock_1d["y"],
-                mock_1d["e"],
+                q,
+                bc_i,
+                bc_err,
                 fit_res["q_fit"],
                 fit_res["y_fit_curve"],
                 metadata=fit_params,

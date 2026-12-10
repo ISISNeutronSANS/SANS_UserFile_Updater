@@ -18,7 +18,7 @@ class ReducerClient:
     Uses only the Python standard library so it works in any Python environment.
     """
 
-    def __init__(self, base_url: str = "http://127.0.0.1:8765", timeout: float = 30.0) -> None:
+    def __init__(self, base_url: str = "http://127.0.0.1:8766", timeout: float = 30.0) -> None:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 
@@ -69,11 +69,12 @@ class ReducerClient:
         callback_url: Optional[str] = None,
         wait: bool = True,
         wait_timeout: float = 600.0,
+        **kwargs: Any,
     ) -> Dict[str, Any]:
-        """Trigger a data reduction job on SANSAutoReducer.
+        """Trigger a calibration or reduction job on sans-auto-calibrate.
 
-        If ``wait=True`` (default), blocks until reduction finishes and returns
-        the completed result dictionary (including ``status`` and ``output_files``).
+        If ``wait=True`` (default), blocks until job finishes and returns
+        the completed result dictionary (including ``status``, ``output_files``, and ``output_toml``).
         If ``wait=False``, returns immediately with the queued ``job_id``; the caller
         can later call ``wait_for_job(job_id)`` or supply ``callback_url``.
         """
@@ -99,6 +100,9 @@ class ReducerClient:
         for key, value in optional_fields.items():
             if value is not None:
                 payload[key] = value
+        for key, value in kwargs.items():
+            if value is not None:
+                payload[key] = value
 
         return self._request_json(
             "POST",
@@ -106,6 +110,8 @@ class ReducerClient:
             payload=payload,
             timeout=wait_timeout if wait else self.timeout,
         )
+
+    trigger_calibration = trigger_reduction
 
     def get_job(self, job_id: str) -> Dict[str, Any]:
         """Query the current status/result of a previously submitted job."""

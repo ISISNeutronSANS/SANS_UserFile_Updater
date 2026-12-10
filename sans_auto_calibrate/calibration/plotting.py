@@ -46,7 +46,7 @@ def plot_polymer_fit(
     text_str = (
         f"I0_fit = {metadata.get('I0_fit', 0.0):.4f}\n"
         f"Scale = {metadata.get('scale_factor', 1.0):.5f}\n"
-        f"$\chi^2$ = {metadata.get('chi2', 0.0):.3f}"
+        rf"$\chi^2$ = {metadata.get('chi2', 0.0):.3f}"
     )
     plt.text(
         0.05,

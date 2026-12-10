@@ -188,6 +188,7 @@ class AppSettings:
     mw_by_mn: float = 1.03
     background: float = 0.001
     fit_ties: str = "Mw_by_Mn=1.03,Rg=59.1"
+    fit_backend: str = "mantid"  # "mantid", "sasview" / "sasmodels", or "scipy"
 
     # Auto-masking thresholds (Masking_2D_data.py)
     mask_upper_threshold: float = 5.0

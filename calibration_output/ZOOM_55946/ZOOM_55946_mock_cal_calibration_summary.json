@@ -1,0 +1,50 @@
+{
+  "job_id": "efa5cb28a748",
+  "instrument": "ZOOM",
+  "sample_run": "55946",
+  "strategy": "auto_calibrate",
+  "base_toml": "C:\\SANS_autocalibrate\\calibration_output\\ZOOM_55946\\ZOOM_55946_mock_cal_base.toml",
+  "output_toml": "C:\\SANS_autocalibrate\\calibration_output\\ZOOM_55946\\ZOOM_55946_mock_cal_final.toml",
+  "beam_centre": {
+    "x": -0.214681,
+    "y": -0.024873
+  },
+  "scale_factor": 1.1842180755402314,
+  "rear_scale_before": 1.0,
+  "rear_scale_after": 0.8444390612293327,
+  "fit_params": {
+    "I0_fit": 62.05302715830812,
+    "I0_err": 0.22028659104550932,
+    "I0_expected": 52.4,
+    "Rg": 59.1,
+    "Mw_by_Mn": 1.03,
+    "Background": -0.004216610234585168,
+    "q1": 0.009,
+    "q2": 0.15,
+    "scale_factor": 1.1842180755402314,
+    "rear_scale_before": 1.0,
+    "rear_scale_after": 0.8444390612293327,
+    "chi2": 0.255493575167032,
+    "backend": "scipy"
+  },
+  "extracted_metadata": {
+    "h1": 20.0,
+    "w1": 20.0,
+    "h2": 12.0,
+    "w2": 12.0,
+    "collimation": 4.0,
+    "detector_position": 4.0
+  },
+  "mask": {},
+  "step_files": {
+    "initial_1d": "C:\\SANS_autocalibrate\\calibration_output\\ZOOM_55946\\ZOOM_55946_mock_cal_step1_initial_1D.h5",
+    "beamcentre_1d": "C:\\SANS_autocalibrate\\calibration_output\\ZOOM_55946\\ZOOM_55946_mock_cal_step2_beamcentre_1D.h5",
+    "fit_curve": "C:\\SANS_autocalibrate\\calibration_output\\ZOOM_55946\\ZOOM_55946_mock_cal_polymer_fit.dat",
+    "fit_plot": "C:\\SANS_autocalibrate\\calibration_output\\ZOOM_55946\\ZOOM_55946_mock_cal_polymer_fit.png",
+    "final_1d": "C:\\SANS_autocalibrate\\calibration_output\\ZOOM_55946\\ZOOM_55946_mock_cal_step3_final_1D.h5"
+  },
+  "i0_expected": 52.4,
+  "rg": 59.1,
+  "mw_by_mn": 1.03,
+  "background": 0.001
+}

@@ -108,6 +108,10 @@ class SettingsDialog(QDialog):
         self.strategy_combo.addItems(["auto_calibrate", "auto_mask_only"])
         mantid_form.addRow("Default Reduction Strategy:", self.strategy_combo)
 
+        self.fit_backend_combo = QComboBox()
+        self.fit_backend_combo.addItems(["mantid", "sasview", "scipy"])
+        mantid_form.addRow("Polymer Fit Backend:", self.fit_backend_combo)
+
         self.wav_min_edit = QLineEdit()
         self.wav_min_edit.setPlaceholderText("Use user file default")
         mantid_form.addRow("Wavelength Min (A):", self.wav_min_edit)
@@ -241,6 +245,9 @@ class SettingsDialog(QDialog):
         idx = self.strategy_combo.findText(s.default_strategy)
         if idx >= 0:
             self.strategy_combo.setCurrentIndex(idx)
+        fit_idx = self.fit_backend_combo.findText(s.fit_backend)
+        if fit_idx >= 0:
+            self.fit_backend_combo.setCurrentIndex(fit_idx)
         self.wav_min_edit.setText("" if s.wavelength_min is None else str(s.wavelength_min))
         self.wav_max_edit.setText("" if s.wavelength_max is None else str(s.wavelength_max))
         self.save_nxcansas_check.setChecked(s.save_nxcansas)
@@ -280,6 +287,7 @@ class SettingsDialog(QDialog):
             default_can_trans=self.can_trans_edit.text().strip(),
             default_can_direct=self.can_direct_edit.text().strip(),
             default_strategy=self.strategy_combo.currentText(),
+            fit_backend=self.fit_backend_combo.currentText(),
             wavelength_min=_opt_float(self.wav_min_edit.text()),
             wavelength_max=_opt_float(self.wav_max_edit.text()),
             save_nxcansas=self.save_nxcansas_check.isChecked(),

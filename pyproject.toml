@@ -16,6 +16,13 @@ dependencies = [
     "qtpy",
 ]
 
+[project.optional-dependencies]
+sasview = [
+    "sasmodels",
+    "bumps",
+    "sasdata",
+]
+
 [project.scripts]
 sans-auto-calibrate = "sans_auto_calibrate.gui.main_window:main"
 

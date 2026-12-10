@@ -109,6 +109,7 @@ result = client.trigger_calibration(
     can_trans=55945,
     can_direct=55945,
     strategy="auto_calibrate",
+    fit_backend="sasview",  # optionally fit with SasView / sasmodels poly_gauss_coil
     wait=True,
 )
 
@@ -228,14 +229,23 @@ print("Output TOML:", result.output_toml)
 - Updates `detector.configuration.rear_centre = {x: ..., y: ...}` in the TOML configuration.
 - Re-runs 1D reduction with the updated beam centre.
 
-### 4. Polymer Standard Fit (`polyGaussCoil`)
-- Evaluates the polymer standard scattering curve using the `polyGaussCoil` model:
-  $$I(Q) = I_0 \cdot D(u, d) + \text{Background}$$
-- Fits in the range $q_1 \le Q \le q_2$ (default: $0.009 \le Q \le 0.15\ \text{\AA}^{-1}$).
-- Compares fitted $I_0^{\text{fit}}$ with the expected $I_0$:
-  $$\text{scale\_factor} = \frac{I_0^{\text{fit}}}{I_0^{\text{expected}}}$$
+### 4. Polymer Standard Fit (`polyGaussCoil` / `poly_gauss_coil`)
+- Evaluates the polymer standard scattering curve and adjusts the detector scale factor:
   $$\text{rear\_scale}_{\text{new}} = \frac{\text{rear\_scale}_{\text{old}}}{\text{scale\_factor}}$$
-- Writes fit curve ASCII (`*_polymer_fit.dat`) and visual plot (`*_polymer_fit.png`).
+- **Flexible Fit Backends (`fit_backend`)**:
+  1. **Mantid (`fit_backend="mantid"`)**:
+     - Uses Mantid's `Fit` algorithm with the `polyGaussCoil` function and parameter ties (e.g., `Mw_by_Mn=1.03,Rg=59.1`).
+     - Automatically falls back to SciPy `curve_fit` if Mantid function registration is unavailable.
+  2. **SasView / sasmodels (`fit_backend="sasview"` or `"sasmodels"`)**:
+     - Uses `sasmodels` and `bumps` with the standard `"poly_gauss_coil"` model.
+     - **Fixed Parameters**: `i_zero` ($I_0^{\text{expected}}$), `rg` ($R_g$), and `polydispersity` ($M_w/M_n$) are fixed to the preset/expected values.
+     - **Fitted Parameters**: `scale` and `background` are fitted. The fitted `scale` parameter directly represents the required scale factor ($\text{scale\_factor} = \text{scale}$).
+     - **Q Range Restriction**: Fitting is strictly constrained to the expected $[q_{\min}, q_{\max}]$ range (`q1` to `q2`, e.g., $0.009 \le Q \le 0.15\ \text{\AA}^{-1}$).
+  3. **SciPy (`fit_backend="scipy"`)**:
+     - Pure numerical optimization using `scipy.optimize.curve_fit` with Schultz-Zimm polydisperse coil analytical formulation.
+- **Output Artifacts**:
+  - Writes fit curve ASCII (`*_polymer_fit.dat`) containing experimental points, fitted model curve, and metadata.
+  - Automatically renders inspection plot (`*_polymer_fit.png`) with residual $\chi^2$ and fitted values.
 
 ### 5. Final TOML Generation & Verification Reduction
 - Combines all determined parameters (wavelength ranges, binning, monitors, beam centres, scales, masks, resolution slits).
@@ -260,6 +270,7 @@ Key settings configurable via GUI (**File -> Settings...**) or JSON file:
 | `enable_auto_mask`| Whether to run 2D auto-masking before calibration | `false` |
 | `enable_beam_centre` | Whether to run `FindBeamCentre` | `true` |
 | `enable_scale_fit` | Whether to fit polymer standard and scale | `true` |
+| `fit_backend` | Fitting backend (`"mantid"`, `"sasview"`, or `"scipy"`) | `"mantid"` |
 | `save_png_artifacts` | Automatically export `.png` plots of fits | `true` |
 | `save_nxcansas` | Save outputs as NXcanSAS `.h5` | `true` |
 

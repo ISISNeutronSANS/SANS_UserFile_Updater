@@ -32,6 +32,7 @@
   "mw_by_mn": 1.03,
   "background": 0.001,
   "fit_ties": "Mw_by_Mn=1.03,Rg=59.1",
+  "fit_backend": "mantid",
   "mask_upper_threshold": 5.0,
   "mask_lower_threshold": 70.0,
   "enable_auto_mask": false,

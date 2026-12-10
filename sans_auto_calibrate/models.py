@@ -64,6 +64,7 @@ class CalibrationRequest:
     background: Optional[float] = None
     fit_ties: Optional[str] = None
     fit_module_name: Optional[str] = None
+    fit_backend: Optional[str] = None  # "mantid", "sasview" / "sasmodels", or "scipy"
 
     # TOML overrides
     norm_monitor: Optional[str] = None

@@ -163,12 +163,122 @@ def fit_poly_gauss_coil_scipy(
     return {
         "I0": final_params["I0"],
         "I0_err": param_errors["I0"],
+        "scale_factor": final_params["I0"] / float(i0_init),
+        "scale_err": param_errors["I0"] / float(i0_init),
         "Rg": final_params["Rg"],
         "Mw_by_Mn": final_params["Mw_by_Mn"],
         "Background": final_params["Background"],
+        "Background_err": param_errors["Background"],
         "chi2": chi2,
         "q_fit": q_fit,
         "y_fit_curve": y_calc,
+        "backend": "scipy",
+    }
+
+
+def fit_poly_gauss_coil_sasview(
+    q: np.ndarray,
+    intensity: np.ndarray,
+    intensity_err: Optional[np.ndarray] = None,
+    *,
+    q1: float = 0.009,
+    q2: float = 0.15,
+    i0_expected: float = 52.4,
+    rg: float = 59.1,
+    mw_by_mn: float = 1.03,
+    background_init: float = 0.001,
+    scale_init: float = 1.0,
+) -> Dict[str, object]:
+    """Fit reduced 1D data with SasView / sasmodels ``poly_gauss_coil`` model.
+
+    As requested:
+    - The model in sasmodels is ``poly_gauss_coil``.
+    - The parameters ``i_zero``, ``rg``, and ``polydispersity`` are fixed to the already given values.
+    - ``scale`` and ``background`` of the model are fitted.
+    - Fitting range is restricted to the expected [q1, q2] range (q_min and q_max).
+    """
+    try:
+        from sasmodels.core import load_model
+        from sasmodels.data import Data1D
+        from sasmodels.bumps_model import Model, Experiment
+        from bumps.names import FitProblem
+        from bumps.fitters import fit
+    except ImportError as exc:
+        raise RuntimeError(
+            "SasView / sasmodels or bumps is not installed. "
+            "Install with: pip install sasmodels bumps sasdata"
+        ) from exc
+
+    q_arr = np.asarray(q, dtype=np.float64)
+    y_arr = np.asarray(intensity, dtype=np.float64)
+    mask = np.isfinite(q_arr) & np.isfinite(y_arr) & (q_arr >= q1) & (q_arr <= q2)
+
+    if intensity_err is not None:
+        e_arr = np.asarray(intensity_err, dtype=np.float64)
+        mask &= np.isfinite(e_arr) & (e_arr > 0)
+        sigma = e_arr[mask]
+    else:
+        sigma = np.maximum(np.abs(y_arr[mask]) * 0.05, 1e-6)
+
+    q_fit = q_arr[mask]
+    y_fit = y_arr[mask]
+    if len(q_fit) < 2:
+        raise ValueError(f"Insufficient valid points ({len(q_fit)}) in Q range [{q1}, {q2}].")
+
+    data = Data1D(x=q_fit, y=y_fit, dy=sigma)
+    kernel = load_model("poly_gauss_coil")
+
+    # Parameters i_zero, rg, polydispersity are set to the given values
+    model = Model(
+        kernel,
+        scale=float(scale_init),
+        background=float(background_init),
+        i_zero=float(i0_expected),
+        rg=float(rg),
+        polydispersity=float(mw_by_mn),
+    )
+
+    # scale and background are fitted
+    model.scale.range(1e-6, 1e4)
+    model.background.range(-10.0, 100.0)
+
+    experiment = Experiment(data=data, model=model)
+    problem = FitProblem(experiment)
+
+    fit_res = fit(problem, method="lm")
+
+    fitted_scale = float(model.scale.value)
+    fitted_background = float(model.background.value)
+
+    scale_err = 0.0
+    background_err = 0.0
+    if hasattr(fit_res, "labels") and hasattr(fit_res, "dx"):
+        for label, err in zip(fit_res.labels, fit_res.dx):
+            if label == "scale":
+                scale_err = float(err)
+            elif label == "background":
+                background_err = float(err)
+
+    i0_fit = fitted_scale * float(i0_expected)
+    i0_err = scale_err * float(i0_expected)
+    chi2 = float(problem.chisq())
+
+    # Calculated curve from sasmodels
+    y_calc = np.asarray(experiment.theory(), dtype=np.float64)
+
+    return {
+        "I0": i0_fit,
+        "I0_err": i0_err,
+        "scale_factor": fitted_scale,
+        "scale_err": scale_err,
+        "Rg": float(rg),
+        "Mw_by_Mn": float(mw_by_mn),
+        "Background": fitted_background,
+        "Background_err": background_err,
+        "chi2": chi2,
+        "q_fit": q_fit,
+        "y_fit_curve": y_calc,
+        "backend": "sasview",
     }
 
 

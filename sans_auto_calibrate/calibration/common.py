@@ -72,6 +72,7 @@ class ResolvedCalibParams:
     background: float
     fit_ties: str
     fit_module_name: Optional[str]
+    fit_backend: str
     mask_upper_threshold: float
     mask_lower_threshold: float
     min_spec: Optional[int]
@@ -146,6 +147,7 @@ def resolve_calib_params(request: CalibrationRequest, settings: AppSettings) -> 
         background=float(_pick(request.background, settings.background, preset.background)),
         fit_ties=str(_pick(request.fit_ties, settings.fit_ties, preset.fit_ties)),
         fit_module_name=request.fit_module_name,
+        fit_backend=str(_pick(request.fit_backend, settings.fit_backend, "mantid")),
         mask_upper_threshold=float(
             _pick(request.mask_upper_threshold, settings.mask_upper_threshold, preset.mask_upper_threshold)
         ),
