@@ -1,0 +1,104 @@
+"""Unit tests for sans_auto_calibrate calibration pipelines, parameter lookups, and fitters."""
+
+import numpy as np
+import pytest
+
+from sans_auto_calibrate.config import AppSettings, get_instrument_preset
+from sans_auto_calibrate.models import CalibrationRequest
+from sans_auto_calibrate.calibration.gauss_coil_fit_SANS_group import GaussCoilFactory
+from sans_auto_calibrate.calibration.poly_gauss_coil import (
+    fit_poly_gauss_coil_sasview,
+    fit_poly_gauss_coil_scipy,
+    get_gauss_coil_defaults,
+    poly_gauss_coil_eval,
+)
+from sans_auto_calibrate.calibration.mock_pipeline import run_mock_calibration
+
+
+def test_gauss_coil_factory_presets():
+    """Verify that all ISIS SANS instruments have expected defaults from gauss_coil_fit_SANS_group."""
+    zoom = GaussCoilFactory.get_defaults("ZOOM")
+    assert zoom["I0"] == 52.4
+    assert zoom["Rg"] == 59.1
+    assert zoom["Mw_by_Mn"] == 1.03
+    assert zoom["Qmin"] == 0.009
+    assert zoom["Qmax"] == 0.15
+
+    loq = GaussCoilFactory.get_defaults("LOQ")
+    assert loq["I0"] == 55.4
+    assert loq["Rg"] == 57.8
+
+    larmor = GaussCoilFactory.get_defaults("LARMOR")
+    assert larmor["I0"] == 55.8
+    assert larmor["Rg"] == 58.8
+
+    sans2d = GaussCoilFactory.get_defaults("SANS2D")
+    assert sans2d["I0"] == 52.2
+    assert sans2d["Rg"] == 58.6
+
+
+def test_preset_lookup_integration():
+    """Verify get_instrument_preset integrates gauss_coil_fit_SANS_group defaults."""
+    for inst, (exp_i0, exp_rg) in {
+        "ZOOM": (52.4, 59.1),
+        "LOQ": (55.4, 57.8),
+        "LARMOR": (55.8, 58.8),
+        "SANS2D": (52.2, 58.6),
+    }.items():
+        p = get_instrument_preset(inst)
+        assert p.i0_expected == exp_i0
+        assert p.rg == exp_rg
+        assert p.mw_by_mn == 1.03
+        assert p.q1 == 0.009
+        assert p.q2 == 0.15
+
+
+def test_poly_gauss_coil_eval():
+    """Test analytical evaluation of Schultz-Zimm polydisperse coil."""
+    q = np.array([0.01, 0.05, 0.1])
+    vals = poly_gauss_coil_eval(q, i0=52.4, rg=59.1, mw_by_mn=1.03, background=0.001)
+    assert len(vals) == 3
+    assert np.all(vals > 0)
+    assert vals[0] > vals[1] > vals[2]  # monotonic decrease in Q
+
+
+def test_sasview_fitting_with_lookup(tmp_path):
+    """Test fitting with sasmodels using parameters looked up from gauss_coil_fit_SANS_group."""
+    q = np.linspace(0.005, 0.2, 40)
+    # Synthetic data scaled by 1.10
+    defs = get_gauss_coil_defaults("ZOOM")
+    y_true = poly_gauss_coil_eval(q, i0=defs["I0"] * 1.10, rg=defs["Rg"], mw_by_mn=defs["Mw_by_Mn"], background=0.002)
+    dy = y_true * 0.03
+
+    res = fit_poly_gauss_coil_sasview(
+        q=q,
+        intensity=y_true,
+        intensity_err=dy,
+        instrument="ZOOM",
+    )
+    assert res["backend"] == "sasview"
+    assert np.isclose(res["scale_factor"], 1.10, atol=0.05)
+    assert np.isclose(res["I0"], defs["I0"] * 1.10, rtol=0.05)
+    assert res["Rg"] == defs["Rg"]
+    assert res["Mw_by_Mn"] == defs["Mw_by_Mn"]
+    assert res["chi2"] < 2.0
+
+
+def test_mock_calibration_pipeline_sasview(tmp_path):
+    """Run full calibration pipeline with sasview backend and verify artifacts."""
+    settings = AppSettings(output_dir=str(tmp_path))
+    req = CalibrationRequest(
+        sample_run="55946",
+        instrument="LARMOR",
+        fit_backend="sasview",
+        enable_auto_mask=False,
+    )
+    res = run_mock_calibration(req, settings, log=lambda m: None)
+    assert res.status == "completed"
+    assert res.fit_params["backend"] == "sasview"
+    assert res.fit_params["I0_expected"] == 55.8
+    assert res.fit_params["Rg"] == 58.8
+    assert res.scale_factor is not None
+    assert res.output_toml is not None
+    assert "fit_plot" in res.artifacts["step_files"]
+    assert "fit_curve" in res.artifacts["step_files"]

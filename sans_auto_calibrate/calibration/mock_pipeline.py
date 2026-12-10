@@ -233,6 +233,7 @@ def run_mock_calibration(
                     q,
                     bc_i,
                     bc_err,
+                    instrument=params.instrument,
                     q1=params.q1,
                     q2=params.q2,
                     i0_expected=params.i0_expected,

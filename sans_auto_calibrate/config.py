@@ -101,11 +101,11 @@ INSTRUMENT_PRESETS: Dict[str, InstrumentPreset] = {
         wav_type="Log",
         q1=0.009,
         q2=0.15,
-        i0_expected=55.4,
-        rg=58.0,
+        i0_expected=55.8,
+        rg=58.8,
         mw_by_mn=1.03,
         background=0.001,
-        fit_ties="Mw_by_Mn=1.03,Rg=58.0",
+        fit_ties="Mw_by_Mn=1.03,Rg=58.8",
         q_binning="0.005,-0.09,0.04,-0.04,0.8",
         norm_monitor="M1",
         trans_monitor="M4",
@@ -124,11 +124,11 @@ INSTRUMENT_PRESETS: Dict[str, InstrumentPreset] = {
         wav_type="Log",
         q1=0.009,
         q2=0.15,
-        i0_expected=55.4,
-        rg=58.0,
+        i0_expected=52.2,
+        rg=58.6,
         mw_by_mn=1.03,
         background=0.001,
-        fit_ties="Mw_by_Mn=1.03,Rg=58.0",
+        fit_ties="Mw_by_Mn=1.03,Rg=58.6",
         q_binning="0.005,-0.09,0.04,-0.04,0.8",
         norm_monitor="M1",
         trans_monitor="M4",
@@ -137,9 +137,45 @@ INSTRUMENT_PRESETS: Dict[str, InstrumentPreset] = {
 
 
 def get_instrument_preset(instrument: str) -> InstrumentPreset:
-    """Return the preset for ``instrument``, falling back to ZOOM defaults."""
+    """Return the preset for ``instrument``, populated from gauss_coil_fit_SANS_group."""
     key = (instrument or "ZOOM").strip().upper()
-    return INSTRUMENT_PRESETS.get(key, INSTRUMENT_PRESETS["ZOOM"])
+    preset = INSTRUMENT_PRESETS.get(key, INSTRUMENT_PRESETS["ZOOM"])
+    try:
+        from sans_auto_calibrate.calibration.gauss_coil_fit_SANS_group import GaussCoilFactory
+        defs = GaussCoilFactory.get_defaults(key)
+        i0_val = float(defs.get("I0", preset.i0_expected))
+        rg_val = float(defs.get("Rg", preset.rg))
+        mw_val = float(defs.get("Mw_by_Mn", preset.mw_by_mn))
+        bg_val = float(defs.get("Background", preset.background))
+        q1_val = float(defs.get("Qmin", preset.q1))
+        q2_val = float(defs.get("Qmax", preset.q2))
+        return InstrumentPreset(
+            instrument=preset.instrument,
+            detector_string=preset.detector_string,
+            rlow=preset.rlow,
+            rupp=preset.rupp,
+            xstart=preset.xstart,
+            ystart=preset.ystart,
+            max_iter=preset.max_iter,
+            wav_min=preset.wav_min,
+            wav_max=preset.wav_max,
+            wav_step=preset.wav_step,
+            wav_type=preset.wav_type,
+            q1=q1_val,
+            q2=q2_val,
+            i0_expected=i0_val,
+            rg=rg_val,
+            mw_by_mn=mw_val,
+            background=bg_val,
+            fit_ties=f"Mw_by_Mn={mw_val},Rg={rg_val}",
+            q_binning=preset.q_binning,
+            norm_monitor=preset.norm_monitor,
+            trans_monitor=preset.trans_monitor,
+            mask_upper_threshold=preset.mask_upper_threshold,
+            mask_lower_threshold=preset.mask_lower_threshold,
+        )
+    except Exception:
+        return preset
 
 
 @dataclass

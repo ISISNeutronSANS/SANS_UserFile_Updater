@@ -121,31 +121,40 @@ def resolve_calib_params(request: CalibrationRequest, settings: AppSettings) -> 
         else settings.enable_metadata_extraction
     )
 
+    is_same_instrument = (instrument == (settings.instrument or "").strip().upper())
+    set_i0 = settings.i0_expected if is_same_instrument else None
+    set_rg = settings.rg if is_same_instrument else None
+    set_mw = settings.mw_by_mn if is_same_instrument else None
+    set_bg = settings.background if is_same_instrument else None
+    set_q1 = settings.q1 if is_same_instrument else None
+    set_q2 = settings.q2 if is_same_instrument else None
+    set_ties = settings.fit_ties if is_same_instrument else None
+
     return ResolvedCalibParams(
         instrument=instrument,
         detector_string=preset.detector_string,
         strategy=strategy,
         user_file=(request.user_file or settings.user_file or "").strip(),
-        wav_min=_pick(request.wavelength_min, settings.wavelength_min, preset.wav_min),
-        wav_max=_pick(request.wavelength_max, settings.wavelength_max, preset.wav_max),
+        wav_min=_pick(request.wavelength_min, settings.wavelength_min if is_same_instrument else None, preset.wav_min),
+        wav_max=_pick(request.wavelength_max, settings.wavelength_max if is_same_instrument else None, preset.wav_max),
         wav_step=float(_pick(request.wav_step, settings.wav_step, preset.wav_step)),
         wav_type=str(_pick(request.wav_type, settings.wav_type, preset.wav_type)),
         q_binning=str(_pick(request.q_binning, settings.q_binning, preset.q_binning)),
         norm_monitor=str(_pick(request.norm_monitor, settings.norm_monitor, preset.norm_monitor)),
         trans_monitor=str(_pick(request.trans_monitor, settings.trans_monitor, preset.trans_monitor)),
         thickness=float(request.thickness if request.thickness and request.thickness > 0 else 1.0),
-        rlow=float(_pick(request.rlow, settings.rlow, preset.rlow)),
-        rupp=float(_pick(request.rupp, settings.rupp, preset.rupp)),
-        xstart=float(_pick(request.xstart, settings.xstart, preset.xstart)),
-        ystart=float(_pick(request.ystart, settings.ystart, preset.ystart)),
+        rlow=float(_pick(request.rlow, settings.rlow if is_same_instrument else None, preset.rlow)),
+        rupp=float(_pick(request.rupp, settings.rupp if is_same_instrument else None, preset.rupp)),
+        xstart=float(_pick(request.xstart, settings.xstart if is_same_instrument else None, preset.xstart)),
+        ystart=float(_pick(request.ystart, settings.ystart if is_same_instrument else None, preset.ystart)),
         max_iter=int(_pick(request.max_iter, settings.max_iter, preset.max_iter)),
-        q1=float(_pick(request.q1, settings.q1, preset.q1)),
-        q2=float(_pick(request.q2, settings.q2, preset.q2)),
-        i0_expected=float(_pick(request.i0_expected, settings.i0_expected, preset.i0_expected)),
-        rg=float(_pick(request.rg, settings.rg, preset.rg)),
-        mw_by_mn=float(_pick(request.mw_by_mn, settings.mw_by_mn, preset.mw_by_mn)),
-        background=float(_pick(request.background, settings.background, preset.background)),
-        fit_ties=str(_pick(request.fit_ties, settings.fit_ties, preset.fit_ties)),
+        q1=float(_pick(request.q1, set_q1, preset.q1)),
+        q2=float(_pick(request.q2, set_q2, preset.q2)),
+        i0_expected=float(_pick(request.i0_expected, set_i0, preset.i0_expected)),
+        rg=float(_pick(request.rg, set_rg, preset.rg)),
+        mw_by_mn=float(_pick(request.mw_by_mn, set_mw, preset.mw_by_mn)),
+        background=float(_pick(request.background, set_bg, preset.background)),
+        fit_ties=str(_pick(request.fit_ties, set_ties, preset.fit_ties)),
         fit_module_name=request.fit_module_name,
         fit_backend=str(_pick(request.fit_backend, settings.fit_backend, "mantid")),
         mask_upper_threshold=float(

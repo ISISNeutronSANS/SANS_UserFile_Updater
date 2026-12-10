@@ -232,15 +232,25 @@ print("Output TOML:", result.output_toml)
 ### 4. Polymer Standard Fit (`polyGaussCoil` / `poly_gauss_coil`)
 - Evaluates the polymer standard scattering curve and adjusts the detector scale factor:
   $$\text{rear\_scale}_{\text{new}} = \frac{\text{rear\_scale}_{\text{old}}}{\text{scale\_factor}}$$
+- **Instrument Parameter Lookup (`gauss_coil_fit_SANS_group.py`)**:
+  - Centralizes canonical reference parameters and mathematical definitions for each ISIS SANS instrument:
+    - **ZOOM**: $I_0 = 52.4$, $R_g = 59.1\ \text{\AA}$
+    - **LOQ**: $I_0 = 55.4$, $R_g = 57.8\ \text{\AA}$
+    - **LARMOR**: $I_0 = 55.8$, $R_g = 58.8\ \text{\AA}$
+    - **SANS2D**: $I_0 = 52.2$, $R_g = 58.6\ \text{\AA}$
+    - **Common Defaults**: $M_w/M_n = 1.03$, $\text{Background} = 0.001$, $Q_{\min} = 0.009\ \text{\AA}^{-1}$, $Q_{\max} = 0.15\ \text{\AA}^{-1}$.
+  - Automatically queried by `GaussCoilFactory.get_defaults(instrument)` to configure Mantid function registrations and to supply parameters to SasView/sasmodels.
 - **Flexible Fit Backends (`fit_backend`)**:
   1. **Mantid (`fit_backend="mantid"`)**:
-     - Uses Mantid's `Fit` algorithm with the `polyGaussCoil` function and parameter ties (e.g., `Mw_by_Mn=1.03,Rg=59.1`).
+     - Dynamically registers instrument-specific functions (`polyGaussCoil_<instrument>` and `monoGaussCoil_<instrument>`) into Mantid's `FunctionFactory` via `GaussCoilFactory.register_instrument(instrument)`.
+     - Executes Mantid `Fit` with parameter ties (e.g., `Mw_by_Mn=1.03,Rg=59.1`).
      - Automatically falls back to SciPy `curve_fit` if Mantid function registration is unavailable.
   2. **SasView / sasmodels (`fit_backend="sasview"` or `"sasmodels"`)**:
      - Uses `sasmodels` and `bumps` with the standard `"poly_gauss_coil"` model.
-     - **Fixed Parameters**: `i_zero` ($I_0^{\text{expected}}$), `rg` ($R_g$), and `polydispersity` ($M_w/M_n$) are fixed to the preset/expected values.
-     - **Fitted Parameters**: `scale` and `background` are fitted. The fitted `scale` parameter directly represents the required scale factor ($\text{scale\_factor} = \text{scale}$).
-     - **Q Range Restriction**: Fitting is strictly constrained to the expected $[q_{\min}, q_{\max}]$ range (`q1` to `q2`, e.g., $0.009 \le Q \le 0.15\ \text{\AA}^{-1}$).
+     - **Parameter Lookup & Passing**: Expected parameters looked up from `gauss_coil_fit_SANS_group.py` are passed on to sasmodels:
+       - `i_zero` ($I_0^{\text{expected}}$), `rg` ($R_g$), and `polydispersity` ($M_w/M_n$) are set to the looked-up values and kept **fixed**.
+       - `scale` and `background` are **fitted**. The fitted `scale` parameter directly represents the required scale factor ($\text{scale\_factor} = \text{scale}$).
+       - Fitting range is strictly constrained to the looked-up $[Q_{\min}, Q_{\max}]$ range ($0.009 \le Q \le 0.15\ \text{\AA}^{-1}$).
   3. **SciPy (`fit_backend="scipy"`)**:
      - Pure numerical optimization using `scipy.optimize.curve_fit` with Schultz-Zimm polydisperse coil analytical formulation.
 - **Output Artifacts**:
@@ -282,6 +292,7 @@ Key settings configurable via GUI (**File -> Settings...**) or JSON file:
 SANS_autocalibrate/
 ├── Auto_TOML_Writer.py               # Original reference Mantid calibration script
 ├── Masking_2D_data.py                # Original reference Mantid 2D masking script
+├── gauss_coil_fit_SANS_group.py      # ISIS SANS instrument Gaussian coil definitions & parameters
 ├── run_app.py                        # GUI application launcher
 ├── pyproject.toml                    # Package metadata & entry points
 ├── settings.json                     # Persistent runtime settings
@@ -292,6 +303,7 @@ SANS_autocalibrate/
     ├── models.py                     # Request, Result, and Dataset data models
     │
     ├── calibration/                  # Calibration algorithms & pipelines
+    │   ├── gauss_coil_fit_SANS_group.py # Bundled instrument presets & GaussCoilFactory
     │   ├── mantid_pipeline.py        # Full Mantid calibration & TOML pipeline
     │   ├── mock_pipeline.py          # Synthetic pipeline (no Mantid required)
     │   ├── masking.py                # 2D auto-masking logic

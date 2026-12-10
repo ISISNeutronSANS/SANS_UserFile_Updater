@@ -176,24 +176,59 @@ def fit_poly_gauss_coil_scipy(
     }
 
 
+def get_gauss_coil_defaults(instrument: str) -> Dict[str, Any]:
+    """Look up instrument-specific Gaussian coil parameters from gauss_coil_fit_SANS_group.py.
+
+    Returns canonical defaults for the given instrument:
+      {"I0": float, "Rg": float, "Mw_by_Mn": float, "Background": float,
+       "Qmin": float, "Qmax": float, "Qbin": float, "fitparams": str, "tieparams": str}
+    """
+    key = (instrument or "ZOOM").strip().upper()
+    try:
+        from sans_auto_calibrate.calibration.gauss_coil_fit_SANS_group import GaussCoilFactory
+        return GaussCoilFactory.get_defaults(key)
+    except Exception:
+        presets = {
+            "LARMOR": {"I0": 55.8, "Rg": 58.8},
+            "LOQ":    {"I0": 55.4, "Rg": 57.8},
+            "ZOOM":   {"I0": 52.4, "Rg": 59.1},
+            "SANS2D": {"I0": 52.2, "Rg": 58.6},
+        }
+        p = presets.get(key, {"I0": 52.4, "Rg": 59.1})
+        return {
+            "I0": p["I0"],
+            "Rg": p["Rg"],
+            "Mw_by_Mn": 1.03,
+            "Background": 0.001,
+            "Qmin": 0.009,
+            "Qmax": 0.15,
+            "Qbin": 0.002,
+            "fitparams": f"I0={p['I0']},Mw_by_Mn=1.03,Background=0.001",
+            "tieparams": "Mw_by_Mn=1.03",
+        }
+
+
 def fit_poly_gauss_coil_sasview(
     q: np.ndarray,
     intensity: np.ndarray,
     intensity_err: Optional[np.ndarray] = None,
     *,
-    q1: float = 0.009,
-    q2: float = 0.15,
-    i0_expected: float = 52.4,
-    rg: float = 59.1,
-    mw_by_mn: float = 1.03,
-    background_init: float = 0.001,
+    instrument: Optional[str] = None,
+    q1: Optional[float] = None,
+    q2: Optional[float] = None,
+    i0_expected: Optional[float] = None,
+    rg: Optional[float] = None,
+    mw_by_mn: Optional[float] = None,
+    background_init: Optional[float] = None,
     scale_init: float = 1.0,
 ) -> Dict[str, object]:
     """Fit reduced 1D data with SasView / sasmodels ``poly_gauss_coil`` model.
 
-    As requested:
-    - The model in sasmodels is ``poly_gauss_coil``.
-    - The parameters ``i_zero``, ``rg``, and ``polydispersity`` are fixed to the already given values.
+    Uses ``gauss_coil_fit_SANS_group.py`` as lookup for default expected parameters:
+    - If instrument is specified and parameters (i0_expected, rg, mw_by_mn, etc.) are omitted,
+      they are populated directly from ``gauss_coil_fit_SANS_group.GaussCoilFactory.get_defaults(instrument)``.
+    - Model in sasmodels: ``poly_gauss_coil``.
+    - Parameters ``i_zero``, ``rg``, and ``polydispersity`` are fixed to the given expected values.
     - ``scale`` and ``background`` of the model are fitted.
     - Fitting range is restricted to the expected [q1, q2] range (q_min and q_max).
     """
@@ -209,9 +244,18 @@ def fit_poly_gauss_coil_sasview(
             "Install with: pip install sasmodels bumps sasdata"
         ) from exc
 
+    # Look up defaults from gauss_coil_fit_SANS_group if needed
+    defs = get_gauss_coil_defaults(instrument or "ZOOM")
+    q1_val = float(q1 if q1 is not None else defs["Qmin"])
+    q2_val = float(q2 if q2 is not None else defs["Qmax"])
+    i0_val = float(i0_expected if i0_expected is not None else defs["I0"])
+    rg_val = float(rg if rg is not None else defs["Rg"])
+    mw_val = float(mw_by_mn if mw_by_mn is not None else defs["Mw_by_Mn"])
+    bg_val = float(background_init if background_init is not None else defs["Background"])
+
     q_arr = np.asarray(q, dtype=np.float64)
     y_arr = np.asarray(intensity, dtype=np.float64)
-    mask = np.isfinite(q_arr) & np.isfinite(y_arr) & (q_arr >= q1) & (q_arr <= q2)
+    mask = np.isfinite(q_arr) & np.isfinite(y_arr) & (q_arr >= q1_val) & (q_arr <= q2_val)
 
     if intensity_err is not None:
         e_arr = np.asarray(intensity_err, dtype=np.float64)
@@ -223,19 +267,19 @@ def fit_poly_gauss_coil_sasview(
     q_fit = q_arr[mask]
     y_fit = y_arr[mask]
     if len(q_fit) < 2:
-        raise ValueError(f"Insufficient valid points ({len(q_fit)}) in Q range [{q1}, {q2}].")
+        raise ValueError(f"Insufficient valid points ({len(q_fit)}) in Q range [{q1_val}, {q2_val}].")
 
     data = Data1D(x=q_fit, y=y_fit, dy=sigma)
     kernel = load_model("poly_gauss_coil")
 
-    # Parameters i_zero, rg, polydispersity are set to the given values
+    # Parameters i_zero, rg, polydispersity are set to the given values from lookup
     model = Model(
         kernel,
         scale=float(scale_init),
-        background=float(background_init),
-        i_zero=float(i0_expected),
-        rg=float(rg),
-        polydispersity=float(mw_by_mn),
+        background=bg_val,
+        i_zero=i0_val,
+        rg=rg_val,
+        polydispersity=mw_val,
     )
 
     # scale and background are fitted
@@ -259,8 +303,8 @@ def fit_poly_gauss_coil_sasview(
             elif label == "background":
                 background_err = float(err)
 
-    i0_fit = fitted_scale * float(i0_expected)
-    i0_err = scale_err * float(i0_expected)
+    i0_fit = fitted_scale * i0_val
+    i0_err = scale_err * i0_val
     chi2 = float(problem.chisq())
 
     # Calculated curve from sasmodels
@@ -271,8 +315,8 @@ def fit_poly_gauss_coil_sasview(
         "I0_err": i0_err,
         "scale_factor": fitted_scale,
         "scale_err": scale_err,
-        "Rg": float(rg),
-        "Mw_by_Mn": float(mw_by_mn),
+        "Rg": rg_val,
+        "Mw_by_Mn": mw_val,
         "Background": fitted_background,
         "Background_err": background_err,
         "chi2": chi2,
@@ -286,12 +330,20 @@ def register_poly_gauss_coil(
     instrument: Optional[str] = None,
     module_name: Optional[str] = None,
 ) -> str:
-    """Register ``polyGaussCoil`` in Mantid's ``FunctionFactory``.
+    """Register ``polyGaussCoil`` / ``polyGaussCoil_<instrument>`` in Mantid's ``FunctionFactory``.
 
-    First attempts to load an external ``gauss_coil_fit1_<instrument>`` module if
-    present (mirroring ``Auto_TOML_Writer.py``); if unavailable, subscribes the
-    built-in Mantid ``IFunction1D`` implementation.
+    1. Uses ``gauss_coil_fit_SANS_group.GaussCoilFactory.register_instrument(instrument)``.
+    2. Then tries any external module name (e.g. ``gauss_coil_fit1_<instrument>``).
+    3. Falls back to subscribing the built-in generic ``polyGaussCoil`` ``IFunction1D``.
     """
+    if instrument:
+        try:
+            from sans_auto_calibrate.calibration.gauss_coil_fit_SANS_group import GaussCoilFactory
+            GaussCoilFactory.register_instrument(instrument.strip().upper())
+            return f"gauss_coil_fit_SANS_group:{instrument.strip().upper()}"
+        except Exception:
+            pass
+
     candidates = []
     if module_name:
         candidates.append(module_name)
@@ -313,15 +365,17 @@ def register_poly_gauss_coil(
     if "polyGaussCoil" in FunctionFactory.getFunctionNames():
         return "builtin:already_registered"
 
+    defaults = get_gauss_coil_defaults(instrument or "ZOOM")
+
     class PolyGaussCoil(IFunction1D):
         def category(self):
             return "SANS"
 
         def init(self):
-            self.declareParameter("I0", 52.4)
-            self.declareParameter("Rg", 59.1)
-            self.declareParameter("Mw_by_Mn", 1.03)
-            self.declareParameter("Background", 0.001)
+            self.declareParameter("I0", float(defaults["I0"]))
+            self.declareParameter("Rg", float(defaults["Rg"]))
+            self.declareParameter("Mw_by_Mn", float(defaults["Mw_by_Mn"]))
+            self.declareParameter("Background", float(defaults["Background"]))
 
         def function1D(self, xvals):
             i0 = self.getParameterValue("I0")

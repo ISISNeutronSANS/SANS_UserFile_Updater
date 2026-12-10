@@ -461,6 +461,7 @@ def run_mantid_calibration(
                     q_vals,
                     y_vals,
                     e_vals,
+                    instrument=params.instrument,
                     q1=params.q1,
                     q2=params.q2,
                     i0_expected=params.i0_expected,
@@ -484,8 +485,16 @@ def run_mantid_calibration(
             reg_source = register_poly_gauss_coil(params.instrument, params.fit_module_name)
             log(f"Registered polyGaussCoil ({reg_source})")
             try:
+                try:
+                    from mantid.api import FunctionFactory
+                    ff_names = FunctionFactory.getFunctionNames()
+                except Exception:
+                    ff_names = []
+                instr_func = f"polyGaussCoil_{params.instrument}"
+                func_name = instr_func if instr_func in ff_names else "polyGaussCoil"
+
                 fit_string = (
-                    f"name=polyGaussCoil,I0={params.i0_expected},Rg={params.rg},"
+                    f"name={func_name},I0={params.i0_expected},Rg={params.rg},"
                     f"Mw_by_Mn={params.mw_by_mn},Background={params.background}"
                 )
                 Fit(
