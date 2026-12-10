@@ -18,10 +18,23 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+gui = [
+    "PyQt5",
+]
 sasview = [
     "sasmodels",
     "bumps",
     "sasdata",
+]
+test = [
+    "pytest",
+]
+all = [
+    "PyQt5",
+    "sasmodels",
+    "bumps",
+    "sasdata",
+    "pytest",
 ]
 
 [project.scripts]

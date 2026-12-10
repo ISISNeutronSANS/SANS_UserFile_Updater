@@ -41,23 +41,41 @@ Based on ISIS Mantid workflows (`Auto_TOML_Writer.py` and `Masking_2D_data.py`),
 ### 1. Requirements
 
 - Python 3.10+
-- Qt bindings (`PyQt5` or `PySide2` via `qtpy`)
-- Standard scientific libraries: `numpy`, `scipy`, `matplotlib`, `h5py`
-- Mantid environment: A conda environment named `mantid_env` (or configured name) with `mantid` and `sans` libraries installed.
+- Scientific libraries: `numpy`, `scipy`, `matplotlib`, `h5py`, `tomlkit`
+- Qt GUI bindings: `PyQt5` (or `PySide2`) via `qtpy`
+- Optional SasView fitting: `sasmodels`, `bumps`, `sasdata`
+- Mantid environment: A conda environment named `mantid_env` (or custom name) with Mantid installed, or run with `use_mock_reducer: true`.
 
-### 2. Install Dependencies
+### 2. Install Packages with `pyproject.toml`
 
-In your base or GUI environment:
+From the root directory containing `pyproject.toml`, you can install packages using `pip`:
 
-```bash
-pip install numpy scipy matplotlib h5py qtpy PyQt5
-```
+- **Complete Installation (GUI + SasView/sasmodels + Test Suite)**:
+  ```bash
+  pip install ".[all]"
+  ```
 
-If developing the package locally:
+- **Core + Interactive GUI**:
+  ```bash
+  pip install ".[gui]"
+  ```
 
-```bash
-pip install -e .
-```
+- **Core + SasView Fitting**:
+  ```bash
+  pip install ".[sasview]"
+  ```
+
+- **Minimal / Headless (No GUI, for background runners or sequencers)**:
+  ```bash
+  pip install .
+  ```
+
+- **Editable Development Installation**:
+  ```bash
+  pip install -e ".[all]"
+  ```
+
+After installing, the command `sans-auto-calibrate` is registered in your PATH and launches the GUI directly.
 
 ---
 
