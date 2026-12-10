@@ -15,6 +15,11 @@ try:
 except ImportError:
     _toml_pkg = None
 
+try:
+    import tomlkit as _tomlkit_pkg
+except ImportError:
+    _tomlkit_pkg = None
+
 
 _BARE_KEY_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
@@ -193,6 +198,117 @@ def _merge_mask_files(existing: Any, additions: Iterable[str], replace: bool) ->
     return merged
 
 
+def _update_with_tomlkit(
+    input_path: str | Path,
+    output_path: str | Path,
+    new_values: Dict[str, Any],
+    *,
+    replace_mask_files: bool = False,
+) -> Dict[str, Any]:
+    text = Path(input_path).read_text(encoding="utf-8")
+    doc = _tomlkit_pkg.parse(text)
+
+    def _ensure_doc_table(curr: Any, *keys: str) -> Any:
+        for k in keys:
+            if k not in curr:
+                curr[k] = _tomlkit_pkg.table()
+            curr = curr[k]
+        return curr
+
+    # 1. Instrument configuration
+    if any(new_values.get(k) is not None for k in ("norm_monitor", "trans_monitor", "collimation")):
+        inst_cfg = _ensure_doc_table(doc, "instrument", "configuration")
+        if new_values.get("norm_monitor") is not None:
+            inst_cfg["norm_monitor"] = str(new_values["norm_monitor"])
+        if new_values.get("trans_monitor") is not None:
+            inst_cfg["trans_monitor"] = str(new_values["trans_monitor"])
+        if new_values.get("collimation") is not None:
+            inst_cfg["collimation_length"] = float(new_values["collimation"])
+
+    # 2. Detector configuration
+    if any(new_values.get(k) is not None for k in ("rear_centre", "front_centre", "rear_scale", "rear_scale_absolute")):
+        det_cfg = _ensure_doc_table(doc, "detector", "configuration")
+        if new_values.get("rear_centre") is not None:
+            rc = new_values["rear_centre"]
+            if "rear_centre" in det_cfg and hasattr(det_cfg["rear_centre"], "__setitem__"):
+                det_cfg["rear_centre"]["x"] = float(rc["x"])
+                det_cfg["rear_centre"]["y"] = float(rc["y"])
+            else:
+                it = _tomlkit_pkg.inline_table()
+                it.update({"x": float(rc["x"]), "y": float(rc["y"])})
+                det_cfg["rear_centre"] = it
+
+        if new_values.get("front_centre") is not None:
+            fc = new_values["front_centre"]
+            if "front_centre" in det_cfg and hasattr(det_cfg["front_centre"], "__setitem__"):
+                det_cfg["front_centre"]["x"] = float(fc["x"])
+                det_cfg["front_centre"]["y"] = float(fc["y"])
+            else:
+                it = _tomlkit_pkg.inline_table()
+                it.update({"x": float(fc["x"]), "y": float(fc["y"])})
+                det_cfg["front_centre"] = it
+
+        old_scale = float(det_cfg.get("rear_scale", 1.0))
+        if new_values.get("rear_scale_absolute") is not None:
+            det_cfg["rear_scale"] = round(float(new_values["rear_scale_absolute"]), 8)
+        elif new_values.get("rear_scale") is not None:
+            scale_factor = float(new_values["rear_scale"])
+            if scale_factor <= 0:
+                raise ValueError(f"Calibration scale factor must be positive, got {scale_factor}.")
+            det_cfg["rear_scale"] = round(old_scale / scale_factor, 8)
+
+    # 3. Binning
+    if new_values.get("wavelength") is not None:
+        wav = new_values["wavelength"]
+        bin_tbl = _ensure_doc_table(doc, "binning")
+        if "wavelength" in bin_tbl and hasattr(bin_tbl["wavelength"], "__setitem__"):
+            for k in ("start", "step", "stop", "type"):
+                if wav.get(k) is not None:
+                    bin_tbl["wavelength"][k] = wav[k]
+        else:
+            it = _tomlkit_pkg.inline_table()
+            it.update({k: v for k, v in wav.items() if v is not None})
+            bin_tbl["wavelength"] = it
+
+    if new_values.get("binning") is not None:
+        red_1d = _ensure_doc_table(doc, "binning", "1d_reduction")
+        red_1d["binning"] = str(new_values["binning"])
+
+    # 4. Mask files
+    if new_values.get("mask_files") is not None:
+        mask_tbl = _ensure_doc_table(doc, "mask")
+        if replace_mask_files or "mask_files" not in mask_tbl:
+            mask_tbl["mask_files"] = list(new_values["mask_files"])
+        else:
+            existing = [str(x) for x in mask_tbl["mask_files"]]
+            for item in new_values["mask_files"]:
+                s = str(item).strip()
+                if s and s not in existing:
+                    mask_tbl["mask_files"].append(s)
+
+    # 5. Q resolution
+    qres_keys = ("h1", "w1", "h2", "w2", "delta_r", "moderator")
+    if any(new_values.get(k) is not None for k in qres_keys):
+        qres_tbl = _ensure_doc_table(doc, "q_resolution")
+        for k in ("h1", "w1", "h2", "w2", "delta_r"):
+            if new_values.get(k) is not None:
+                qres_tbl[k] = float(new_values[k])
+        if new_values.get("moderator") is not None:
+            qres_tbl["moderator_file"] = str(new_values["moderator"])
+
+    # 6. Metadata
+    if isinstance(new_values.get("calibration_metadata"), dict):
+        meta_tbl = _ensure_doc_table(doc, "metadata")
+        for mk, mv in new_values["calibration_metadata"].items():
+            if mv is not None:
+                meta_tbl[str(mk)] = mv
+
+    out_p = Path(output_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_text(_tomlkit_pkg.dumps(doc), encoding="utf-8")
+    return load_toml(out_p)
+
+
 def update_sans_toml(
     input_path: Optional[str | Path],
     output_path: str | Path,
@@ -203,22 +319,22 @@ def update_sans_toml(
 ) -> Dict[str, Any]:
     """Load an existing ISIS SANS TOML (or create defaults), apply calibration updates, and save.
 
-    Follows the mapping from ``Auto_TOML_Writer.py`` while ensuring missing sections
-    are created safely and keeping full compatibility with Mantid's V1 TOML schema:
-    - ``norm_monitor`` -> ``instrument.configuration.norm_monitor``
-    - ``trans_monitor`` -> ``instrument.configuration.trans_monitor``
-    - ``collimation`` -> ``instrument.configuration.collimation_length``
-    - ``rear_centre`` -> ``detector.configuration.rear_centre`` (``{'x': ..., 'y': ...}``)
-    - ``front_centre`` -> ``detector.configuration.front_centre`` (if provided)
-    - ``rear_scale`` -> divides existing ``detector.configuration.rear_scale`` by ``rear_scale``
-      (when ``rear_scale`` is the fitted ``I0_fit / I0_expected`` ratio, matching ``Auto_TOML_Writer.py``)
-    - ``rear_scale_absolute`` -> sets ``detector.configuration.rear_scale`` directly if provided
-    - ``wavelength`` -> ``binning.wavelength``
-    - ``binning`` -> ``binning.1d_reduction.binning``
-    - ``mask_files`` -> ``mask.mask_files`` (merged or replaced)
-    - ``h1``, ``w1``, ``h2``, ``w2`` -> ``q_resolution.<key>``
-    - ``calibration_metadata`` -> ``metadata`` (valid arbitrary keys in Mantid V1 TOML schema)
+    When updating an existing user TOML file, uses ``tomlkit`` to surgically update
+    only the relevant calibrated fields, preserving all existing comments, indentation,
+    formatting, and untouched custom tables/fields.
     """
+    if input_path and Path(input_path).exists() and _tomlkit_pkg is not None:
+        try:
+            return _update_with_tomlkit(
+                input_path,
+                output_path,
+                new_values,
+                replace_mask_files=replace_mask_files,
+            )
+        except Exception:
+            # Fall back to dictionary-based updater if tomlkit encountered unexpected syntax
+            pass
+
     if input_path and Path(input_path).exists():
         config = load_toml(input_path)
     else:

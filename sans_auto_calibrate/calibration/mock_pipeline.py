@@ -323,9 +323,17 @@ def run_mock_calibration(
 
     # Step 5: Write Final TOML + Final Verification 1D Reduction
     final_toml_path = request.output_toml or str(out_dir / f"{prefix}_final.toml")
-    wav_dict = None
-    if params.wav_min is not None and params.wav_max is not None:
-        wav_dict = {
+    has_user_file = bool(params.user_file and Path(params.user_file).exists())
+    wav_override = None
+    if request.wavelength_min is not None or request.wavelength_max is not None:
+        wav_override = {
+            "start": request.wavelength_min if request.wavelength_min is not None else params.wav_min,
+            "step": request.wav_step if request.wav_step is not None else params.wav_step,
+            "stop": request.wavelength_max if request.wavelength_max is not None else params.wav_max,
+            "type": request.wav_type if request.wav_type is not None else params.wav_type,
+        }
+    elif not has_user_file and params.wav_min is not None and params.wav_max is not None:
+        wav_override = {
             "start": params.wav_min,
             "step": params.wav_step,
             "stop": params.wav_max,
@@ -335,11 +343,11 @@ def run_mock_calibration(
         current_toml if params.enable_beam_centre else base_toml,
         final_toml_path,
         {
-            "norm_monitor": params.norm_monitor,
-            "trans_monitor": params.trans_monitor,
+            "norm_monitor": request.norm_monitor if has_user_file else params.norm_monitor,
+            "trans_monitor": request.trans_monitor if has_user_file else params.trans_monitor,
             "rear_centre": beam_centre,
-            "wavelength": wav_dict,
-            "binning": params.q_binning,
+            "wavelength": wav_override,
+            "binning": request.q_binning if has_user_file else params.q_binning,
             "mask_files": [mask_xml_path] if mask_xml_path else None,
             "h1": extracted_meta.get("h1"),
             "w1": extracted_meta.get("w1"),

@@ -14,6 +14,7 @@ dependencies = [
     "matplotlib",
     "h5py",
     "qtpy",
+    "tomlkit",
 ]
 
 [project.optional-dependencies]

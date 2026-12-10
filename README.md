@@ -257,9 +257,19 @@ print("Output TOML:", result.output_toml)
   - Writes fit curve ASCII (`*_polymer_fit.dat`) containing experimental points, fitted model curve, and metadata.
   - Automatically renders inspection plot (`*_polymer_fit.png`) with residual $\chi^2$ and fitted values.
 
-### 5. Final TOML Generation & Verification Reduction
-- Combines all determined parameters (wavelength ranges, binning, monitors, beam centres, scales, masks, resolution slits).
-- Writes a validated Mantid V1 TOML file (`*_final.toml`).
+### 5. Final TOML Generation & Style-Preserving Updates
+- **Style & Comment Preservation (`tomlkit`)**:
+  - When an existing instrument user file is supplied (e.g. `USER_LARMOR.TOML`):
+    - **Surgically updates only the relevant calibrated fields**:
+      - `detector.configuration.rear_centre` (from `FindBeamCentre`)
+      - `detector.configuration.rear_scale` (from polymer standard fit)
+      - `mask.mask_files` (adds new auto-mask XML without clearing existing masks)
+      - `q_resolution` slit geometry (`h1`, `w1`, `h2`, `w2`) & collimation if extracted from run metadata
+      - Adds `metadata` calibration timestamps and parameters
+    - **Leaves everything else in the file untouched**:
+      - All inline comments, block comments, and commented-out parameter blocks (e.g. historical scale factors) are 100% preserved.
+      - User-customized parameters (e.g., `wavelength_cut`, `radius_cut`, custom `binning`, sample changer offsets, gravity settings, detector correction file paths, transmission fitting settings) are preserved verbatim.
+  - If no existing user file is provided, generates a fresh, validated Mantid V1 TOML template from instrument defaults.
 - Executes a final verification reduction using the newly created TOML, saving publication-ready NXcanSAS `.h5` files.
 
 ### 6. Wavelength Slices & Scattering Anisotropy Verification (Final Step Diagnostics)

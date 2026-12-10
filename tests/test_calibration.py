@@ -149,3 +149,52 @@ def test_wavelength_slices_and_anisotropic_sectors(tmp_path):
     assert Path(res.artifacts["step_files"]["wavelength_slices_plot"]).exists()
     assert "anisotropic_sectors_plot" in res.artifacts["step_files"]
     assert Path(res.artifacts["step_files"]["anisotropic_sectors_plot"]).exists()
+
+
+def test_user_larmor_toml_preservation(tmp_path):
+    """Verify that updating USER_LARMOR.TOML only modifies relevant fields."""
+    from pathlib import Path
+    user_file = Path("USER_LARMOR.TOML")
+    assert user_file.exists()
+
+    settings = AppSettings(output_dir=str(tmp_path))
+    req = CalibrationRequest(
+        sample_run="103920",
+        instrument="LARMOR",
+        user_file=str(user_file),
+        fit_backend="sasview",
+    )
+    res = run_mock_calibration(req, settings, log=lambda m: None)
+    assert res.status == "completed"
+
+    out_text = Path(res.output_toml).read_text(encoding="utf-8")
+
+    # Verify comments and custom sections are preserved
+    assert "# Sample Changer - normal offset is 0.32" in out_text
+    assert "#Monitors to use" in out_text
+    assert "# Negative indicates log" in out_text
+    assert "# add in radius and wavelength cut to remove Bragg peaks from the sapphire window" in out_text
+    assert "# do not comment delta_r out" in out_text
+    assert "# Can be: Linear / Logarithmic / Polynomial" in out_text
+    assert "#END OF FILE" in out_text
+    assert "wavelength_cut = 3.0" in out_text
+    assert "radius_cut = 0.3" in out_text
+    assert "DIRECT_M1_9Feb24" in out_text
+    assert "80tubeCalibration" in out_text
+    assert "MASK_circular_20x20_8x8mm_07Dec2026.xml" in out_text
+    assert "Polynomial" in out_text
+    assert "polynomial_order = 3" in out_text
+    assert "delta_r = 0.008" in out_text
+
+    # Verify that rear_scale was updated in-place
+    scale_lines = [l for l in out_text.splitlines() if l.strip().startswith("rear_scale =")]
+    assert len(scale_lines) == 1
+    # Initial scale in file was 0.012, should be updated
+    assert "rear_scale = 0.012" not in out_text
+    assert "rear_scale =" in scale_lines[0]
+
+    # Verify that rear_centre was updated in-place
+    centre_lines = [l for l in out_text.splitlines() if "rear_centre" in l and not l.strip().startswith("#")]
+    assert len(centre_lines) == 1
+    assert "rear_centre = {x=0.02, y=0.0}" not in out_text
+
