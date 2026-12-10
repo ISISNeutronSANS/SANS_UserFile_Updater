@@ -153,6 +153,7 @@ def run_mock_calibration(
     } if params.enable_metadata_extraction else {}
 
     # Step 2: Initial 1D I(Q) (perturbed beam centre smearing + scale offset)
+    log("STEP: Running Step 1 initial 1D reduction...")
     q = np.geomspace(0.005, 0.35, 110)
     true_scale_offset = float(request.extra_params.get("mock_scale_offset", 1.18))
     ideal_true = poly_gauss_coil_eval(q, params.i0_expected, params.rg, params.mw_by_mn, params.background)
@@ -184,6 +185,7 @@ def run_mock_calibration(
     bc_err = init_err
     current_toml = base_toml
     if params.enable_beam_centre:
+        log("STEP: Running Step 2 finding beam centre...")
         bc_x = round(params.xstart + float(rng.normal(0.0, 0.004)), 6)
         bc_y = round(params.ystart + float(rng.normal(0.0, 0.004)), 6)
         beam_centre = {"x": bc_x, "y": bc_y}
@@ -202,6 +204,7 @@ def run_mock_calibration(
         current_toml = step1_toml
         output_files.append(step1_toml)
 
+        log("STEP: Running Step 3 re-reducing with calibrated beam centre...")
         bc_i = np.maximum(
             ideal_true * true_scale_offset + rng.normal(0.0, 0.015 * ideal_true),
             1e-4,
@@ -225,6 +228,7 @@ def run_mock_calibration(
     rear_scale_after: Optional[float] = initial_rear_scale
     fit_params: Dict[str, Any] = {}
     if params.enable_scale_fit:
+        log("STEP: Sanitizing workspace and fitting polymer standard (polyGaussCoil)...")
         backend_choice = (params.fit_backend or "mantid").lower()
         if backend_choice in ("sasview", "sasmodels"):
             try:
@@ -322,6 +326,7 @@ def run_mock_calibration(
             artifacts["step_files"]["fit_plot"] = str(png_path)
 
     # Step 5: Write Final TOML + Final Verification 1D Reduction
+    log("STEP: Writing final TOML configuration...")
     final_toml_path = request.output_toml or str(out_dir / f"{prefix}_final.toml")
     has_user_file = bool(params.user_file and Path(params.user_file).exists())
     wav_override = None
@@ -370,6 +375,7 @@ def run_mock_calibration(
     output_files.append(final_toml_path)
     artifacts["final_toml"] = final_toml_path
 
+    log("STEP: Running final verification reduction...")
     applied_div = scale_factor if (scale_factor and scale_factor > 0) else 1.0
     final_i = np.maximum(bc_i / applied_div, 1e-4)
     final_err = bc_err / applied_div
@@ -426,6 +432,7 @@ def run_mock_calibration(
     # Step 6: 2Å Wavelength Slices across the used wavelength band
     wavelength_slice_files: List[str] = []
     if params.enable_wavelength_slices and params.wav_min is not None and params.wav_max is not None:
+        log(f"STEP: Generating {params.wavelength_slice_step:g}Å wavelength slices...")
         slices = make_wavelength_slices(params.wav_min, params.wav_max, step=params.wavelength_slice_step)
         slice_plot_data: List[Dict[str, Any]] = []
 
@@ -473,6 +480,7 @@ def run_mock_calibration(
     # Step 7: 4 Anisotropic Sectors (20° opening every 90°, no mirrored sectors)
     anisotropic_sector_files: List[str] = []
     if params.enable_anisotropic_sectors:
+        log("STEP: Generating 4 anisotropic sectors (20° every 90°)...")
         sectors = make_anisotropic_sectors(
             opening_angle=params.sector_opening_angle,
             step_angle=params.sector_step_angle,

@@ -98,16 +98,59 @@ class ReductionRunner:
                 f"{project_root}{os.pathsep}{existing_pp}" if existing_pp else project_root
             )
             env.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
+            env.setdefault("PYTHONUNBUFFERED", "1")
+
+            stdout_lines: List[str] = []
+            stderr_lines: List[str] = []
 
             try:
-                proc = subprocess.run(
+                import threading
+
+                proc = subprocess.Popen(
                     cmd,
-                    capture_output=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
                     text=True,
-                    timeout=settings.reduction_timeout_seconds,
+                    bufsize=1,
                     env=env,
                     cwd=project_root,
                 )
+
+                def _reader(pipe, lines_accum, is_err=False):
+                    try:
+                        for line in iter(pipe.readline, ""):
+                            clean = line.rstrip("\r\n")
+                            if clean:
+                                lines_accum.append(clean)
+                                self._log(f"[{request.job_id}] {clean}")
+                    finally:
+                        pipe.close()
+
+                t_out = threading.Thread(target=_reader, args=(proc.stdout, stdout_lines, False))
+                t_err = threading.Thread(target=_reader, args=(proc.stderr, stderr_lines, True))
+                t_out.daemon = True
+                t_err.daemon = True
+                t_out.start()
+                t_err.start()
+
+                try:
+                    proc.wait(timeout=settings.reduction_timeout_seconds)
+                except subprocess.TimeoutExpired as exc:
+                    proc.kill()
+                    return CalibrationResult(
+                        job_id=request.job_id,
+                        status="failed",
+                        sample_run=request.sample_run,
+                        strategy=strategy_name,
+                        message=f"Calibration timed out after {settings.reduction_timeout_seconds}s.",
+                        error=str(exc),
+                        started_at=started_at,
+                        completed_at=datetime.now(timezone.utc).isoformat(),
+                    )
+
+                t_out.join(timeout=2.0)
+                t_err.join(timeout=2.0)
+
             except FileNotFoundError as exc:
                 return CalibrationResult(
                     job_id=request.job_id,
@@ -119,22 +162,6 @@ class ReductionRunner:
                     started_at=started_at,
                     completed_at=datetime.now(timezone.utc).isoformat(),
                 )
-            except subprocess.TimeoutExpired as exc:
-                return CalibrationResult(
-                    job_id=request.job_id,
-                    status="failed",
-                    sample_run=request.sample_run,
-                    strategy=strategy_name,
-                    message=f"Calibration timed out after {settings.reduction_timeout_seconds}s.",
-                    error=str(exc),
-                    started_at=started_at,
-                    completed_at=datetime.now(timezone.utc).isoformat(),
-                )
-
-            if proc.stdout.strip():
-                self._log(f"[{request.job_id}] stdout:\n{proc.stdout.strip()}")
-            if proc.stderr.strip():
-                self._log(f"[{request.job_id}] stderr:\n{proc.stderr.strip()}")
 
             if res_path.exists():
                 result = CalibrationResult.from_dict(
@@ -142,13 +169,14 @@ class ReductionRunner:
                 )
                 return result
 
+            err_summary = "\n".join(stderr_lines).strip() or "\n".join(stdout_lines).strip()
             return CalibrationResult(
                 job_id=request.job_id,
                 status="failed",
                 sample_run=request.sample_run,
                 strategy=strategy_name,
                 message=f"Worker exited with code {proc.returncode} without producing a result.",
-                error=proc.stderr.strip() or proc.stdout.strip() or f"Exit code {proc.returncode}",
+                error=err_summary or f"Exit code {proc.returncode}",
                 started_at=started_at,
                 completed_at=datetime.now(timezone.utc).isoformat(),
             )

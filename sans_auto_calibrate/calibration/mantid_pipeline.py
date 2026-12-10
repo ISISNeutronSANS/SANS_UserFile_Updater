@@ -23,6 +23,7 @@ from sans_auto_calibrate.calibration.masking import run_mantid_auto_mask
 from sans_auto_calibrate.calibration.poly_gauss_coil import (
     fit_poly_gauss_coil_sasview,
     fit_poly_gauss_coil_scipy,
+    poly_gauss_coil_eval,
     register_poly_gauss_coil,
 )
 from sans_auto_calibrate.config import AppSettings
@@ -399,21 +400,60 @@ def run_mantid_calibration(
     beam_centre: Optional[Dict[str, float]] = None
     ws_bc_name = ws_init_name
     if params.enable_beam_centre:
+        log("STEP: Running Step 2 finding beam centre...")
+
+        # Determine starting coordinates:
+        # If request explicitly specifies xstart/ystart, use them.
+        # When user_file is provided, pass None so Mantid automatically uses the user file's existing rear_centre.
+        has_user_file = bool(params.user_file and Path(params.user_file).exists())
+        if request.xstart is not None and request.ystart is not None:
+            find_xstart: Optional[float] = float(request.xstart)
+            find_ystart: Optional[float] = float(request.ystart)
+        elif has_user_file:
+            find_xstart = None
+            find_ystart = None
+        else:
+            find_xstart = params.xstart
+            find_ystart = params.ystart
+
         log(
             f"Running FindBeamCentre(rlow={params.rlow}, rupp={params.rupp}, "
-            f"MaxIter={params.max_iter}, xstart={params.xstart}, ystart={params.ystart})"
+            f"MaxIter={params.max_iter}, xstart={find_xstart}, ystart={find_ystart})"
         )
+        kwargs: Dict[str, Any] = {}
+        if find_xstart is not None:
+            kwargs["xstart"] = find_xstart
+        if find_ystart is not None:
+            kwargs["ystart"] = find_ystart
+
         centres = ici.FindBeamCentre(
             params.rlow,
             params.rupp,
             MaxIter=params.max_iter,
-            xstart=params.xstart,
-            ystart=params.ystart,
+            **kwargs,
         )
         bc_x = float(centres["pos1"])
         bc_y = float(centres["pos2"])
+
+        # SANS TOML expects coordinates in METRES.
+        # Detectors have active area radius < 1.0 m; values in mm (|x| > 2.0) must be converted to metres.
+        if abs(bc_x) > 2.0:
+            bc_x = bc_x / 1000.0
+        if abs(bc_y) > 2.0:
+            bc_y = bc_y / 1000.0
+
+        # Divergence safety check: if beam centre is outside physical detector bounds, retain previous centre
+        existing_centre = base_cfg.get("detector", {}).get("configuration", {}).get("rear_centre", {})
+        if abs(bc_x) > 0.8 or abs(bc_y) > 0.8:
+            log(
+                f"WARNING: Found beam centre ({bc_x:.4f}, {bc_y:.4f}) m is outside physical detector bounds (>0.8m). "
+                f"Retaining existing user file centre {existing_centre}."
+            )
+            bc_x = float(existing_centre.get("x", params.xstart))
+            bc_y = float(existing_centre.get("y", params.ystart))
+
         beam_centre = {"x": bc_x, "y": bc_y}
-        log(f"Found beam centre: x={bc_x:.6f}, y={bc_y:.6f}")
+        log(f"Calibrated beam centre (metres): x={bc_x:.6f}, y={bc_y:.6f}")
 
         step1_toml = str(out_dir / f"{prefix}_step1_beamcentre.toml")
         update_sans_toml(
@@ -425,6 +465,7 @@ def run_mantid_calibration(
         current_toml = step1_toml
         output_files.append(step1_toml)
 
+        log("STEP: Running Step 3 re-reducing with calibrated beam centre...")
         ws_bc_name, bc_files, _ = _reduce_1d_step(
             request=request,
             settings=settings,
@@ -444,130 +485,193 @@ def run_mantid_calibration(
     rear_scale_after: Optional[float] = initial_rear_scale
     fit_params: Dict[str, Any] = {}
     if params.enable_scale_fit:
-        fit_ws = mtd[ws_bc_name]
-        q_vals = np.asarray(fit_ws.readX(0), dtype=np.float64)
-        if len(q_vals) == len(fit_ws.readY(0)) + 1:
-            q_vals = 0.5 * (q_vals[:-1] + q_vals[1:])
-        y_vals = np.asarray(fit_ws.readY(0), dtype=np.float64)
-        e_vals = np.asarray(fit_ws.readE(0), dtype=np.float64)
+        log("STEP: Sanitizing workspace and fitting polymer standard (polyGaussCoil)...")
 
-        fit_backend = (params.fit_backend or "mantid").lower()
-        fit_done = False
+        # 1. Sanitize workspace in Mantid ADS using ReplaceSpecialValues
+        fit_input_ws = ws_bc_name
+        try:
+            from mantid.simpleapi import ReplaceSpecialValues
+            clean_ws = f"{ws_bc_name}_clean"
+            ReplaceSpecialValues(
+                InputWorkspace=ws_bc_name,
+                OutputWorkspace=clean_ws,
+                NaNValue=0.0,
+                InfinityValue=0.0,
+                BigNumberThreshold=1e9,
+            )
+            fit_input_ws = clean_ws
+        except Exception as exc:
+            log(f"ReplaceSpecialValues note: {exc}")
 
-        if fit_backend in ("sasview", "sasmodels"):
-            try:
-                log(
-                    f"Fitting polymer standard using SasView / sasmodels (poly_gauss_coil) "
-                    f"in Q range [{params.q1}, {params.q2}] with i_zero={params.i0_expected}, "
-                    f"rg={params.rg}, polydispersity={params.mw_by_mn} fixed; fitting scale and background."
-                )
-                res_fit = fit_poly_gauss_coil_sasview(
+        fit_ws = mtd[fit_input_ws]
+        q_raw = np.asarray(fit_ws.readX(0), dtype=np.float64)
+        if len(q_raw) == len(fit_ws.readY(0)) + 1:
+            q_raw = 0.5 * (q_raw[:-1] + q_raw[1:])
+        y_raw = np.asarray(fit_ws.readY(0), dtype=np.float64)
+        e_raw = np.asarray(fit_ws.readE(0), dtype=np.float64)
+
+        # 2. Array-level sanitization: filter out NaNs, Infs, non-positive or unphysical values
+        valid_mask = (
+            np.isfinite(q_raw)
+            & np.isfinite(y_raw)
+            & np.isfinite(e_raw)
+            & (q_raw > 0.0)
+            & (y_raw > 0.0)
+            & (e_raw >= 0.0)
+        )
+        q_vals = q_raw[valid_mask]
+        y_vals = y_raw[valid_mask]
+        e_vals = e_raw[valid_mask]
+
+        in_range_count = int(np.sum((q_vals >= params.q1) & (q_vals <= params.q2)))
+        if in_range_count < 3:
+            log(
+                f"WARNING: Insufficient valid points ({in_range_count}) in Q range "
+                f"[{params.q1}, {params.q2}] for polymer fit. Retaining default rear_scale={initial_rear_scale}."
+            )
+            scale_factor = 1.0
+            rear_scale_after = initial_rear_scale
+            q_fit = np.linspace(params.q1, params.q2, 50)
+            y_fit = poly_gauss_coil_eval(
+                q_fit,
+                params.i0_expected,
+                params.rg,
+                params.mw_by_mn,
+                params.background,
+            )
+            fit_params = {
+                "I0_fit": params.i0_expected,
+                "I0_err": 0.0,
+                "I0_expected": params.i0_expected,
+                "Rg": params.rg,
+                "Mw_by_Mn": params.mw_by_mn,
+                "Background": params.background,
+                "q1": params.q1,
+                "q2": params.q2,
+                "scale_factor": 1.0,
+                "rear_scale_before": initial_rear_scale,
+                "rear_scale_after": rear_scale_after,
+                "chi2": 0.0,
+                "backend": "insufficient_data_fallback",
+            }
+        else:
+            fit_backend = (params.fit_backend or "mantid").lower()
+            fit_done = False
+
+            if fit_backend in ("sasview", "sasmodels"):
+                try:
+                    log(
+                        f"Fitting polymer standard using SasView / sasmodels (poly_gauss_coil) "
+                        f"in Q range [{params.q1}, {params.q2}] with i_zero={params.i0_expected}, "
+                        f"rg={params.rg}, polydispersity={params.mw_by_mn} fixed; fitting scale and background."
+                    )
+                    res_fit = fit_poly_gauss_coil_sasview(
+                        q_vals,
+                        y_vals,
+                        e_vals,
+                        instrument=params.instrument,
+                        q1=params.q1,
+                        q2=params.q2,
+                        i0_expected=params.i0_expected,
+                        rg=params.rg,
+                        mw_by_mn=params.mw_by_mn,
+                        background_init=params.background,
+                    )
+                    i0_fit = float(res_fit["I0"])
+                    i0_err = float(res_fit["I0_err"])
+                    scale_factor = float(res_fit["scale_factor"])
+                    chi2 = float(res_fit["chi2"])
+                    q_fit = np.asarray(res_fit["q_fit"], dtype=np.float64)
+                    y_fit = np.asarray(res_fit["y_fit_curve"], dtype=np.float64)
+                    fit_backend = "sasview"
+                    fit_done = True
+                except Exception as exc:
+                    log(f"SasView fit failed ({exc}); falling back to Mantid / SciPy fit.")
+                    fit_backend = "mantid"
+
+            if not fit_done and fit_backend == "mantid":
+                reg_source = register_poly_gauss_coil(params.instrument, params.fit_module_name)
+                log(f"Registered polyGaussCoil ({reg_source})")
+                try:
+                    try:
+                        from mantid.api import FunctionFactory
+                        ff_names = FunctionFactory.getFunctionNames()
+                    except Exception:
+                        ff_names = []
+                    instr_func = f"polyGaussCoil_{params.instrument}"
+                    func_name = instr_func if instr_func in ff_names else "polyGaussCoil"
+
+                    fit_string = (
+                        f"name={func_name},I0={params.i0_expected},Rg={params.rg},"
+                        f"Mw_by_Mn={params.mw_by_mn},Background={params.background}"
+                    )
+                    Fit(
+                        Function=fit_string,
+                        InputWorkspace=fit_input_ws,
+                        Ties=params.fit_ties,
+                        StartX=params.q1,
+                        EndX=params.q2,
+                        CreateOutput=True,
+                    )
+                    param_tbl = mtd[f"{fit_input_ws}_Parameters"]
+                    i0_fit = float(param_tbl.row(0)["Value"])
+                    i0_err = float(param_tbl.row(0).get("Error", 0.0))
+                    chi2_row = [param_tbl.row(i) for i in range(param_tbl.rowCount()) if "Cost" in str(param_tbl.row(i).get("Name", ""))]
+                    chi2 = float(chi2_row[0]["Value"]) if chi2_row else 0.0
+
+                    fit_out_ws = mtd[f"{fit_input_ws}_Workspace"]
+                    q_fit = np.asarray(fit_out_ws.readX(1), dtype=np.float64)
+                    if len(q_fit) == len(fit_out_ws.readY(1)) + 1:
+                        q_fit = 0.5 * (q_fit[:-1] + q_fit[1:])
+                    y_fit = np.asarray(fit_out_ws.readY(1), dtype=np.float64)
+                    scale_factor = i0_fit / params.i0_expected
+                    fit_backend = "mantid"
+                    fit_done = True
+                except Exception as exc:
+                    log(f"Mantid Fit fallback to SciPy ({exc})")
+                    fit_backend = "scipy_fallback"
+
+            if not fit_done:
+                res_fit = fit_poly_gauss_coil_scipy(
                     q_vals,
                     y_vals,
                     e_vals,
-                    instrument=params.instrument,
                     q1=params.q1,
                     q2=params.q2,
-                    i0_expected=params.i0_expected,
-                    rg=params.rg,
-                    mw_by_mn=params.mw_by_mn,
+                    i0_init=params.i0_expected,
+                    rg_init=params.rg,
+                    mw_by_mn_init=params.mw_by_mn,
                     background_init=params.background,
+                    ties=params.fit_ties,
                 )
                 i0_fit = float(res_fit["I0"])
                 i0_err = float(res_fit["I0_err"])
-                scale_factor = float(res_fit["scale_factor"])
+                scale_factor = i0_fit / params.i0_expected
                 chi2 = float(res_fit["chi2"])
                 q_fit = np.asarray(res_fit["q_fit"], dtype=np.float64)
                 y_fit = np.asarray(res_fit["y_fit_curve"], dtype=np.float64)
-                fit_backend = "sasview"
-                fit_done = True
-            except Exception as exc:
-                log(f"SasView fit failed ({exc}); falling back to Mantid / SciPy fit.")
-                fit_backend = "mantid"
+                fit_backend = "scipy"
 
-        if not fit_done and fit_backend == "mantid":
-            reg_source = register_poly_gauss_coil(params.instrument, params.fit_module_name)
-            log(f"Registered polyGaussCoil ({reg_source})")
-            try:
-                try:
-                    from mantid.api import FunctionFactory
-                    ff_names = FunctionFactory.getFunctionNames()
-                except Exception:
-                    ff_names = []
-                instr_func = f"polyGaussCoil_{params.instrument}"
-                func_name = instr_func if instr_func in ff_names else "polyGaussCoil"
-
-                fit_string = (
-                    f"name={func_name},I0={params.i0_expected},Rg={params.rg},"
-                    f"Mw_by_Mn={params.mw_by_mn},Background={params.background}"
-                )
-                Fit(
-                    Function=fit_string,
-                    InputWorkspace=ws_bc_name,
-                    Ties=params.fit_ties,
-                    StartX=params.q1,
-                    EndX=params.q2,
-                    CreateOutput=True,
-                )
-                param_tbl = mtd[f"{ws_bc_name}_Parameters"]
-                i0_fit = float(param_tbl.row(0)["Value"])
-                i0_err = float(param_tbl.row(0).get("Error", 0.0))
-                chi2_row = [param_tbl.row(i) for i in range(param_tbl.rowCount()) if "Cost" in str(param_tbl.row(i).get("Name", ""))]
-                chi2 = float(chi2_row[0]["Value"]) if chi2_row else 0.0
-
-                fit_out_ws = mtd[f"{ws_bc_name}_Workspace"]
-                q_fit = np.asarray(fit_out_ws.readX(1), dtype=np.float64)
-                if len(q_fit) == len(fit_out_ws.readY(1)) + 1:
-                    q_fit = 0.5 * (q_fit[:-1] + q_fit[1:])
-                y_fit = np.asarray(fit_out_ws.readY(1), dtype=np.float64)
-                scale_factor = i0_fit / params.i0_expected
-                fit_backend = "mantid"
-                fit_done = True
-            except Exception as exc:
-                log(f"Mantid Fit fallback to SciPy ({exc})")
-                fit_backend = "scipy_fallback"
-
-        if not fit_done:
-            res_fit = fit_poly_gauss_coil_scipy(
-                q_vals,
-                y_vals,
-                e_vals,
-                q1=params.q1,
-                q2=params.q2,
-                i0_init=params.i0_expected,
-                rg_init=params.rg,
-                mw_by_mn_init=params.mw_by_mn,
-                background_init=params.background,
-                ties=params.fit_ties,
+            rear_scale_after = initial_rear_scale / scale_factor
+            fit_params = {
+                "I0_fit": i0_fit,
+                "I0_err": i0_err,
+                "I0_expected": params.i0_expected,
+                "Rg": params.rg,
+                "Mw_by_Mn": params.mw_by_mn,
+                "Background": params.background,
+                "q1": params.q1,
+                "q2": params.q2,
+                "scale_factor": scale_factor,
+                "rear_scale_before": initial_rear_scale,
+                "rear_scale_after": rear_scale_after,
+                "chi2": chi2,
+                "backend": fit_backend,
+            }
+            log(
+                f"Polymer fit ({fit_backend}): I0_fit={i0_fit:.4f} (expected {params.i0_expected:.4f}), "
+                f"scale_factor={scale_factor:.5f}, rear_scale: {initial_rear_scale:.5f} -> {rear_scale_after:.5f}"
             )
-            i0_fit = float(res_fit["I0"])
-            i0_err = float(res_fit["I0_err"])
-            scale_factor = i0_fit / params.i0_expected
-            chi2 = float(res_fit["chi2"])
-            q_fit = np.asarray(res_fit["q_fit"], dtype=np.float64)
-            y_fit = np.asarray(res_fit["y_fit_curve"], dtype=np.float64)
-            fit_backend = "scipy"
-
-        rear_scale_after = initial_rear_scale / scale_factor
-        fit_params = {
-            "I0_fit": i0_fit,
-            "I0_err": i0_err,
-            "I0_expected": params.i0_expected,
-            "Rg": params.rg,
-            "Mw_by_Mn": params.mw_by_mn,
-            "Background": params.background,
-            "q1": params.q1,
-            "q2": params.q2,
-            "scale_factor": scale_factor,
-            "rear_scale_before": initial_rear_scale,
-            "rear_scale_after": rear_scale_after,
-            "chi2": chi2,
-            "backend": fit_backend,
-        }
-        log(
-            f"Polymer fit ({fit_backend}): I0_fit={i0_fit:.4f} (expected {params.i0_expected:.4f}), "
-            f"scale_factor={scale_factor:.5f}, rear_scale: {initial_rear_scale:.5f} -> {rear_scale_after:.5f}"
-        )
 
         fit_dat = out_dir / f"{prefix}_polymer_fit.dat"
         save_fit_curve_ascii(

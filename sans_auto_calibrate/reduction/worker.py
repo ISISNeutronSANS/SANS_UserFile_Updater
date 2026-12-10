@@ -12,6 +12,14 @@ from sans_auto_calibrate.calibration.mantid_pipeline import run_mantid_calibrati
 from sans_auto_calibrate.calibration.mock_pipeline import run_mock_calibration
 
 def main() -> int:
+    try:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(line_buffering=True)
+        if hasattr(sys.stderr, "reconfigure"):
+            sys.stderr.reconfigure(line_buffering=True)
+    except Exception:
+        pass
+
     parser = argparse.ArgumentParser(description="Subprocess worker for SANS calibration")
     parser.add_argument("--request", type=Path, required=True, help="Path to request JSON")
     parser.add_argument("--settings", type=Path, required=True, help="Path to settings JSON")

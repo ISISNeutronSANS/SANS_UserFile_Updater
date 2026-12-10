@@ -259,6 +259,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.mock_quick_check)
 
         layout.addStretch(1)
+        self.manual_panel = panel
         return panel
 
     def _refresh_strategy_combo(self) -> None:
@@ -306,6 +307,27 @@ class MainWindow(QMainWindow):
         stamp = datetime.now().strftime("%H:%M:%S")
         self.log_text.appendPlainText(f"[{stamp}] {message}")
 
+        clean = message.strip()
+        if clean.startswith("[") and "]" in clean:
+            clean = clean.split("]", 1)[1].strip()
+
+        active = getattr(self, "_active_run", "")
+        run_prefix = f"Run {active}: " if active else ""
+
+        if clean.startswith("STEP:"):
+            step_desc = clean[5:].strip()
+            self.statusBar().showMessage(f"{run_prefix}{step_desc}", 0)
+        elif "Finding beam centre" in clean or "FindBeamCentre" in clean:
+            self.statusBar().showMessage(f"{run_prefix}Finding beam centre...", 0)
+        elif "Fitting polymer standard" in clean or "polyGaussCoil" in clean:
+            self.statusBar().showMessage(f"{run_prefix}Fitting polymer standard...", 0)
+        elif "Wavelength slices" in clean or "wavelength slices" in clean:
+            self.statusBar().showMessage(f"{run_prefix}Generating 2Å wavelength slices...", 0)
+        elif "anisotropic sectors" in clean or "Anisotropic sectors" in clean:
+            self.statusBar().showMessage(f"{run_prefix}Generating 4 anisotropic sectors...", 0)
+        elif "verification reduction" in clean:
+            self.statusBar().showMessage(f"{run_prefix}Running final verification reduction...", 0)
+
     def _on_auto_select_toggled(self, checked: bool) -> None:
         self._settings.auto_select_new_datasets = checked
 
@@ -325,6 +347,11 @@ class MainWindow(QMainWindow):
         prefix = self.output_prefix_edit.text().strip() or None
         strategy = self.strategy_combo.currentText()
 
+        if hasattr(self, "manual_panel"):
+            self.manual_panel.setEnabled(False)
+        self.run_btn.setText("Starting reduction...")
+        self.statusBar().showMessage(f"Submitting reduction for run {sample_run}...", 0)
+
         req = CalibrationRequest(
             sample_run=sample_run,
             can_run=can_run,
@@ -341,14 +368,23 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(f"Queued reduction for run {request.sample_run}...", 4000)
 
     def _on_job_started(self, request: CalibrationRequest) -> None:
-        self.statusBar().showMessage(f"Reducing run {request.sample_run}...", 0)
+        self._active_run = str(request.sample_run)
+        if hasattr(self, "manual_panel"):
+            self.manual_panel.setEnabled(False)
+        self.run_btn.setText("Calibration in progress...")
+        self.statusBar().showMessage(f"Starting reduction for run {request.sample_run}...", 0)
 
     def _on_job_completed(self, result: CalibrationResult) -> None:
+        self._active_run = ""
+        if hasattr(self, "manual_panel"):
+            self.manual_panel.setEnabled(True)
+        self.run_btn.setText("Run Reduction Now")
+
         if result.status == "completed":
             self.append_log(
                 f"[{result.job_id}] Completed run {result.sample_run}: {result.message}"
             )
-            self.statusBar().showMessage(f"Completed run {result.sample_run}", 5000)
+            self.statusBar().showMessage(f"Completed run {result.sample_run} successfully.", 8000)
             for file_path in result.output_files:
                 p = Path(file_path)
                 if p.suffix.lower() in (".h5", ".hdf5", ".dat", ".txt"):
@@ -367,7 +403,7 @@ class MainWindow(QMainWindow):
             )
             if result.error:
                 self.append_log(result.error)
-            self.statusBar().showMessage(f"Failed run {result.sample_run}", 8000)
+            self.statusBar().showMessage(f"Failed run {result.sample_run}: {result.message}", 10000)
 
     def add_dataset_file(self, file_path: str | Path, select: bool = True) -> Optional[ReducedDataset]:
         try:

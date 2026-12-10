@@ -83,13 +83,22 @@ def fit_poly_gauss_coil_scipy(
 
     q_arr = np.asarray(q, dtype=np.float64)
     y_arr = np.asarray(intensity, dtype=np.float64)
-    mask = np.isfinite(q_arr) & np.isfinite(y_arr) & (q_arr >= q1) & (q_arr <= q2)
+    mask = (
+        np.isfinite(q_arr)
+        & np.isfinite(y_arr)
+        & (q_arr >= q1)
+        & (q_arr <= q2)
+        & (q_arr > 0)
+        & (y_arr > 0)
+    )
 
     sigma = None
     if intensity_err is not None:
         e_arr = np.asarray(intensity_err, dtype=np.float64)
         mask &= np.isfinite(e_arr) & (e_arr > 0)
         sigma = e_arr[mask]
+    else:
+        sigma = np.maximum(y_arr[mask] * 0.05, 1e-6)
 
     q_fit = q_arr[mask]
     y_fit = y_arr[mask]
@@ -255,14 +264,21 @@ def fit_poly_gauss_coil_sasview(
 
     q_arr = np.asarray(q, dtype=np.float64)
     y_arr = np.asarray(intensity, dtype=np.float64)
-    mask = np.isfinite(q_arr) & np.isfinite(y_arr) & (q_arr >= q1_val) & (q_arr <= q2_val)
+    mask = (
+        np.isfinite(q_arr)
+        & np.isfinite(y_arr)
+        & (q_arr >= q1_val)
+        & (q_arr <= q2_val)
+        & (q_arr > 0)
+        & (y_arr > 0)
+    )
 
     if intensity_err is not None:
         e_arr = np.asarray(intensity_err, dtype=np.float64)
-        mask &= np.isfinite(e_arr) & (e_arr > 0)
-        sigma = e_arr[mask]
+        mask &= np.isfinite(e_arr) & (e_arr >= 0)
+        sigma = np.where(e_arr[mask] > 0, e_arr[mask], np.maximum(y_arr[mask] * 0.05, 1e-6))
     else:
-        sigma = np.maximum(np.abs(y_arr[mask]) * 0.05, 1e-6)
+        sigma = np.maximum(y_arr[mask] * 0.05, 1e-6)
 
     q_fit = q_arr[mask]
     y_fit = y_arr[mask]

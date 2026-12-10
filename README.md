@@ -243,11 +243,18 @@ print("Output TOML:", result.output_toml)
   - LOQ aperture labels $\rightarrow$ mapped to resolution parameters.
 
 ### 3. Beam Centre Finding
-- Executes `ISISCommandInterface.FindBeamCentre(rlow, rupp, MaxIter, xstart, ystart)`.
+- Executes `ISISCommandInterface.FindBeamCentre(rlow, rupp, MaxIter, xstart, ystart)`:
+  - **Starting Coordinates**: When a `user_file` is provided, `xstart` and `ystart` default to `None` so Mantid automatically initializes the search directly from the user file's existing `rear_centre` (or instrument definition).
+  - **Unit Safety**: Coordinates returned by Mantid in millimetres are converted to metres ($|x| > 2.0\text{ m} \rightarrow x / 1000.0$) before being written into TOML configuration, avoiding unit divergence.
+  - **Divergence Guard**: If the found beam centre lies outside physical detector boundaries ($>0.8\text{ m}$), the pipeline retains the original valid centre and logs a clear diagnostic warning.
 - Updates `detector.configuration.rear_centre = {x: ..., y: ...}` in the TOML configuration.
 - Re-runs 1D reduction with the updated beam centre.
 
 ### 4. Polymer Standard Fit (`polyGaussCoil` / `poly_gauss_coil`)
+- **Pre-Fit Workspace Sanitization**:
+  - Automatically runs Mantid's `ReplaceSpecialValues` algorithm on the input workspace to convert `NaN`, `Inf`, and extreme values to $0.0$ before fitting.
+  - Filters numpy data arrays to ensure only finite, positive intensities and errors within $[Q_{\min}, Q_{\max}]$ are passed to the fitters.
+  - Gracefully falls back without terminating the pipeline if zero valid points are detected in the fitting range.
 - Evaluates the polymer standard scattering curve and adjusts the detector scale factor:
   $$\text{rear\_scale}_{\text{new}} = \frac{\text{rear\_scale}_{\text{old}}}{\text{scale\_factor}}$$
 - **Instrument Parameter Lookup (`gauss_coil_fit_SANS_group.py`)**:
