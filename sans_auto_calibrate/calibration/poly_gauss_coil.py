@@ -29,11 +29,13 @@ def poly_gauss_coil_eval(
     z = (q_arr * rg_val) ** 2 / (1.0 + 2.0 * u)
 
     p = np.empty_like(z, dtype=np.float64)
-    small = z < 1e-5
+    small = z <= 1e-4
     if np.any(small):
         zs = z[small]
-        # Taylor expansion at Z -> 0: P(Z) ~ 1 - (1 + 2U)/3 * Z
-        p[small] = 1.0 - ((1.0 + 2.0 * u) / 3.0) * zs
+        # Taylor expansion at Z -> 0: P(Z) ~ 1 - (1 + 2U)/3 * Z + (1 + 5U + 6U^2)/12 * Z^2
+        c1 = (1.0 + 2.0 * u) / 3.0
+        c2 = (1.0 + 5.0 * u + 6.0 * (u ** 2)) / 12.0
+        p[small] = 1.0 - c1 * zs + c2 * (zs ** 2)
 
     normal = ~small
     if np.any(normal):

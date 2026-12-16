@@ -24,6 +24,9 @@ class AutoMaskResult:
     total_spectra: int
     upper_threshold: float
     lower_threshold: float
+    proton_charge_normalized: bool = False
+    qc_proton_charge: Optional[float] = None
+    flood_proton_charge: Optional[float] = None
 
 
 def _reshape_spectra_to_2d(values: np.ndarray) -> np.ndarray:
@@ -75,6 +78,19 @@ def _extract_2d_and_mask_indices(ws_int: Any, masked_ws: Any, min_spec: int, max
     return counts, is_masked
 
 
+def _extract_ws_proton_charge(ws: Any) -> Optional[float]:
+    try:
+        run = ws.getRun()
+        for prop in ("gd_prtn_chrg", "proton_charge"):
+            if run.hasProperty(prop):
+                val = float(run.getProperty(prop).value)
+                if val > 0:
+                    return val
+    except Exception:
+        pass
+    return None
+
+
 def run_mantid_auto_mask(
     *,
     qc_path: Optional[str],
@@ -83,6 +99,7 @@ def run_mantid_auto_mask(
     prefix: str,
     upper_threshold: float = 5.0,
     lower_threshold: float = 70.0,
+    normalize_by_proton_charge: bool = True,
     min_spec: Optional[int] = None,
     max_spec: Optional[int] = None,
     log: Optional[Callable[[str], None]] = None,
@@ -102,6 +119,7 @@ def run_mantid_auto_mask(
         Load,
         MaskDetectorsIf,
         SaveMask,
+        Scale,
     )
 
     def _log(msg: str) -> None:
@@ -123,6 +141,8 @@ def run_mantid_auto_mask(
     spec_range: Optional[Tuple[int, int]] = None
     qc_bool = None
     flood_bool = None
+    qc_charge: Optional[float] = None
+    flood_charge: Optional[float] = None
 
     if qc_path:
         _log(f"Auto-masking: loading Quiet Counts run '{qc_path}'")
@@ -131,6 +151,18 @@ def run_mantid_auto_mask(
         spec_range = (s_min, s_max)
         total_spectra = s_max - s_min + 1
         qc_int = Integration(InputWorkspace=qc_ws, OutputWorkspace="_auto_mask_qc_int")
+
+        if normalize_by_proton_charge:
+            qc_charge = _extract_ws_proton_charge(qc_ws)
+            if qc_charge and qc_charge > 0:
+                _log(f"Normalizing Quiet Counts by proton charge: {qc_charge:.4f} uA.h")
+                Scale(
+                    InputWorkspace=qc_int,
+                    Factor=1.0 / qc_charge,
+                    Operation="Multiply",
+                    OutputWorkspace="_auto_mask_qc_int",
+                )
+
         qc_sel = MaskDetectorsIf(
             InputWorkspace=qc_int,
             Mode="SelectIf",
@@ -148,6 +180,7 @@ def run_mantid_auto_mask(
         qc_2d = _reshape_spectra_to_2d(qc_counts)
         ny, nx = qc_2d.shape
         qc_h5 = output_dir / f"{prefix}_mask_qc_2d.h5"
+        qc_units = "counts/uA.h" if qc_charge else "counts"
         save_2d_nxcansas(
             qc_h5,
             qx=np.arange(nx, dtype=np.float64),
@@ -161,9 +194,10 @@ def run_mantid_auto_mask(
                 "y_label": "Detector Y",
                 "threshold": upper_threshold,
                 "masked_count": qc_masked_count,
+                "proton_charge": qc_charge or 0.0,
             },
             q_units="px",
-            i_units="counts",
+            i_units=qc_units,
         )
         diagnostic_files.append(str(qc_h5))
 
@@ -173,6 +207,18 @@ def run_mantid_auto_mask(
         s_min, s_max = spec_range if spec_range else _detect_detector_spec_range(fl_ws, min_spec, max_spec)
         total_spectra = s_max - s_min + 1
         fl_int = Integration(InputWorkspace=fl_ws, OutputWorkspace="_auto_mask_flood_int")
+
+        if normalize_by_proton_charge:
+            flood_charge = _extract_ws_proton_charge(fl_ws)
+            if flood_charge and flood_charge > 0:
+                _log(f"Normalizing Flood/RT5 by proton charge: {flood_charge:.4f} uA.h")
+                Scale(
+                    InputWorkspace=fl_int,
+                    Factor=1.0 / flood_charge,
+                    Operation="Multiply",
+                    OutputWorkspace="_auto_mask_flood_int",
+                )
+
         fl_sel = MaskDetectorsIf(
             InputWorkspace=fl_int,
             Mode="SelectIf",
@@ -190,6 +236,7 @@ def run_mantid_auto_mask(
         fl_2d = _reshape_spectra_to_2d(fl_counts)
         ny, nx = fl_2d.shape
         fl_h5 = output_dir / f"{prefix}_mask_flood_2d.h5"
+        fl_units = "counts/uA.h" if flood_charge else "counts"
         save_2d_nxcansas(
             fl_h5,
             qx=np.arange(nx, dtype=np.float64),
@@ -203,9 +250,10 @@ def run_mantid_auto_mask(
                 "y_label": "Detector Y",
                 "threshold": lower_threshold,
                 "masked_count": flood_masked_count,
+                "proton_charge": flood_charge or 0.0,
             },
             q_units="px",
-            i_units="counts",
+            i_units=fl_units,
         )
         diagnostic_files.append(str(fl_h5))
 
@@ -259,6 +307,9 @@ def run_mantid_auto_mask(
         total_spectra=total_spectra,
         upper_threshold=float(upper_threshold),
         lower_threshold=float(lower_threshold),
+        proton_charge_normalized=bool(qc_charge or flood_charge),
+        qc_proton_charge=qc_charge,
+        flood_proton_charge=flood_charge,
     )
 
 
@@ -268,6 +319,7 @@ def run_mock_auto_mask(
     prefix: str,
     upper_threshold: float = 5.0,
     lower_threshold: float = 70.0,
+    normalize_by_proton_charge: bool = True,
     seed: int = 42,
     shape: Tuple[int, int] = (96, 128),
     log: Optional[Callable[[str], None]] = None,
@@ -276,6 +328,10 @@ def run_mock_auto_mask(
     rng = np.random.default_rng(seed)
     ny, nx = shape
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    qc_charge = 15.0295 if normalize_by_proton_charge else None
+    flood_charge = 15.0249 if normalize_by_proton_charge else None
+    unit_str = "counts/uA.h" if normalize_by_proton_charge else "counts"
 
     # Synthetic Quiet Counts: Poisson low background + hot pixels & noisy edge column
     qc_img = rng.poisson(0.4, size=(ny, nx)).astype(np.float64)
@@ -326,9 +382,10 @@ def run_mock_auto_mask(
             "y_label": "Detector Y",
             "threshold": upper_threshold,
             "masked_count": qc_count,
+            "proton_charge": qc_charge or 0.0,
         },
         q_units="px",
-        i_units="counts",
+        i_units=unit_str,
     )
 
     fl_h5 = output_dir / f"{prefix}_mask_flood_2d.h5"
@@ -345,9 +402,10 @@ def run_mock_auto_mask(
             "y_label": "Detector Y",
             "threshold": lower_threshold,
             "masked_count": flood_count,
+            "proton_charge": flood_charge or 0.0,
         },
         q_units="px",
-        i_units="counts",
+        i_units=unit_str,
     )
 
     comb_h5 = output_dir / f"{prefix}_mask_combined_2d.h5"
@@ -369,9 +427,10 @@ def run_mock_auto_mask(
     )
 
     if log:
+        norm_note = f" (normalized by proton charge: {qc_charge:.2f} uA.h)" if normalize_by_proton_charge else ""
         log(
             f"Mock auto-masking: QC masked {qc_count}, Flood masked {flood_count}, "
-            f"Combined {total_count}/{total_spectra} -> {mask_xml_path.name}"
+            f"Combined {total_count}/{total_spectra} -> {mask_xml_path.name}{norm_note}"
         )
 
     return AutoMaskResult(
@@ -383,4 +442,7 @@ def run_mock_auto_mask(
         total_spectra=total_spectra,
         upper_threshold=float(upper_threshold),
         lower_threshold=float(lower_threshold),
+        proton_charge_normalized=bool(normalize_by_proton_charge),
+        qc_proton_charge=qc_charge,
+        flood_proton_charge=flood_charge,
     )

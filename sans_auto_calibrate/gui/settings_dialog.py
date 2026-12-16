@@ -144,6 +144,26 @@ class SettingsDialog(QDialog):
         diag_row.addStretch(1)
         mantid_form.addRow("Diagnostic Slices & Sectors:", diag_row)
 
+        self.enable_auto_mask_check = QCheckBox("Enable 2D Auto-Masking")
+        self.mask_norm_proton_check = QCheckBox("Normalize Masking by Proton Charge (uA.h)")
+        mask_opts_row = QHBoxLayout()
+        mask_opts_row.addWidget(self.enable_auto_mask_check)
+        mask_opts_row.addWidget(self.mask_norm_proton_check)
+        mask_opts_row.addStretch(1)
+        mantid_form.addRow("Auto-Masking Options:", mask_opts_row)
+
+        self.mask_upper_spin = QtWidgets.QDoubleSpinBox()
+        self.mask_upper_spin.setRange(0.01, 100000.0)
+        self.mask_upper_spin.setDecimals(2)
+        self.mask_upper_spin.setValue(5.0)
+        mantid_form.addRow("Quiet Counts Upper Threshold:", self.mask_upper_spin)
+
+        self.mask_lower_spin = QtWidgets.QDoubleSpinBox()
+        self.mask_lower_spin.setRange(0.01, 100000.0)
+        self.mask_lower_spin.setDecimals(2)
+        self.mask_lower_spin.setValue(70.0)
+        mantid_form.addRow("Flood/RT5 Lower Threshold:", self.mask_lower_spin)
+
         self.conda_env_edit = QLineEdit()
         mantid_form.addRow("Mantid Conda Environment:", self.conda_env_edit)
 
@@ -264,6 +284,10 @@ class SettingsDialog(QDialog):
         self.save_unsub_can_check.setChecked(s.save_unsubtracted_and_can)
         self.enable_wav_slices_check.setChecked(s.enable_wavelength_slices)
         self.enable_aniso_sectors_check.setChecked(s.enable_anisotropic_sectors)
+        self.enable_auto_mask_check.setChecked(s.enable_auto_mask)
+        self.mask_norm_proton_check.setChecked(s.mask_normalize_proton_charge)
+        self.mask_upper_spin.setValue(s.mask_upper_threshold)
+        self.mask_lower_spin.setValue(s.mask_lower_threshold)
         self.conda_env_edit.setText(s.conda_env)
         self.conda_exe_edit.setText(s.conda_executable)
         self.python_exe_edit.setText(s.python_executable)
@@ -306,6 +330,10 @@ class SettingsDialog(QDialog):
             save_unsubtracted_and_can=self.save_unsub_can_check.isChecked(),
             enable_wavelength_slices=self.enable_wav_slices_check.isChecked(),
             enable_anisotropic_sectors=self.enable_aniso_sectors_check.isChecked(),
+            enable_auto_mask=self.enable_auto_mask_check.isChecked(),
+            mask_normalize_proton_charge=self.mask_norm_proton_check.isChecked(),
+            mask_upper_threshold=self.mask_upper_spin.value(),
+            mask_lower_threshold=self.mask_lower_spin.value(),
             custom_strategies_dir=self.custom_strategies_edit.text().strip(),
             conda_env=self.conda_env_edit.text().strip(),
             conda_executable=self.conda_exe_edit.text().strip() or "conda",

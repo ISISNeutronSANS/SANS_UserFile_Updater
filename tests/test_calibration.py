@@ -1,5 +1,6 @@
 """Unit tests for sans_auto_calibrate calibration pipelines, parameter lookups, and fitters."""
 
+from pathlib import Path
 import numpy as np
 import pytest
 
@@ -60,6 +61,81 @@ def test_poly_gauss_coil_eval():
     assert len(vals) == 3
     assert np.all(vals > 0)
     assert vals[0] > vals[1] > vals[2]  # monotonic decrease in Q
+
+
+def test_poly_gauss_coil_small_z_precision():
+    """Test low-Z Taylor series continuity and agreement with direct calculation."""
+    rg = 50.0
+    u = 0.03
+    mw = 1.0 + u
+    # Test across z = 1e-4 boundary:
+    # z = (q * rg)^2 / (1 + 2u) -> q = sqrt(z * (1 + 2u)) / rg
+    z_below = 0.99e-4
+    z_above = 1.01e-4
+    q_below = np.sqrt(z_below * (1.0 + 2.0 * u)) / rg
+    q_above = np.sqrt(z_above * (1.0 + 2.0 * u)) / rg
+
+    val_below = poly_gauss_coil_eval(q_below, i0=1.0, rg=rg, mw_by_mn=mw, background=0.0)
+    val_above = poly_gauss_coil_eval(q_above, i0=1.0, rg=rg, mw_by_mn=mw, background=0.0)
+
+    # Must be continuous across the boundary with relative difference < 1e-5
+    assert np.isclose(val_below, val_above, rtol=1e-5)
+    assert val_below < 1.0
+    assert val_above < val_below  # strictly decreasing
+
+
+def test_mono_derivative_rg_continuity_and_accuracy():
+    """Verify continuity of Debye analytical derivative across qr=0.8 boundary and against finite diff."""
+    from sans_auto_calibrate.calibration.gauss_coil_fit_SANS_group import (
+        _mono_first_derivative_rg,
+        _mono_core_from_params,
+    )
+
+    class DummyParams:
+        def __init__(self, rg):
+            self.rg = rg
+        def __call__(self, name):
+            if name == "Rg":
+                return self.rg
+            return 0.0
+
+    rg = 50.0
+    params = DummyParams(rg)
+
+    # Calculate q values corresponding to qr = 0.79999 and 0.80001
+    q_below = np.sqrt(0.79999) / rg
+    q_above = np.sqrt(0.80001) / rg
+
+    d_below = _mono_first_derivative_rg(params, q_below)
+    d_above = _mono_first_derivative_rg(params, q_above)
+
+    # Must be negative (monotonically decreasing with Rg) and continuous across boundary
+    assert d_below < 0.0
+    assert d_above < 0.0
+    assert np.isclose(d_below, d_above, rtol=1e-4)
+
+    # Compare against central finite difference at qr = 1.0 (> 0.8)
+    q_test = np.sqrt(1.0) / rg
+    d_analytical = _mono_first_derivative_rg(params, q_test)
+
+    h = 1e-4
+    params_plus = DummyParams(rg + h)
+    params_minus = DummyParams(rg - h)
+    f_plus = _mono_core_from_params(params_plus, q_test)
+    f_minus = _mono_core_from_params(params_minus, q_test)
+    d_numerical = (f_plus - f_minus) / (2.0 * h)
+
+    assert np.isclose(d_analytical, d_numerical, rtol=1e-4)
+
+
+def test_gauss_coil_proxy_module():
+    """Verify that root gauss_coil_fit_SANS_group proxy exports identical factory and presets."""
+    import gauss_coil_fit_SANS_group as proxy_mod
+    import sans_auto_calibrate.calibration.gauss_coil_fit_SANS_group as direct_mod
+
+    assert proxy_mod.GaussCoilFactory is direct_mod.GaussCoilFactory
+    assert proxy_mod._PRESETS == direct_mod._PRESETS
+    assert proxy_mod._DEFAULT_BACKGROUND == direct_mod._DEFAULT_BACKGROUND
 
 
 def test_sasview_fitting_with_lookup(tmp_path):
@@ -197,4 +273,96 @@ def test_user_larmor_toml_preservation(tmp_path):
     centre_lines = [l for l in out_text.splitlines() if "rear_centre" in l and not l.strip().startswith("#")]
     assert len(centre_lines) == 1
     assert "rear_centre = {x=0.02, y=0.0}" not in out_text
+
+
+def test_aperture_normalization_mm(tmp_path):
+    """Verify that aperture dimensions written to TOML are always in millimetres (mm)."""
+    from sans_auto_calibrate.io.toml_writer import update_sans_toml, load_toml
+
+    out_file = tmp_path / "test_apertures.toml"
+    # Provide apertures in metres (<= 0.5) and one in mm (> 0.5)
+    new_vals = {
+        "h1": 0.020,  # 20 mm in metres
+        "w1": 0.020,
+        "h2": 0.008,  # 8 mm in metres
+        "w2": 6.0,    # already in mm
+    }
+    update_sans_toml(None, out_file, new_vals, instrument="LARMOR")
+    doc = load_toml(out_file)
+    qres = doc["q_resolution"]
+    assert qres["h1"] == 20.0
+    assert qres["w1"] == 20.0
+    assert qres["h2"] == 8.0
+    assert qres["w2"] == 6.0
+
+
+def test_auto_mask_proton_charge_normalization(tmp_path):
+    """Verify that auto-masking normalizes counts by proton charge when requested."""
+    from sans_auto_calibrate.calibration.masking import run_mock_auto_mask
+
+    res_norm = run_mock_auto_mask(
+        output_dir=tmp_path / "norm",
+        prefix="test_norm",
+        upper_threshold=5.0,
+        lower_threshold=70.0,
+        normalize_by_proton_charge=True,
+    )
+    assert res_norm.proton_charge_normalized is True
+    assert res_norm.qc_proton_charge is not None
+    assert res_norm.qc_proton_charge > 0.0
+
+    res_raw = run_mock_auto_mask(
+        output_dir=tmp_path / "raw",
+        prefix="test_raw",
+        upper_threshold=5.0,
+        lower_threshold=70.0,
+        normalize_by_proton_charge=False,
+    )
+    assert res_raw.proton_charge_normalized is False
+
+
+def test_larmor_testdata_reduction(tmp_path):
+    """Verify end-to-end mock calibration using LARMOR testdata and USER_263D_Changer_r100461.TOML."""
+    from sans_auto_calibrate.io.toml_writer import load_toml
+
+    larmor_toml = Path("tests/testdata/USER_263D_Changer_r100461.TOML")
+    assert larmor_toml.exists()
+
+    settings = AppSettings(
+        instrument="LARMOR",
+        user_file=str(larmor_toml),
+        output_dir=str(tmp_path),
+        data_search_dirs=["tests/testdata", "tests/testdata/rawdata"],
+    )
+    req = CalibrationRequest(
+        instrument="LARMOR",
+        sample_run="100464",
+        can_run="100463",
+        sample_trans="100462",
+        can_trans="100461",
+        user_file=str(larmor_toml),
+        fit_backend="scipy",
+    )
+    res = run_mock_calibration(req, settings, log=lambda m: None)
+    assert res.status == "completed"
+    assert Path(res.output_toml).exists()
+
+    # Check that output TOML preserved comments and updated calibration
+    out_doc = load_toml(res.output_toml)
+    assert out_doc["instrument"]["name"] == "LARMOR"
+    assert "rear_scale" in out_doc["detector"]["configuration"]
+    assert "rear_centre" in out_doc["detector"]["configuration"]
+
+
+def test_legacy_scripts_deprecation():
+    """Verify that importing legacy prototype scripts raises DeprecationWarning."""
+    import warnings
+    with warnings.catch_warnings(record=True) as recorded:
+        warnings.simplefilter("always")
+        import Auto_TOML_Writer  # noqa: F401
+        import Masking_2D_data   # noqa: F401
+
+    dep_warnings = [w for w in recorded if issubclass(w.category, DeprecationWarning)]
+    assert len(dep_warnings) >= 2
+
 

@@ -110,16 +110,46 @@ def _extract_nexus_metadata(Load: Any, sample_path: str, instrument: str) -> Dic
             meta["h1"] = j2_v
         if j2_h is not None:
             meta["w1"] = j2_h
+    elif instrument == "LARMOR":
+        a1v = _prop("A1VGap")
+        a1h = _prop("A1HGap")
+        if a1v is not None:
+            meta["h1"] = a1v
+        if a1h is not None:
+            meta["w1"] = a1h
+        s1v = _prop("S1VGap") or _prop("Sample_Height")
+        s1h = _prop("S1HGap") or _prop("Sample_Width")
+        if s1v is not None:
+            meta["h2"] = s1v
+        if s1h is not None:
+            meta["w2"] = s1h
+        collimation = _prop("Bench_Lift") or _prop("collimation_length")
+        if collimation is not None:
+            meta["collimation"] = collimation
     else:
         for key, target in (
             ("Sample_Height", "h2"),
             ("Sample_Width", "w2"),
             ("J2_VGAP", "h1"),
             ("J2_HGAP", "w1"),
+            ("A1VGap", "h1"),
+            ("A1HGap", "w1"),
+            ("S1VGap", "h2"),
+            ("S1HGap", "w2"),
         ):
             val = _prop(key)
             if val is not None:
                 meta[target] = val
+
+    # Ensure all slit dimensions are strictly in millimetres (mm)
+    for k in ("h1", "w1", "h2", "w2"):
+        if k in meta and isinstance(meta[k], (int, float)):
+            f = float(meta[k])
+            if 0.0 < f <= 0.5:
+                meta[k] = f * 1000.0
+            else:
+                meta[k] = f
+
     return meta
 
 
@@ -303,6 +333,7 @@ def run_mantid_calibration(
                 prefix=prefix,
                 upper_threshold=params.mask_upper_threshold,
                 lower_threshold=params.mask_lower_threshold,
+                normalize_by_proton_charge=params.mask_normalize_proton_charge,
                 min_spec=params.min_spec,
                 max_spec=params.max_spec,
                 log=log,
@@ -318,6 +349,9 @@ def run_mantid_calibration(
                 "total_spectra": mask_res.total_spectra,
                 "upper_threshold": mask_res.upper_threshold,
                 "lower_threshold": mask_res.lower_threshold,
+                "proton_charge_normalized": mask_res.proton_charge_normalized,
+                "qc_proton_charge": mask_res.qc_proton_charge,
+                "flood_proton_charge": mask_res.flood_proton_charge,
                 "diagnostic_files": mask_res.diagnostic_files,
             }
             artifacts["mask"] = mask_info

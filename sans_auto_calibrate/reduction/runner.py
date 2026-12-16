@@ -136,7 +136,13 @@ class ReductionRunner:
                 try:
                     proc.wait(timeout=settings.reduction_timeout_seconds)
                 except subprocess.TimeoutExpired as exc:
-                    proc.kill()
+                    if sys.platform == "win32":
+                        try:
+                            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+                        except Exception:
+                            proc.kill()
+                    else:
+                        proc.kill()
                     return CalibrationResult(
                         job_id=request.job_id,
                         status="failed",

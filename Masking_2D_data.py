@@ -1,55 +1,59 @@
-# import mantid algorithms, numpy and matplotlib
+"""DEPRECATED: Masking_2D_data prototype.
 
-from mantid.simpleapi import *
+This script is deprecated and superseded by `sans_auto_calibrate.calibration.masking`.
+Use `sans_auto_calibrate.calibration.masking.run_mantid_auto_mask` or the GUI / IPC trigger service.
+"""
 
-import matplotlib.pyplot as plt
+import warnings
 
-import numpy as np
+warnings.warn(
+    "Masking_2D_data.py is deprecated and superseded by sans_auto_calibrate.calibration.masking.",
+    DeprecationWarning,
+    stacklevel=2,
+)
 
- 
 
- 
+def main():
+    try:
+        from mantid.simpleapi import Integration, MaskDetectorsIf, mtd  # type: ignore[import-not-found]
+    except ImportError:
+        print("Mantid is required to run Masking_2D_data.py standalone.")
+        return
 
-####### Preload ZOOM dataset ZOOM00057215 (Quiet Counts 25_5)
+    # Preload ZOOM dataset ZOOM00057215 (Quiet Counts 25_5)
+    masking_threshold_upper = 5
+    zoom_ws_name_qc = "ZOOM00057215"
+    min_spec = 0
+    max_spec = 98303
 
-MASKING_THRESHOLD_UPPER = 5
+    if zoom_ws_name_qc in mtd:
+        zoom_ws = mtd[zoom_ws_name_qc]
+        zoom_ws_int = Integration(InputWorkspace=zoom_ws)
+        MaskDetectorsIf(
+            InputWorkspace=zoom_ws_int,
+            Mode="SelectIf",
+            Operator="GreaterEqual",
+            Value=masking_threshold_upper,
+            StartWorkspaceIndex=min_spec,
+            EndWorkspaceIndex=max_spec,
+        )
 
-ZOOM_WS_NAME_QC = 'ZOOM00057215'
+    # Preload ZOOM dataset ZOOM00058130 (RT5 26_1)
+    masking_threshold_lower = 70
+    zoom_ws_name_rt5 = "ZOOM00058130"
 
-MIN_SPEC = 0
+    if zoom_ws_name_rt5 in mtd:
+        zoom_ws = mtd[zoom_ws_name_rt5]
+        zoom_ws_int = Integration(InputWorkspace=zoom_ws)
+        MaskDetectorsIf(
+            InputWorkspace=zoom_ws_int,
+            Mode="SelectIf",
+            Operator="LessEqual",
+            Value=masking_threshold_lower,
+            StartWorkspaceIndex=min_spec,
+            EndWorkspaceIndex=max_spec,
+        )
 
-MAX_SPEC = 98303
 
- 
-
-zoom_ws = mtd[ZOOM_WS_NAME_QC]
-
-zoom_ws_int = Integration(InputWorkspace=zoom_ws)
-
-upperQC_masked_ws = MaskDetectorsIf(InputWorkspace=zoom_ws_int, Mode="SelectIf", Operator="GreaterEqual", Value=MASKING_THRESHOLD_UPPER, StartWorkspaceIndex=MIN_SPEC, EndWorkspaceIndex=MAX_SPEC)
-
- 
-
- 
-
-####### Preload ZOOM dataset ZOOM00058130 (RT5 26_1)
-
-MASKING_THRESHOLD_LOWER = 70
-
-ZOOM_WS_NAME_RT5 = 'ZOOM00058130'
-
-MIN_SPEC = 0
-
-MAX_SPEC = 98303
-
- 
-
-zoom_ws = mtd[ZOOM_WS_NAME_RT5]
-
-zoom_ws_int = Integration(InputWorkspace=zoom_ws)
-
-lowerRT5_masked_ws = MaskDetectorsIf(InputWorkspace=zoom_ws_int, Mode="SelectIf", Operator="LessEqual", Value=MASKING_THRESHOLD_LOWER, StartWorkspaceIndex=MIN_SPEC, EndWorkspaceIndex=MAX_SPEC)
-
- 
-
-#both_masked_ws = ?
+if __name__ == "__main__":
+    main()

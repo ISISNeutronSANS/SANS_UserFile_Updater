@@ -91,13 +91,13 @@ INSTRUMENT_PRESETS: Dict[str, InstrumentPreset] = {
         instrument="LARMOR",
         detector_string="rear",
         rlow=60.0,
-        rupp=250.0,
-        xstart=0.0,
-        ystart=0.0,
+        rupp=240.0,
+        xstart=-0.006,
+        ystart=0.001,
         max_iter=30,
         wav_min=0.9,
         wav_max=13.0,
-        wav_step=0.03,
+        wav_step=0.025,
         wav_type="Log",
         q1=0.009,
         q2=0.15,
@@ -106,7 +106,7 @@ INSTRUMENT_PRESETS: Dict[str, InstrumentPreset] = {
         mw_by_mn=1.03,
         background=0.001,
         fit_ties="Mw_by_Mn=1.03,Rg=58.8",
-        q_binning="0.005,-0.09,0.04,-0.04,0.8",
+        q_binning="0.0045,-0.08,0.7",
         norm_monitor="M1",
         trans_monitor="M4",
     ),
@@ -183,52 +183,56 @@ class AppSettings:
     """Configuration for calibration paths, Mantid conda env, IPC server, and defaults."""
 
     # Instrument & ISIS SANS files
-    instrument: str = "ZOOM"
-    user_file: str = ""
-    data_search_dirs: List[str] = field(default_factory=list)
-    raw_data_dir: str = "\\\\isis\\inst$\\NDXZOOM\\Instrument\\data\\cycle_25_5"
+    instrument: str = "LARMOR"
+    user_file: str = "tests/testdata/USER_263D_Changer_r100461.TOML"
+    data_search_dirs: List[str] = field(
+        default_factory=lambda: ["tests/testdata", "tests/testdata/rawdata"]
+    )
+    raw_data_dir: str = "tests/testdata/rawdata"
     run_filename_template: str = "auto"
     output_dir: str = "./calibration_output"
 
-    # Default runs
-    default_sample_trans: str = "55947"
-    default_sample_direct: str = "55945"
-    default_can_trans: str = "55945"
-    default_can_direct: str = "55945"
-    default_can_run: str = "55944"
+    # Default runs (LARMOR Cycle 26_3)
+    default_sample_run: str = "100464"
+    default_sample_trans: str = "100462"
+    default_sample_direct: str = "100461"
+    default_can_trans: str = "100461"
+    default_can_direct: str = "100461"
+    default_can_run: str = "100463"
     default_qc_run: str = ""
     default_flood_run: str = ""
 
     # Calibration & reduction defaults
     default_strategy: str = "auto_calibrate"
-    wavelength_min: Optional[float] = 4.3
-    wavelength_max: Optional[float] = 16.5
-    wav_step: float = 0.03
+    wavelength_min: Optional[float] = 0.9
+    wavelength_max: Optional[float] = 13.0
+    wav_step: float = 0.025
     wav_type: str = "Log"
-    q_binning: str = "0.005,-0.09,0.04,-0.04,0.8"
+    q_binning: str = "0.0045,-0.08,0.7"
     norm_monitor: str = "M1"
     trans_monitor: str = "M4"
 
     # Beam centre finder
-    rlow: float = 80.0
-    rupp: float = 280.0
-    xstart: float = -0.21
-    ystart: float = -0.026
+    rlow: float = 60.0
+    rupp: float = 240.0
+    xstart: float = -0.006
+    ystart: float = 0.001
     max_iter: int = 30
 
     # Polymer standard fit (polyGaussCoil)
     q1: float = 0.009
     q2: float = 0.15
-    i0_expected: float = 52.4
-    rg: float = 59.1
+    i0_expected: float = 55.8
+    rg: float = 58.8
     mw_by_mn: float = 1.03
     background: float = 0.001
-    fit_ties: str = "Mw_by_Mn=1.03,Rg=59.1"
+    fit_ties: str = "Mw_by_Mn=1.03,Rg=58.8"
     fit_backend: str = "mantid"  # "mantid", "sasview" / "sasmodels", or "scipy"
 
     # Auto-masking thresholds (Masking_2D_data.py)
     mask_upper_threshold: float = 5.0
     mask_lower_threshold: float = 70.0
+    mask_normalize_proton_charge: bool = True
     enable_auto_mask: bool = False
     enable_beam_centre: bool = True
     enable_scale_fit: bool = True

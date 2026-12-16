@@ -39,6 +39,7 @@ class CalibrationRequest:
     flood_run: Optional[str] = None
     mask_upper_threshold: Optional[float] = None
     mask_lower_threshold: Optional[float] = None
+    mask_normalize_proton_charge: Optional[bool] = None
     min_spec: Optional[int] = None
     max_spec: Optional[int] = None
 

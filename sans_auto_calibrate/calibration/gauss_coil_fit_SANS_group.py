@@ -68,7 +68,7 @@ def _mono_first_derivative_rg(get_param_value, qval):
         C6 = +6. / 20160.
         C7 = -7. / 181440.
         return 2.0 * qval * qval * Rg * ((((((C7 * qr + C6) * qr + C5) * qr + C4) * qr + C3) * qr + C2) * qr + C1)
-    return 4.0 * qval * qval * Rg * ((math.exp(-qr) - 1.0) * (-2.0 / qr - 1.0) / (qr * qr) - 2.0 / qr)
+    return 4.0 * qval * qval * Rg * ((-(qr + 2.0) * math.exp(-qr) - qr + 2.0) / (qr ** 3))
 
 
 def _poly_core_from_params(get_param_value, Rg, polydispersity, q):
@@ -77,6 +77,8 @@ def _poly_core_from_params(get_param_value, Rg, polydispersity, q):
     z = q ** 2 * (Rg ** 2 / (1.0 + 2.0 * u))
     if polydispersity == 1.0:
         if q != 0.:
+            if z <= 1e-04:
+                return 1.0 - z / 3.0 + (z ** 2) / 12.0
             return 2.0 * (np.expm1(-z) + z) / z ** 2
         return 1.0
     else:

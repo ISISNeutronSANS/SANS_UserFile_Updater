@@ -1,0 +1,1101 @@
+2026-09-28T08:06:08  (26896) *** Timing information for refreshCachedValues: real(0.006999) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T08:06:08  (26896) *** Timing information for CRPTProxy::unloadCRPT: real(0) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T08:06:08  (26896) *** Timing information for CRPTProxy::loadCRPT: real(0.000967) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T08:06:08  (26896) *** Timing information for CRPTProxy::updateFrom: real(0.229834) thread(kernel=0.1875, user=0.046875) process(kernel=0.1875, user=0.21875)
+2026-09-28T08:06:08  (26896) *** Timing information for CRPTProxy::createFrom: real(0.233773) thread(kernel=0.1875, user=0.046875) process(kernel=0.1875, user=0.21875)
+2026-09-28T08:06:08  (26896) *** Timing information for END 100460: real(1.42449) thread(kernel=0.203125, user=0.125) process(kernel=0.234375, user=0.296875)
+2026-09-28T12:31:22  (14716) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_event.dat" is unchanged - reload skipped
+2026-09-28T12:31:22  (14716) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector.dat" is unchanged - reload skipped
+2026-09-28T12:31:22  (14716) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_1To1.dat" is unchanged - reload skipped
+2026-09-28T12:31:22  (14716) Data DAE is not being used - table (re)load skipped
+2026-09-28T12:31:23  (14716) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_event.dat" is unchanged - reload skipped
+2026-09-28T12:31:23  (14716) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector.dat" is unchanged - reload skipped
+2026-09-28T12:31:23  (14716) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_1To1.dat" is unchanged - reload skipped
+2026-09-28T12:31:23  (14716) Data DAE is not being used - table (re)load skipped
+2026-09-28T12:31:23  (26548) Number of software periods changed to 1
+2026-09-28T12:31:23  (26548) Hardware period table ignored as using software periods
+2026-09-28T12:31:23  (14716) tcbcalc: TimeRegime=1 ntc=1000 start=5.000000 end=100000.000000
+2026-09-28T12:31:23  (14716) tcbcalc: TimeRegime=2 ntc=49998 start=5.000000 end=100000.000000
+2026-09-28T12:31:23  (14716) tcbcalc: TimeRegime=3 ntc=1000 start=5.000000 end=100000.000000
+2026-09-28T12:31:24  (26548) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_event.dat" is unchanged - reload skipped
+2026-09-28T12:31:24  (26548) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector.dat" is unchanged - reload skipped
+2026-09-28T12:31:24  (26548) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_1To1.dat" is unchanged - reload skipped
+2026-09-28T12:31:24  (26548) Data DAE is not being used - table (re)load skipped
+2026-09-28T12:31:38  (26548) *** Timing information for refreshCachedValues: real(0.009053) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:31:39  (26548) BEGIN run 100461
+2026-09-28T12:31:39  (26548) Run started in software period 1
+2026-09-28T12:31:40  (26548) *** Timing information for CRPTProxy::updateFrom: real(1.374) thread(kernel=0.21875, user=0.046875) process(kernel=0.21875, user=0.0625)
+2026-09-28T12:31:40  (26548) Setting up DAE
+2026-09-28T12:31:40  (26548) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:31:40  (26548) Number of time regimes = 3
+2026-09-28T12:31:40  (26548) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:31:40  (26548) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:31:40  (26548) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:31:40  (26548) Using 0 data into dae cards
+2026-09-28T12:31:40  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:31:40  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:31:40  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:31:40  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:31:40  (26548) TS2 Pulse Veto() is DISABLED (counted 14834) frames
+2026-09-28T12:31:40  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:31:40  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:31:40  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:31:40  (26548) External Veto 1() is ENABLED (vetoed 60) frames
+2026-09-28T12:31:40  (26548) External Veto 2() is DISABLED (counted 14834) frames
+2026-09-28T12:31:40  (26548) External Veto 3() is DISABLED (counted 14834) frames
+2026-09-28T12:31:40  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:31:42  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:31:42  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:31:42  (28544) zero last address workaround
+2026-09-28T12:31:42  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:31:42  (28544) Finished clear of DAE memory
+2026-09-28T12:31:42  (26548) *** Timing information for Clear histogram memory: real(2.20663) thread(kernel=0, user=0) process(kernel=0.296875, user=0.078125)
+2026-09-28T12:31:42  (26548) Programming Time channels
+2026-09-28T12:31:42  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:31:42  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:31:42  (26548) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:31:42  (26548) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:31:42  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:31:42  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:31:42  (26548) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:31:42  (26548) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:31:42  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:31:42  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:31:42  (26548) Programming POSLUT
+2026-09-28T12:31:42  (26548) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:31:42  (26548) MPOS: 0 to 0
+2026-09-28T12:31:42  (26548) MODN: 4 to 13
+2026-09-28T12:31:42  (26548) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:31:43  (26548) *** Detector Card 1 not used
+2026-09-28T12:31:44  (26548) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:31:44  (26548) MPOS: 0 to 3071
+2026-09-28T12:31:44  (26548) MODN: 1 to 14
+2026-09-28T12:31:44  (26548) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:31:44  (26548) Card 2 using event mode - addmap not updated
+2026-09-28T12:31:44  (26548) Software periods enabled
+2026-09-28T12:31:44  (26548) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:31:45  (26548) Disabling hardware periods
+2026-09-28T12:31:45  (26548) *** Timing information for refreshCachedValues: real(0.007001) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:31:45  (26548) Setting vetos
+2026-09-28T12:31:45  (26548) Enabling FIFO veto
+2026-09-28T12:31:45  (26548) Disabling SMP veto
+2026-09-28T12:31:45  (26548) Enabling EXTERNAL veto 0
+2026-09-28T12:31:45  (26548) Enabling EXTERNAL veto 1
+2026-09-28T12:31:45  (26548) Disabling EXTERNAL veto 2
+2026-09-28T12:31:45  (26548) Disabling EXTERNAL veto 3
+2026-09-28T12:31:45  (26548) Disabling Fermi Chopper veto 0
+2026-09-28T12:31:45  (26548) Disabling TS2 Pulse veto
+2026-09-28T12:31:45  (26548) Disabling ISIS 50Hz veto
+2026-09-28T12:31:45  (26548) Clearing frames, vetos and PPP counters
+2026-09-28T12:31:45  (26548) Current dashboard monitor spectrum = 1
+2026-09-28T12:31:45  (26548) Disabling PC delayed start
+2026-09-28T12:31:45  (26548) *** Timing information for EventStore::setOutputFileName: real(0.050041) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:31:45  (26548) *** Timing information for EventStore::setOutputFileName: real(0.009522) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:31:45  (26548) Previous DAE time drift (icp - dae) = 765.997200 ms
+2026-09-28T12:31:45  (26548) Time sync delay = 0.246800 ms
+2026-09-28T12:31:45  (26548) DAE time drift (icp - dae) = 0.550900 ms
+2026-09-28T12:31:45  (26548) *** Timing information for Time to compute and set new DAE time values: real(0.002005) thread(kernel=0, user=0.015625) process(kernel=0, user=0.015625)
+2026-09-28T12:31:45  (26548) Setting new DAE time to 2026-09-28T11:31:45.300
+2026-09-28T12:31:45  (26548) *** Timing information for refreshCachedValues: real(0.007844) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:31:45  (26548) *** Timing information for BEGIN: real(6.19424) thread(kernel=0.28125, user=0.125) process(kernel=0.8125, user=0.265625)
+2026-09-28T12:32:02  (14716) Aborting run 100461
+2026-09-28T12:32:02  (14716) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:02  (14716) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:02  (14716) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:02  (14716) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:02  (14716) TS2 Pulse Veto() is DISABLED (counted 167) frames
+2026-09-28T12:32:02  (14716) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:02  (14716) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:02  (14716) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:02  (14716) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:02  (14716) External Veto 2() is DISABLED (counted 167) frames
+2026-09-28T12:32:02  (14716) External Veto 3() is DISABLED (counted 167) frames
+2026-09-28T12:32:02  (14716) Disabling PC delayed start
+2026-09-28T12:32:02  (14716) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:32:02  (14716) Good/Total uAH = 0.186891 / 0.186891
+2026-09-28T12:32:02  (14716) Good/Total frames = 168 / 168
+2026-09-28T12:32:02  (14716) *** Timing information for stopDataCollection(): real(0.02752) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:32:02  (14716) *** Timing information for refreshCachedValues: real(0.006522) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:32:02  (14716) *** Timing information for ABORT: real(0.038044) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:32:20  (14716) *** Timing information for refreshCachedValues: real(0.007069) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:32:21  (26548) BEGIN run 100461
+2026-09-28T12:32:21  (26548) Run started in software period 1
+2026-09-28T12:32:21  (26548) *** Timing information for CRPTProxy::updateFrom: real(0.05916) thread(kernel=0, user=0.0625) process(kernel=0, user=0.0625)
+2026-09-28T12:32:21  (26548) Setting up DAE
+2026-09-28T12:32:21  (26548) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:32:21  (26548) Number of time regimes = 3
+2026-09-28T12:32:21  (26548) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:32:21  (26548) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:32:21  (26548) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:32:21  (26548) Using 0 data into dae cards
+2026-09-28T12:32:21  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:21  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:21  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:21  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:21  (26548) TS2 Pulse Veto() is DISABLED (counted 169) frames
+2026-09-28T12:32:21  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:21  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:21  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:21  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:21  (26548) External Veto 2() is DISABLED (counted 169) frames
+2026-09-28T12:32:21  (26548) External Veto 3() is DISABLED (counted 169) frames
+2026-09-28T12:32:21  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:32:23  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:32:23  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:32:23  (28544) zero last address workaround
+2026-09-28T12:32:23  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:32:23  (28544) Finished clear of DAE memory
+2026-09-28T12:32:23  (26548) *** Timing information for Clear histogram memory: real(2.20652) thread(kernel=0, user=0) process(kernel=0.03125, user=0.0625)
+2026-09-28T12:32:23  (26548) Programming Time channels
+2026-09-28T12:32:23  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:32:23  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:32:23  (26548) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:32:23  (26548) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:32:23  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:32:23  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:32:23  (26548) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:32:23  (26548) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:32:23  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:32:23  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:32:23  (26548) Programming POSLUT
+2026-09-28T12:32:23  (26548) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:32:23  (26548) MPOS: 0 to 0
+2026-09-28T12:32:23  (26548) MODN: 4 to 13
+2026-09-28T12:32:23  (26548) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:32:24  (26548) *** Detector Card 1 not used
+2026-09-28T12:32:24  (26548) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:32:24  (26548) MPOS: 0 to 3071
+2026-09-28T12:32:24  (26548) MODN: 1 to 14
+2026-09-28T12:32:24  (26548) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:32:25  (26548) Card 2 using event mode - addmap not updated
+2026-09-28T12:32:25  (26548) Software periods enabled
+2026-09-28T12:32:25  (26548) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:32:25  (26548) Disabling hardware periods
+2026-09-28T12:32:25  (26548) *** Timing information for refreshCachedValues: real(0.009531) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:32:25  (26548) Setting vetos
+2026-09-28T12:32:25  (26548) Enabling FIFO veto
+2026-09-28T12:32:25  (26548) Disabling SMP veto
+2026-09-28T12:32:25  (26548) Enabling EXTERNAL veto 0
+2026-09-28T12:32:25  (26548) Enabling EXTERNAL veto 1
+2026-09-28T12:32:25  (26548) Disabling EXTERNAL veto 2
+2026-09-28T12:32:25  (26548) Disabling EXTERNAL veto 3
+2026-09-28T12:32:25  (26548) Disabling Fermi Chopper veto 0
+2026-09-28T12:32:25  (26548) Disabling TS2 Pulse veto
+2026-09-28T12:32:25  (26548) Disabling ISIS 50Hz veto
+2026-09-28T12:32:25  (26548) Clearing frames, vetos and PPP counters
+2026-09-28T12:32:25  (26548) Current dashboard monitor spectrum = 1
+2026-09-28T12:32:25  (26548) Disabling PC delayed start
+2026-09-28T12:32:26  (26548) *** Timing information for EventStore::setOutputFileName: real(0.026353) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:32:26  (26548) *** Timing information for EventStore::setOutputFileName: real(0.004452) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:32:26  (26548) Previous DAE time drift (icp - dae) = 2.558100 ms
+2026-09-28T12:32:26  (26548) Time sync delay = 0.277140 ms
+2026-09-28T12:32:26  (26548) DAE time drift (icp - dae) = 1.298900 ms
+2026-09-28T12:32:26  (26548) *** Timing information for Time to compute and set new DAE time values: real(0.002999) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:32:26  (26548) Setting new DAE time to 2026-09-28T11:32:26.172
+2026-09-28T12:32:26  (26548) *** Timing information for refreshCachedValues: real(0.006552) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:32:26  (26548) *** Timing information for BEGIN: real(5.05941) thread(kernel=0.09375, user=0.140625) process(kernel=0.65625, user=0.296875)
+2026-09-28T12:32:57  (26548) Aborting run 100461
+2026-09-28T12:32:57  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:57  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:57  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:57  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:57  (26548) TS2 Pulse Veto() is DISABLED (counted 313) frames
+2026-09-28T12:32:57  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:57  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:32:57  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:57  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:32:57  (26548) External Veto 2() is DISABLED (counted 313) frames
+2026-09-28T12:32:57  (26548) External Veto 3() is DISABLED (counted 313) frames
+2026-09-28T12:32:57  (26548) Disabling PC delayed start
+2026-09-28T12:32:57  (26548) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:32:57  (26548) Good/Total uAH = 0.348003 / 0.348003
+2026-09-28T12:32:57  (26548) Good/Total frames = 313 / 313
+2026-09-28T12:32:57  (26548) *** Timing information for stopDataCollection(): real(0.053833) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:32:57  (26548) *** Timing information for refreshCachedValues: real(0.006747) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:32:57  (26548) *** Timing information for ABORT: real(0.064257) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:36:34  (14716) *** Timing information for refreshCachedValues: real(0.006527) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:36:34  (26548) BEGIN run 100461
+2026-09-28T12:36:34  (26548) Run started in software period 1
+2026-09-28T12:36:34  (26548) *** Timing information for CRPTProxy::updateFrom: real(0.069533) thread(kernel=0, user=0.0625) process(kernel=0, user=0.0625)
+2026-09-28T12:36:34  (26548) Setting up DAE
+2026-09-28T12:36:34  (26548) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:36:34  (26548) Number of time regimes = 3
+2026-09-28T12:36:34  (26548) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:36:34  (26548) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:36:34  (26548) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:36:34  (26548) Using 0 data into dae cards
+2026-09-28T12:36:34  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:36:34  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:36:34  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:36:34  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:36:34  (26548) TS2 Pulse Veto() is DISABLED (counted 315) frames
+2026-09-28T12:36:34  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:36:34  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:36:34  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:36:34  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:36:34  (26548) External Veto 2() is DISABLED (counted 315) frames
+2026-09-28T12:36:34  (26548) External Veto 3() is DISABLED (counted 315) frames
+2026-09-28T12:36:34  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:36:36  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:36:36  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:36:36  (28544) zero last address workaround
+2026-09-28T12:36:36  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:36:36  (28544) Finished clear of DAE memory
+2026-09-28T12:36:36  (26548) *** Timing information for Clear histogram memory: real(2.20665) thread(kernel=0, user=0) process(kernel=0, user=0.09375)
+2026-09-28T12:36:36  (26548) Programming Time channels
+2026-09-28T12:36:36  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:36:36  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:36:36  (26548) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:36:36  (26548) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:36:36  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:36:36  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:36:36  (26548) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:36:36  (26548) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:36:36  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:36:36  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:36:36  (26548) Programming POSLUT
+2026-09-28T12:36:36  (26548) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:36:36  (26548) MPOS: 0 to 0
+2026-09-28T12:36:36  (26548) MODN: 4 to 13
+2026-09-28T12:36:36  (26548) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:36:37  (26548) *** Detector Card 1 not used
+2026-09-28T12:36:38  (26548) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:36:38  (26548) MPOS: 0 to 3071
+2026-09-28T12:36:38  (26548) MODN: 1 to 14
+2026-09-28T12:36:38  (26548) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:36:38  (26548) Card 2 using event mode - addmap not updated
+2026-09-28T12:36:38  (26548) Software periods enabled
+2026-09-28T12:36:38  (26548) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:36:39  (26548) Disabling hardware periods
+2026-09-28T12:36:39  (26548) *** Timing information for refreshCachedValues: real(0.007) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:36:39  (26548) Setting vetos
+2026-09-28T12:36:39  (26548) Enabling FIFO veto
+2026-09-28T12:36:39  (26548) Disabling SMP veto
+2026-09-28T12:36:39  (26548) Enabling EXTERNAL veto 0
+2026-09-28T12:36:39  (26548) Enabling EXTERNAL veto 1
+2026-09-28T12:36:39  (26548) Disabling EXTERNAL veto 2
+2026-09-28T12:36:39  (26548) Disabling EXTERNAL veto 3
+2026-09-28T12:36:39  (26548) Disabling Fermi Chopper veto 0
+2026-09-28T12:36:39  (26548) Disabling TS2 Pulse veto
+2026-09-28T12:36:39  (26548) Disabling ISIS 50Hz veto
+2026-09-28T12:36:39  (26548) Clearing frames, vetos and PPP counters
+2026-09-28T12:36:39  (26548) Current dashboard monitor spectrum = 1
+2026-09-28T12:36:39  (26548) Disabling PC delayed start
+2026-09-28T12:36:42  (26548) *** Timing information for EventStore::setOutputFileName: real(0.036238) thread(kernel=0.03125, user=0) process(kernel=0.03125, user=0)
+2026-09-28T12:36:42  (26548) *** Timing information for EventStore::setOutputFileName: real(0.005938) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:36:42  (26548) Previous DAE time drift (icp - dae) = 12.006300 ms
+2026-09-28T12:36:42  (26548) Time sync delay = 0.233280 ms
+2026-09-28T12:36:42  (26548) DAE time drift (icp - dae) = 0.474000 ms
+2026-09-28T12:36:42  (26548) *** Timing information for Time to compute and set new DAE time values: real(0.002) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:36:42  (26548) Setting new DAE time to 2026-09-28T11:36:42.15
+2026-09-28T12:36:42  (26548) *** Timing information for refreshCachedValues: real(0.006477) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:36:42  (26548) *** Timing information for BEGIN: real(7.54395) thread(kernel=0.140625, user=2.65625) process(kernel=0.40625, user=2.85938)
+2026-09-28T12:37:06  (26548) Aborting run 100461
+2026-09-28T12:37:06  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:37:06  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:37:06  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:37:06  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:37:06  (26548) TS2 Pulse Veto() is DISABLED (counted 244) frames
+2026-09-28T12:37:06  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:37:06  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:37:06  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:37:06  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:37:06  (26548) External Veto 2() is DISABLED (counted 244) frames
+2026-09-28T12:37:06  (26548) External Veto 3() is DISABLED (counted 244) frames
+2026-09-28T12:37:06  (26548) Disabling PC delayed start
+2026-09-28T12:37:06  (26548) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:37:06  (26548) Good/Total uAH = 0.270009 / 0.270009
+2026-09-28T12:37:06  (26548) Good/Total frames = 244 / 244
+2026-09-28T12:37:06  (26548) *** Timing information for stopDataCollection(): real(0.10421) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:37:06  (26548) *** Timing information for refreshCachedValues: real(0.006097) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:37:06  (26548) *** Timing information for ABORT: real(0.113471) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:40:10  (26548) *** Timing information for refreshCachedValues: real(0.008003) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:40:10  (26548) BEGIN run 100461
+2026-09-28T12:40:11  (26548) Run started in software period 1
+2026-09-28T12:40:11  (26548) *** Timing information for CRPTProxy::updateFrom: real(0.070653) thread(kernel=0, user=0.078125) process(kernel=0, user=0.078125)
+2026-09-28T12:40:11  (26548) Setting up DAE
+2026-09-28T12:40:11  (26548) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:40:11  (26548) Number of time regimes = 3
+2026-09-28T12:40:11  (26548) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:40:11  (26548) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:40:11  (26548) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:40:11  (26548) Using 0 data into dae cards
+2026-09-28T12:40:11  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:40:11  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:11  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:11  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:11  (26548) TS2 Pulse Veto() is DISABLED (counted 245) frames
+2026-09-28T12:40:11  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:11  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:11  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:40:11  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:40:11  (26548) External Veto 2() is DISABLED (counted 245) frames
+2026-09-28T12:40:11  (26548) External Veto 3() is DISABLED (counted 245) frames
+2026-09-28T12:40:11  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:40:13  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:40:13  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:40:13  (28544) zero last address workaround
+2026-09-28T12:40:13  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:40:13  (28544) Finished clear of DAE memory
+2026-09-28T12:40:13  (26548) *** Timing information for Clear histogram memory: real(2.20615) thread(kernel=0, user=0) process(kernel=0, user=0.046875)
+2026-09-28T12:40:13  (26548) Programming Time channels
+2026-09-28T12:40:13  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:40:13  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:40:13  (26548) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:40:13  (26548) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:40:13  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:40:13  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:40:13  (26548) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:40:13  (26548) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:40:13  (26548) Global Frame sync delay = 0 us
+2026-09-28T12:40:13  (26548) Electronics delay = 0 clock pulses
+2026-09-28T12:40:13  (26548) Programming POSLUT
+2026-09-28T12:40:13  (26548) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:40:13  (26548) MPOS: 0 to 0
+2026-09-28T12:40:13  (26548) MODN: 4 to 13
+2026-09-28T12:40:13  (26548) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:40:14  (26548) *** Detector Card 1 not used
+2026-09-28T12:40:14  (26548) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:40:14  (26548) MPOS: 0 to 3071
+2026-09-28T12:40:14  (26548) MODN: 1 to 14
+2026-09-28T12:40:14  (26548) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:40:15  (26548) Card 2 using event mode - addmap not updated
+2026-09-28T12:40:15  (26548) Software periods enabled
+2026-09-28T12:40:15  (26548) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:40:15  (26548) Disabling hardware periods
+2026-09-28T12:40:15  (26548) *** Timing information for refreshCachedValues: real(0.011819) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:40:15  (26548) Setting vetos
+2026-09-28T12:40:15  (26548) Enabling FIFO veto
+2026-09-28T12:40:15  (26548) Disabling SMP veto
+2026-09-28T12:40:15  (26548) Enabling EXTERNAL veto 0
+2026-09-28T12:40:15  (26548) Enabling EXTERNAL veto 1
+2026-09-28T12:40:15  (26548) Disabling EXTERNAL veto 2
+2026-09-28T12:40:15  (26548) Disabling EXTERNAL veto 3
+2026-09-28T12:40:15  (26548) Disabling Fermi Chopper veto 0
+2026-09-28T12:40:15  (26548) Disabling TS2 Pulse veto
+2026-09-28T12:40:15  (26548) Disabling ISIS 50Hz veto
+2026-09-28T12:40:15  (26548) Clearing frames, vetos and PPP counters
+2026-09-28T12:40:15  (26548) Current dashboard monitor spectrum = 1
+2026-09-28T12:40:15  (26548) Disabling PC delayed start
+2026-09-28T12:40:17  (26548) *** Timing information for EventStore::setOutputFileName: real(0.029358) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:40:18  (26548) *** Timing information for EventStore::setOutputFileName: real(0.005795) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:40:18  (26548) Previous DAE time drift (icp - dae) = 11.328500 ms
+2026-09-28T12:40:18  (26548) Time sync delay = 0.255780 ms
+2026-09-28T12:40:18  (26548) DAE time drift (icp - dae) = 0.500600 ms
+2026-09-28T12:40:18  (26548) *** Timing information for Time to compute and set new DAE time values: real(0.002158) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:40:18  (26548) Setting new DAE time to 2026-09-28T11:40:18.11
+2026-09-28T12:40:18  (26548) *** Timing information for refreshCachedValues: real(0.008828) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:40:18  (26548) *** Timing information for BEGIN: real(7.05625) thread(kernel=0.09375, user=2.03125) process(kernel=0.453125, user=2.1875)
+2026-09-28T12:40:34  (16964) Aborting run 100461
+2026-09-28T12:40:34  (16964) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:40:34  (16964) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:34  (16964) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:34  (16964) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:34  (16964) TS2 Pulse Veto() is DISABLED (counted 167) frames
+2026-09-28T12:40:34  (16964) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:34  (16964) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:40:34  (16964) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:40:34  (16964) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:40:34  (16964) External Veto 2() is DISABLED (counted 167) frames
+2026-09-28T12:40:34  (16964) External Veto 3() is DISABLED (counted 167) frames
+2026-09-28T12:40:34  (16964) Disabling PC delayed start
+2026-09-28T12:40:34  (16964) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:40:34  (16964) Good/Total uAH = 0.185187 / 0.185187
+2026-09-28T12:40:34  (16964) Good/Total frames = 167 / 167
+2026-09-28T12:40:34  (16964) *** Timing information for stopDataCollection(): real(0.025089) thread(kernel=0, user=0) process(kernel=0, user=0.015625)
+2026-09-28T12:40:34  (16964) *** Timing information for refreshCachedValues: real(0.007015) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:40:34  (16964) *** Timing information for ABORT: real(0.034029) thread(kernel=0, user=0) process(kernel=0.015625, user=0.015625)
+2026-09-28T12:49:20  (26424) *** Timing information for refreshCachedValues: real(0.007041) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:20  (26424) BEGIN run 100461
+2026-09-28T12:49:20  (26424) Run started in software period 1
+2026-09-28T12:49:20  (26424) *** Timing information for CRPTProxy::updateFrom: real(0.071745) thread(kernel=0, user=0.078125) process(kernel=0, user=0.078125)
+2026-09-28T12:49:20  (26424) Setting up DAE
+2026-09-28T12:49:20  (26424) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:49:20  (26424) Number of time regimes = 3
+2026-09-28T12:49:20  (26424) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:49:20  (26424) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:49:20  (26424) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:49:20  (26424) Using 0 data into dae cards
+2026-09-28T12:49:20  (26424) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:20  (26424) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:20  (26424) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:20  (26424) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:20  (26424) TS2 Pulse Veto() is DISABLED (counted 169) frames
+2026-09-28T12:49:20  (26424) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:20  (26424) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:20  (26424) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:20  (26424) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:20  (26424) External Veto 2() is DISABLED (counted 169) frames
+2026-09-28T12:49:20  (26424) External Veto 3() is DISABLED (counted 169) frames
+2026-09-28T12:49:20  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:49:22  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:49:22  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:49:22  (28544) zero last address workaround
+2026-09-28T12:49:22  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:49:22  (28544) Finished clear of DAE memory
+2026-09-28T12:49:23  (26424) *** Timing information for Clear histogram memory: real(2.2075) thread(kernel=0, user=0) process(kernel=0, user=0.078125)
+2026-09-28T12:49:23  (26424) Programming Time channels
+2026-09-28T12:49:23  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:49:23  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:49:23  (26424) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:49:23  (26424) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:49:23  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:49:23  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:49:23  (26424) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:49:23  (26424) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:49:23  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:49:23  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:49:23  (26424) Programming POSLUT
+2026-09-28T12:49:23  (26424) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:49:23  (26424) MPOS: 0 to 0
+2026-09-28T12:49:23  (26424) MODN: 4 to 13
+2026-09-28T12:49:23  (26424) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:49:23  (26424) *** Detector Card 1 not used
+2026-09-28T12:49:24  (26424) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:49:24  (26424) MPOS: 0 to 3071
+2026-09-28T12:49:24  (26424) MODN: 1 to 14
+2026-09-28T12:49:24  (26424) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:49:25  (26424) Card 2 using event mode - addmap not updated
+2026-09-28T12:49:25  (26424) Software periods enabled
+2026-09-28T12:49:25  (26424) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:49:25  (26424) Disabling hardware periods
+2026-09-28T12:49:25  (26424) *** Timing information for refreshCachedValues: real(0.008999) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:25  (26424) Setting vetos
+2026-09-28T12:49:25  (26424) Enabling FIFO veto
+2026-09-28T12:49:25  (26424) Disabling SMP veto
+2026-09-28T12:49:25  (26424) Enabling EXTERNAL veto 0
+2026-09-28T12:49:25  (26424) Enabling EXTERNAL veto 1
+2026-09-28T12:49:25  (26424) Disabling EXTERNAL veto 2
+2026-09-28T12:49:25  (26424) Disabling EXTERNAL veto 3
+2026-09-28T12:49:25  (26424) Disabling Fermi Chopper veto 0
+2026-09-28T12:49:25  (26424) Disabling TS2 Pulse veto
+2026-09-28T12:49:25  (26424) Disabling ISIS 50Hz veto
+2026-09-28T12:49:25  (26424) Clearing frames, vetos and PPP counters
+2026-09-28T12:49:25  (26424) Current dashboard monitor spectrum = 1
+2026-09-28T12:49:25  (26424) Disabling PC delayed start
+2026-09-28T12:49:27  (26424) *** Timing information for EventStore::setOutputFileName: real(0.022445) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:49:27  (26424) *** Timing information for EventStore::setOutputFileName: real(0.004999) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:27  (26424) Previous DAE time drift (icp - dae) = 23.676200 ms
+2026-09-28T12:49:27  (26424) Time sync delay = 0.246080 ms
+2026-09-28T12:49:27  (26424) DAE time drift (icp - dae) = 0.536100 ms
+2026-09-28T12:49:27  (26424) *** Timing information for Time to compute and set new DAE time values: real(0.002385) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:27  (26424) Setting new DAE time to 2026-09-28T11:49:27.284
+2026-09-28T12:49:27  (26424) *** Timing information for refreshCachedValues: real(0.006686) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:49:27  (26424) *** Timing information for BEGIN: real(6.52267) thread(kernel=0.109375, user=1.45313) process(kernel=0.46875, user=1.67188)
+2026-09-28T12:49:39  (26548) Aborting run 100461
+2026-09-28T12:49:39  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:39  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:39  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:39  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:39  (26548) TS2 Pulse Veto() is DISABLED (counted 117) frames
+2026-09-28T12:49:39  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:39  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:39  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:39  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:39  (26548) External Veto 2() is DISABLED (counted 117) frames
+2026-09-28T12:49:39  (26548) External Veto 3() is DISABLED (counted 117) frames
+2026-09-28T12:49:39  (26548) Disabling PC delayed start
+2026-09-28T12:49:39  (26548) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:49:39  (26548) Good/Total uAH = 0.129759 / 0.129759
+2026-09-28T12:49:39  (26548) Good/Total frames = 117 / 117
+2026-09-28T12:49:39  (26548) *** Timing information for stopDataCollection(): real(0.024471) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:49:39  (26548) *** Timing information for refreshCachedValues: real(0.005744) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:39  (26548) *** Timing information for ABORT: real(0.033272) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:49:50  (26424) *** Timing information for refreshCachedValues: real(0.005778) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:50  (26424) BEGIN run 100461
+2026-09-28T12:49:50  (26424) Run started in software period 1
+2026-09-28T12:49:50  (26424) *** Timing information for CRPTProxy::updateFrom: real(0.052304) thread(kernel=0, user=0.046875) process(kernel=0, user=0.046875)
+2026-09-28T12:49:50  (26424) Setting up DAE
+2026-09-28T12:49:50  (26424) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:49:50  (26424) Number of time regimes = 3
+2026-09-28T12:49:50  (26424) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:49:50  (26424) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:49:50  (26424) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:49:50  (26424) Using 0 data into dae cards
+2026-09-28T12:49:50  (26424) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:50  (26424) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:50  (26424) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:50  (26424) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:50  (26424) TS2 Pulse Veto() is DISABLED (counted 119) frames
+2026-09-28T12:49:50  (26424) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:50  (26424) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:49:50  (26424) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:50  (26424) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:49:50  (26424) External Veto 2() is DISABLED (counted 119) frames
+2026-09-28T12:49:50  (26424) External Veto 3() is DISABLED (counted 119) frames
+2026-09-28T12:49:50  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:49:52  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:49:52  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:49:52  (28544) zero last address workaround
+2026-09-28T12:49:52  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:49:52  (28544) Finished clear of DAE memory
+2026-09-28T12:49:52  (26424) *** Timing information for Clear histogram memory: real(2.20487) thread(kernel=0, user=0) process(kernel=0.046875, user=0.015625)
+2026-09-28T12:49:52  (26424) Programming Time channels
+2026-09-28T12:49:52  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:49:52  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:49:52  (26424) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:49:52  (26424) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:49:52  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:49:52  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:49:52  (26424) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:49:52  (26424) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:49:52  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:49:52  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:49:52  (26424) Programming POSLUT
+2026-09-28T12:49:52  (26424) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:49:52  (26424) MPOS: 0 to 0
+2026-09-28T12:49:52  (26424) MODN: 4 to 13
+2026-09-28T12:49:52  (26424) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:49:53  (26424) *** Detector Card 1 not used
+2026-09-28T12:49:54  (26424) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:49:54  (26424) MPOS: 0 to 3071
+2026-09-28T12:49:54  (26424) MODN: 1 to 14
+2026-09-28T12:49:54  (26424) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:49:54  (26424) Card 2 using event mode - addmap not updated
+2026-09-28T12:49:54  (26424) Software periods enabled
+2026-09-28T12:49:54  (26424) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:49:54  (26424) Disabling hardware periods
+2026-09-28T12:49:54  (26424) *** Timing information for refreshCachedValues: real(0.007001) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:54  (26424) Setting vetos
+2026-09-28T12:49:54  (26424) Enabling FIFO veto
+2026-09-28T12:49:54  (26424) Disabling SMP veto
+2026-09-28T12:49:54  (26424) Enabling EXTERNAL veto 0
+2026-09-28T12:49:54  (26424) Enabling EXTERNAL veto 1
+2026-09-28T12:49:54  (26424) Disabling EXTERNAL veto 2
+2026-09-28T12:49:54  (26424) Disabling EXTERNAL veto 3
+2026-09-28T12:49:54  (26424) Disabling Fermi Chopper veto 0
+2026-09-28T12:49:54  (26424) Disabling TS2 Pulse veto
+2026-09-28T12:49:54  (26424) Disabling ISIS 50Hz veto
+2026-09-28T12:49:54  (26424) Clearing frames, vetos and PPP counters
+2026-09-28T12:49:54  (26424) Current dashboard monitor spectrum = 1
+2026-09-28T12:49:54  (26424) Disabling PC delayed start
+2026-09-28T12:49:55  (26424) *** Timing information for EventStore::setOutputFileName: real(0.008003) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:55  (26424) *** Timing information for EventStore::setOutputFileName: real(0.005973) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:55  (26424) Previous DAE time drift (icp - dae) = 1.962700 ms
+2026-09-28T12:49:55  (26424) Time sync delay = 0.263920 ms
+2026-09-28T12:49:55  (26424) DAE time drift (icp - dae) = 0.486300 ms
+2026-09-28T12:49:55  (26424) *** Timing information for Time to compute and set new DAE time values: real(0.002416) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:49:55  (26424) Setting new DAE time to 2026-09-28T11:49:55.332
+2026-09-28T12:49:55  (26424) *** Timing information for refreshCachedValues: real(0.010278) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:49:55  (26424) *** Timing information for BEGIN: real(4.95118) thread(kernel=0.078125, user=0.125) process(kernel=0.515625, user=0.25)
+2026-09-28T12:50:21  (26424) Aborting run 100461
+2026-09-28T12:50:21  (26424) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:50:21  (26424) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:21  (26424) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:21  (26424) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:21  (26424) TS2 Pulse Veto() is DISABLED (counted 261) frames
+2026-09-28T12:50:21  (26424) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:21  (26424) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:21  (26424) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:50:21  (26424) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:50:21  (26424) External Veto 2() is DISABLED (counted 261) frames
+2026-09-28T12:50:21  (26424) External Veto 3() is DISABLED (counted 261) frames
+2026-09-28T12:50:21  (26424) Disabling PC delayed start
+2026-09-28T12:50:21  (26424) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:50:21  (26424) Good/Total uAH = 0.289481 / 0.289481
+2026-09-28T12:50:21  (26424) Good/Total frames = 261 / 261
+2026-09-28T12:50:21  (26424) *** Timing information for stopDataCollection(): real(0.102042) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:50:21  (26424) *** Timing information for refreshCachedValues: real(0.007002) thread(kernel=0, user=0.015625) process(kernel=0, user=0.015625)
+2026-09-28T12:50:21  (26424) *** Timing information for ABORT: real(0.111331) thread(kernel=0.015625, user=0.015625) process(kernel=0.015625, user=0.015625)
+2026-09-28T12:50:28  (26548) *** Timing information for refreshCachedValues: real(0.007196) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:50:28  (26424) BEGIN run 100461
+2026-09-28T12:50:28  (26424) Run started in software period 1
+2026-09-28T12:50:28  (26424) *** Timing information for CRPTProxy::updateFrom: real(0.047886) thread(kernel=0, user=0.046875) process(kernel=0, user=0.046875)
+2026-09-28T12:50:28  (26424) Setting up DAE
+2026-09-28T12:50:28  (26424) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:50:28  (26424) Number of time regimes = 3
+2026-09-28T12:50:28  (26424) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:50:28  (26424) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:50:28  (26424) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:50:28  (26424) Using 0 data into dae cards
+2026-09-28T12:50:28  (26424) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:50:28  (26424) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:28  (26424) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:28  (26424) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:28  (26424) TS2 Pulse Veto() is DISABLED (counted 262) frames
+2026-09-28T12:50:28  (26424) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:28  (26424) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:50:28  (26424) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:50:28  (26424) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:50:28  (26424) External Veto 2() is DISABLED (counted 262) frames
+2026-09-28T12:50:28  (26424) External Veto 3() is DISABLED (counted 262) frames
+2026-09-28T12:50:28  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:50:30  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:50:30  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:50:30  (28544) zero last address workaround
+2026-09-28T12:50:30  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:50:30  (28544) Finished clear of DAE memory
+2026-09-28T12:50:31  (26424) *** Timing information for Clear histogram memory: real(2.20527) thread(kernel=0, user=0) process(kernel=0.015625, user=0.03125)
+2026-09-28T12:50:31  (26424) Programming Time channels
+2026-09-28T12:50:31  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:50:31  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:50:31  (26424) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:50:31  (26424) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:50:31  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:50:31  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:50:31  (26424) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:50:31  (26424) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:50:31  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:50:31  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:50:31  (26424) Programming POSLUT
+2026-09-28T12:50:31  (26424) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:50:31  (26424) MPOS: 0 to 0
+2026-09-28T12:50:31  (26424) MODN: 4 to 13
+2026-09-28T12:50:31  (26424) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:50:31  (26424) *** Detector Card 1 not used
+2026-09-28T12:50:32  (26424) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:50:32  (26424) MPOS: 0 to 3071
+2026-09-28T12:50:32  (26424) MODN: 1 to 14
+2026-09-28T12:50:32  (26424) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:50:33  (26424) Card 2 using event mode - addmap not updated
+2026-09-28T12:50:33  (26424) Software periods enabled
+2026-09-28T12:50:33  (26424) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:50:33  (26424) Disabling hardware periods
+2026-09-28T12:50:33  (26424) *** Timing information for refreshCachedValues: real(0.006368) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:50:33  (26424) Setting vetos
+2026-09-28T12:50:33  (26424) Enabling FIFO veto
+2026-09-28T12:50:33  (26424) Disabling SMP veto
+2026-09-28T12:50:33  (26424) Enabling EXTERNAL veto 0
+2026-09-28T12:50:33  (26424) Enabling EXTERNAL veto 1
+2026-09-28T12:50:33  (26424) Disabling EXTERNAL veto 2
+2026-09-28T12:50:33  (26424) Disabling EXTERNAL veto 3
+2026-09-28T12:50:33  (26424) Disabling Fermi Chopper veto 0
+2026-09-28T12:50:33  (26424) Disabling TS2 Pulse veto
+2026-09-28T12:50:33  (26424) Disabling ISIS 50Hz veto
+2026-09-28T12:50:33  (26424) Clearing frames, vetos and PPP counters
+2026-09-28T12:50:33  (26424) Current dashboard monitor spectrum = 1
+2026-09-28T12:50:33  (26424) Disabling PC delayed start
+2026-09-28T12:50:33  (26424) *** Timing information for EventStore::setOutputFileName: real(0.009565) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:50:33  (26424) *** Timing information for EventStore::setOutputFileName: real(0.004854) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:50:33  (26424) Previous DAE time drift (icp - dae) = 2.432700 ms
+2026-09-28T12:50:33  (26424) Time sync delay = 0.245220 ms
+2026-09-28T12:50:33  (26424) DAE time drift (icp - dae) = 0.507600 ms
+2026-09-28T12:50:33  (26424) *** Timing information for Time to compute and set new DAE time values: real(0.001999) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:50:33  (26424) Setting new DAE time to 2026-09-28T11:50:33.759
+2026-09-28T12:50:33  (26424) *** Timing information for refreshCachedValues: real(0.00753) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:50:33  (26424) *** Timing information for BEGIN: real(4.97284) thread(kernel=0.046875, user=0.109375) process(kernel=0.359375, user=0.21875)
+2026-09-28T12:52:26  (26424) Aborting run 100461
+2026-09-28T12:52:26  (26424) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:52:26  (26424) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:26  (26424) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:26  (26424) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:26  (26424) TS2 Pulse Veto() is DISABLED (counted 1125) frames
+2026-09-28T12:52:26  (26424) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:26  (26424) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:26  (26424) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:52:26  (26424) External Veto 1() is ENABLED (vetoed 31) frames
+2026-09-28T12:52:26  (26424) External Veto 2() is DISABLED (counted 1125) frames
+2026-09-28T12:52:26  (26424) External Veto 3() is DISABLED (counted 1125) frames
+2026-09-28T12:52:26  (26424) Disabling PC delayed start
+2026-09-28T12:52:26  (26424) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:52:26  (26424) Good/Total uAH = 1.213444 / 1.247724
+2026-09-28T12:52:26  (26424) Good/Total frames = 1094 / 1125
+2026-09-28T12:52:26  (26424) *** Timing information for stopDataCollection(): real(0.093991) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:52:26  (26424) *** Timing information for refreshCachedValues: real(0.00759) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:52:26  (26424) *** Timing information for ABORT: real(0.105587) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:52:39  (26424) *** Timing information for refreshCachedValues: real(0.008686) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:52:39  (26424) BEGIN run 100461
+2026-09-28T12:52:39  (26424) Run started in software period 1
+2026-09-28T12:52:39  (26424) *** Timing information for CRPTProxy::updateFrom: real(0.069951) thread(kernel=0, user=0.0625) process(kernel=0, user=0.0625)
+2026-09-28T12:52:39  (26424) Setting up DAE
+2026-09-28T12:52:39  (26424) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:52:39  (26424) Number of time regimes = 3
+2026-09-28T12:52:39  (26424) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:52:39  (26424) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:52:39  (26424) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:52:39  (26424) Using 0 data into dae cards
+2026-09-28T12:52:39  (26424) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:52:39  (26424) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:39  (26424) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:39  (26424) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:39  (26424) TS2 Pulse Veto() is DISABLED (counted 1126) frames
+2026-09-28T12:52:39  (26424) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:39  (26424) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:52:39  (26424) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:52:39  (26424) External Veto 1() is ENABLED (vetoed 31) frames
+2026-09-28T12:52:39  (26424) External Veto 2() is DISABLED (counted 1126) frames
+2026-09-28T12:52:39  (26424) External Veto 3() is DISABLED (counted 1126) frames
+2026-09-28T12:52:39  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:52:41  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:52:41  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:52:41  (28544) zero last address workaround
+2026-09-28T12:52:41  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:52:41  (28544) Finished clear of DAE memory
+2026-09-28T12:52:41  (26424) *** Timing information for Clear histogram memory: real(2.20642) thread(kernel=0, user=0) process(kernel=0, user=0.03125)
+2026-09-28T12:52:41  (26424) Programming Time channels
+2026-09-28T12:52:41  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:52:41  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:52:41  (26424) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:52:41  (26424) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:52:41  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:52:41  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:52:41  (26424) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:52:41  (26424) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:52:41  (26424) Global Frame sync delay = 0 us
+2026-09-28T12:52:41  (26424) Electronics delay = 0 clock pulses
+2026-09-28T12:52:41  (26424) Programming POSLUT
+2026-09-28T12:52:41  (26424) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:52:41  (26424) MPOS: 0 to 0
+2026-09-28T12:52:41  (26424) MODN: 4 to 13
+2026-09-28T12:52:41  (26424) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:52:42  (26424) *** Detector Card 1 not used
+2026-09-28T12:52:43  (26424) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:52:43  (26424) MPOS: 0 to 3071
+2026-09-28T12:52:43  (26424) MODN: 1 to 14
+2026-09-28T12:52:43  (26424) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:52:44  (26424) Card 2 using event mode - addmap not updated
+2026-09-28T12:52:44  (26424) Software periods enabled
+2026-09-28T12:52:44  (26424) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:52:44  (26424) Disabling hardware periods
+2026-09-28T12:52:44  (26424) *** Timing information for refreshCachedValues: real(0.005979) thread(kernel=0, user=0.015625) process(kernel=0, user=0.015625)
+2026-09-28T12:52:44  (26424) Setting vetos
+2026-09-28T12:52:44  (26424) Enabling FIFO veto
+2026-09-28T12:52:44  (26424) Disabling SMP veto
+2026-09-28T12:52:44  (26424) Enabling EXTERNAL veto 0
+2026-09-28T12:52:44  (26424) Enabling EXTERNAL veto 1
+2026-09-28T12:52:44  (26424) Disabling EXTERNAL veto 2
+2026-09-28T12:52:44  (26424) Disabling EXTERNAL veto 3
+2026-09-28T12:52:44  (26424) Disabling Fermi Chopper veto 0
+2026-09-28T12:52:44  (26424) Disabling TS2 Pulse veto
+2026-09-28T12:52:44  (26424) Disabling ISIS 50Hz veto
+2026-09-28T12:52:44  (26424) Clearing frames, vetos and PPP counters
+2026-09-28T12:52:44  (26424) Current dashboard monitor spectrum = 1
+2026-09-28T12:52:44  (26424) Disabling PC delayed start
+2026-09-28T12:52:44  (26424) *** Timing information for EventStore::setOutputFileName: real(0.008499) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:52:44  (26424) *** Timing information for EventStore::setOutputFileName: real(0.005424) thread(kernel=0, user=0.015625) process(kernel=0, user=0.015625)
+2026-09-28T12:52:44  (26424) Previous DAE time drift (icp - dae) = 6.310200 ms
+2026-09-28T12:52:44  (26424) Time sync delay = 0.227420 ms
+2026-09-28T12:52:44  (26424) DAE time drift (icp - dae) = 0.439100 ms
+2026-09-28T12:52:44  (26424) *** Timing information for Time to compute and set new DAE time values: real(0.001997) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:52:44  (26424) Setting new DAE time to 2026-09-28T11:52:44.780
+2026-09-28T12:52:44  (26424) *** Timing information for refreshCachedValues: real(0.009621) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:52:44  (26424) *** Timing information for BEGIN: real(5.27488) thread(kernel=0.0625, user=0.375) process(kernel=0.40625, user=0.53125)
+2026-09-28T12:54:17  (26548) Aborting run 100461
+2026-09-28T12:54:17  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:54:17  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:17  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:17  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:17  (26548) TS2 Pulse Veto() is DISABLED (counted 925) frames
+2026-09-28T12:54:17  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:17  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:17  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:54:17  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:54:17  (26548) External Veto 2() is DISABLED (counted 925) frames
+2026-09-28T12:54:17  (26548) External Veto 3() is DISABLED (counted 925) frames
+2026-09-28T12:54:17  (26548) Disabling PC delayed start
+2026-09-28T12:54:17  (26548) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:54:17  (26548) Good/Total uAH = 1.025684 / 1.025684
+2026-09-28T12:54:17  (26548) Good/Total frames = 925 / 925
+2026-09-28T12:54:17  (26548) *** Timing information for stopDataCollection(): real(0.029671) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:17  (26548) *** Timing information for refreshCachedValues: real(0.005255) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:17  (26548) *** Timing information for ABORT: real(0.038453) thread(kernel=0.015625, user=0) process(kernel=0.015625, user=0)
+2026-09-28T12:54:34  (11888) *** Timing information for refreshCachedValues: real(0.005431) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:34  (11888) BEGIN run 100461
+2026-09-28T12:54:34  (11888) Run started in software period 1
+2026-09-28T12:54:34  (11888) *** Timing information for CRPTProxy::updateFrom: real(0.069699) thread(kernel=0, user=0.078125) process(kernel=0, user=0.078125)
+2026-09-28T12:54:34  (11888) Setting up DAE
+2026-09-28T12:54:34  (11888) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:54:34  (11888) Number of time regimes = 3
+2026-09-28T12:54:34  (11888) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:54:34  (11888) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:54:34  (11888) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:54:34  (11888) Using 0 data into dae cards
+2026-09-28T12:54:34  (11888) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:54:34  (11888) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:34  (11888) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:34  (11888) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:34  (11888) TS2 Pulse Veto() is DISABLED (counted 927) frames
+2026-09-28T12:54:34  (11888) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:34  (11888) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:54:34  (11888) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:54:34  (11888) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:54:34  (11888) External Veto 2() is DISABLED (counted 927) frames
+2026-09-28T12:54:34  (11888) External Veto 3() is DISABLED (counted 927) frames
+2026-09-28T12:54:34  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:54:36  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:54:36  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:54:36  (28544) zero last address workaround
+2026-09-28T12:54:36  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:54:36  (28544) Finished clear of DAE memory
+2026-09-28T12:54:36  (11888) *** Timing information for Clear histogram memory: real(2.20566) thread(kernel=0, user=0) process(kernel=0, user=0.03125)
+2026-09-28T12:54:36  (11888) Programming Time channels
+2026-09-28T12:54:36  (11888) Global Frame sync delay = 0 us
+2026-09-28T12:54:36  (11888) Electronics delay = 0 clock pulses
+2026-09-28T12:54:36  (11888) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:54:36  (11888) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:54:36  (11888) Global Frame sync delay = 0 us
+2026-09-28T12:54:36  (11888) Electronics delay = 0 clock pulses
+2026-09-28T12:54:36  (11888) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:54:36  (11888) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:54:36  (11888) Global Frame sync delay = 0 us
+2026-09-28T12:54:36  (11888) Electronics delay = 0 clock pulses
+2026-09-28T12:54:36  (11888) Programming POSLUT
+2026-09-28T12:54:36  (11888) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:54:36  (11888) MPOS: 0 to 0
+2026-09-28T12:54:36  (11888) MODN: 4 to 13
+2026-09-28T12:54:36  (11888) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:54:37  (11888) *** Detector Card 1 not used
+2026-09-28T12:54:38  (11888) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:54:38  (11888) MPOS: 0 to 3071
+2026-09-28T12:54:38  (11888) MODN: 1 to 14
+2026-09-28T12:54:38  (11888) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:54:39  (11888) Card 2 using event mode - addmap not updated
+2026-09-28T12:54:39  (11888) Software periods enabled
+2026-09-28T12:54:39  (11888) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:54:39  (11888) Disabling hardware periods
+2026-09-28T12:54:39  (11888) *** Timing information for refreshCachedValues: real(0.0073) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:39  (11888) Setting vetos
+2026-09-28T12:54:39  (11888) Enabling FIFO veto
+2026-09-28T12:54:39  (11888) Disabling SMP veto
+2026-09-28T12:54:39  (11888) Enabling EXTERNAL veto 0
+2026-09-28T12:54:39  (11888) Enabling EXTERNAL veto 1
+2026-09-28T12:54:39  (11888) Disabling EXTERNAL veto 2
+2026-09-28T12:54:39  (11888) Disabling EXTERNAL veto 3
+2026-09-28T12:54:39  (11888) Disabling Fermi Chopper veto 0
+2026-09-28T12:54:39  (11888) Disabling TS2 Pulse veto
+2026-09-28T12:54:39  (11888) Disabling ISIS 50Hz veto
+2026-09-28T12:54:39  (11888) Clearing frames, vetos and PPP counters
+2026-09-28T12:54:39  (11888) Current dashboard monitor spectrum = 1
+2026-09-28T12:54:39  (11888) Disabling PC delayed start
+2026-09-28T12:54:39  (11888) *** Timing information for EventStore::setOutputFileName: real(0.010413) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:39  (11888) *** Timing information for EventStore::setOutputFileName: real(0.005678) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:39  (11888) Previous DAE time drift (icp - dae) = 4.938800 ms
+2026-09-28T12:54:39  (11888) Time sync delay = 0.245940 ms
+2026-09-28T12:54:39  (11888) DAE time drift (icp - dae) = 0.508100 ms
+2026-09-28T12:54:39  (11888) *** Timing information for Time to compute and set new DAE time values: real(0.001013) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:39  (11888) Setting new DAE time to 2026-09-28T11:54:39.837
+2026-09-28T12:54:39  (11888) *** Timing information for refreshCachedValues: real(0.008698) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:54:39  (11888) *** Timing information for BEGIN: real(5.2443) thread(kernel=0.046875, user=0.296875) process(kernel=0.484375, user=0.453125)
+2026-09-28T12:55:48  (11888) Aborting run 100461
+2026-09-28T12:55:48  (11888) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:55:48  (11888) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:55:48  (11888) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:55:48  (11888) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:55:48  (11888) TS2 Pulse Veto() is DISABLED (counted 684) frames
+2026-09-28T12:55:48  (11888) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:55:48  (11888) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:55:48  (11888) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:55:48  (11888) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:55:48  (11888) External Veto 2() is DISABLED (counted 684) frames
+2026-09-28T12:55:48  (11888) External Veto 3() is DISABLED (counted 684) frames
+2026-09-28T12:55:48  (11888) Disabling PC delayed start
+2026-09-28T12:55:48  (11888) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:55:48  (11888) Good/Total uAH = 0.759492 / 0.759492
+2026-09-28T12:55:48  (11888) Good/Total frames = 685 / 685
+2026-09-28T12:55:48  (11888) *** Timing information for stopDataCollection(): real(0.055008) thread(kernel=0, user=0) process(kernel=0, user=0.015625)
+2026-09-28T12:55:48  (11888) *** Timing information for refreshCachedValues: real(0.005999) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:55:48  (11888) *** Timing information for ABORT: real(0.065813) thread(kernel=0, user=0) process(kernel=0, user=0.015625)
+2026-09-28T12:56:07  (11888) *** Timing information for refreshCachedValues: real(0.01204) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:56:07  (11888) BEGIN run 100461
+2026-09-28T12:56:07  (11888) Run started in software period 1
+2026-09-28T12:56:07  (11888) *** Timing information for CRPTProxy::updateFrom: real(0.062546) thread(kernel=0, user=0.0625) process(kernel=0, user=0.0625)
+2026-09-28T12:56:07  (11888) Setting up DAE
+2026-09-28T12:56:07  (11888) Highest dae, detector card, crate number used = 0, 2, 2
+2026-09-28T12:56:07  (11888) Number of time regimes = 3
+2026-09-28T12:56:07  (11888) CRPT memory used for histograms = 156 Mb
+2026-09-28T12:56:07  (11888) Number of periods (daq, total) = (1, 1)
+2026-09-28T12:56:07  (11888) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T12:56:07  (11888) Using 0 data into dae cards
+2026-09-28T12:56:07  (11888) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:56:07  (11888) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:56:07  (11888) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:56:07  (11888) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:56:07  (11888) TS2 Pulse Veto() is DISABLED (counted 686) frames
+2026-09-28T12:56:07  (11888) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:56:07  (11888) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:56:07  (11888) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:56:07  (11888) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:56:07  (11888) External Veto 2() is DISABLED (counted 686) frames
+2026-09-28T12:56:07  (11888) External Veto 3() is DISABLED (counted 686) frames
+2026-09-28T12:56:07  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T12:56:09  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T12:56:09  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T12:56:09  (28544) zero last address workaround
+2026-09-28T12:56:09  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T12:56:09  (28544) Finished clear of DAE memory
+2026-09-28T12:56:09  (11888) *** Timing information for Clear histogram memory: real(2.20537) thread(kernel=0, user=0) process(kernel=0.015625, user=0.03125)
+2026-09-28T12:56:09  (11888) Programming Time channels
+2026-09-28T12:56:09  (11888) Global Frame sync delay = 0 us
+2026-09-28T12:56:09  (11888) Electronics delay = 0 clock pulses
+2026-09-28T12:56:09  (11888) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T12:56:09  (11888) Setting FS delay on DC 0 to 0 us
+2026-09-28T12:56:09  (11888) Global Frame sync delay = 0 us
+2026-09-28T12:56:09  (11888) Electronics delay = 0 clock pulses
+2026-09-28T12:56:09  (11888) Setting 49998 time channels from 5.000000 to 100000.000000 us on card 2
+2026-09-28T12:56:09  (11888) Setting FS delay on DC 2 to 0 us
+2026-09-28T12:56:09  (11888) Global Frame sync delay = 0 us
+2026-09-28T12:56:09  (11888) Electronics delay = 0 clock pulses
+2026-09-28T12:56:09  (11888) Programming POSLUT
+2026-09-28T12:56:09  (11888) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T12:56:09  (11888) MPOS: 0 to 0
+2026-09-28T12:56:09  (11888) MODN: 4 to 13
+2026-09-28T12:56:09  (11888) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T12:56:10  (11888) *** Detector Card 1 not used
+2026-09-28T12:56:11  (11888) Card: 2 DAE2 Highest: 40960 DAE1 low: 11 DAE1 high: 40970 NPOS: 40960
+2026-09-28T12:56:11  (11888) MPOS: 0 to 3071
+2026-09-28T12:56:11  (11888) MODN: 1 to 14
+2026-09-28T12:56:11  (11888) Card 2 using event mode - equivalent card histogram memory needed would be 3716 MBytes
+2026-09-28T12:56:12  (11888) Card 2 using event mode - addmap not updated
+2026-09-28T12:56:12  (11888) Software periods enabled
+2026-09-28T12:56:12  (11888) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T12:56:12  (11888) Disabling hardware periods
+2026-09-28T12:56:12  (11888) *** Timing information for refreshCachedValues: real(0.006543) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:56:12  (11888) Setting vetos
+2026-09-28T12:56:12  (11888) Enabling FIFO veto
+2026-09-28T12:56:12  (11888) Disabling SMP veto
+2026-09-28T12:56:12  (11888) Enabling EXTERNAL veto 0
+2026-09-28T12:56:12  (11888) Enabling EXTERNAL veto 1
+2026-09-28T12:56:12  (11888) Disabling EXTERNAL veto 2
+2026-09-28T12:56:12  (11888) Disabling EXTERNAL veto 3
+2026-09-28T12:56:12  (11888) Disabling Fermi Chopper veto 0
+2026-09-28T12:56:12  (11888) Disabling TS2 Pulse veto
+2026-09-28T12:56:12  (11888) Disabling ISIS 50Hz veto
+2026-09-28T12:56:12  (11888) Clearing frames, vetos and PPP counters
+2026-09-28T12:56:12  (11888) Current dashboard monitor spectrum = 1
+2026-09-28T12:56:12  (11888) Disabling PC delayed start
+2026-09-28T12:56:12  (11888) *** Timing information for EventStore::setOutputFileName: real(0.007001) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:56:12  (11888) *** Timing information for EventStore::setOutputFileName: real(0.005158) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:56:12  (11888) Previous DAE time drift (icp - dae) = 4.525400 ms
+2026-09-28T12:56:12  (11888) Time sync delay = 0.230000 ms
+2026-09-28T12:56:12  (11888) DAE time drift (icp - dae) = 0.572300 ms
+2026-09-28T12:56:12  (11888) *** Timing information for Time to compute and set new DAE time values: real(0.002999) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:56:12  (11888) Setting new DAE time to 2026-09-28T11:56:12.707
+2026-09-28T12:56:12  (11888) *** Timing information for refreshCachedValues: real(0.006001) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:56:12  (11888) *** Timing information for BEGIN: real(5.10555) thread(kernel=0.078125, user=0.265625) process(kernel=0.375, user=0.375)
+2026-09-28T12:59:08  (26548) Aborting run 100461
+2026-09-28T12:59:08  (26548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T12:59:08  (26548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T12:59:08  (26548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T12:59:08  (26548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T12:59:08  (26548) TS2 Pulse Veto() is DISABLED (counted 1759) frames
+2026-09-28T12:59:08  (26548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T12:59:08  (26548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T12:59:08  (26548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T12:59:08  (26548) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T12:59:08  (26548) External Veto 2() is DISABLED (counted 1759) frames
+2026-09-28T12:59:08  (26548) External Veto 3() is DISABLED (counted 1759) frames
+2026-09-28T12:59:08  (26548) Disabling PC delayed start
+2026-09-28T12:59:08  (26548) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T12:59:08  (26548) Good/Total uAH = 1.950954 / 1.950954
+2026-09-28T12:59:08  (26548) Good/Total frames = 1759 / 1759
+2026-09-28T12:59:08  (26548) *** Timing information for stopDataCollection(): real(0.066484) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:59:08  (26548) *** Timing information for refreshCachedValues: real(0.008808) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T12:59:08  (26548) *** Timing information for ABORT: real(0.078296) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:00:48  (11888) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_event.dat" is unchanged - reload skipped
+2026-09-28T13:00:48  (11888) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector.dat" is unchanged - reload skipped
+2026-09-28T13:00:48  (11888) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_1To1.dat" is unchanged - reload skipped
+2026-09-28T13:00:48  (11888) Data DAE is not being used - table (re)load skipped
+2026-09-28T13:00:48  (11888) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_event.dat" is unchanged - reload skipped
+2026-09-28T13:00:48  (11888) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector.dat" is unchanged - reload skipped
+2026-09-28T13:00:48  (11888) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_1To1.dat" is unchanged - reload skipped
+2026-09-28T13:00:48  (11888) Data DAE is not being used - table (re)load skipped
+2026-09-28T13:00:48  (11888) Number of software periods changed to 1
+2026-09-28T13:00:48  (11888) Hardware period table ignored as using software periods
+2026-09-28T13:00:48  (11888) tcbcalc: TimeRegime=1 ntc=1000 start=5.000000 end=100000.000000
+2026-09-28T13:00:48  (11888) tcbcalc: TimeRegime=2 ntc=49998 start=5.000000 end=100000.000000
+2026-09-28T13:00:48  (11888) tcbcalc: TimeRegime=3 ntc=1000 start=5.000000 end=100000.000000
+2026-09-28T13:00:49  (11888) Loaded 10 detectors (10 monitors) from wiring table C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_monitors_only.dat
+2026-09-28T13:00:49  (11888) Loaded 10 detectors with 1 user tables from detector table C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector_monitors_only.dat
+2026-09-28T13:00:49  (11888) Parallel detector card reads: possible, but disabled due to configuration setting
+2026-09-28T13:00:49  (11888) TR=1 NSP=10 spec_min=0 spec_max=10
+2026-09-28T13:00:49  (11888) TR=2 NSP=0 spec_min=10000000 spec_max=-1
+2026-09-28T13:00:49  (11888) TR=3 NSP=0 spec_min=10000000 spec_max=-1
+2026-09-28T13:00:49  (11888) Assigned 10 spectra from spectra table C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_monitors_only.dat
+2026-09-28T13:00:49  (11888) Data DAE is not being used - table (re)load skipped
+2026-09-28T13:00:54  (11888) Number of software periods changed to 1
+2026-09-28T13:00:54  (11888) Hardware period table ignored as using software periods
+2026-09-28T13:00:55  (11888) *** Timing information for refreshCachedValues: real(0.007221) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:00:55  (11888) BEGIN run 100461
+2026-09-28T13:00:55  (11888) Run started in software period 1
+2026-09-28T13:00:55  (11888) *** Timing information for CRPTProxy::updateFrom: real(0.070448) thread(kernel=0, user=0.078125) process(kernel=0, user=0.078125)
+2026-09-28T13:00:55  (11888) Setting up DAE
+2026-09-28T13:00:55  (11888) Highest dae, detector card, crate number used = 0, 0, 0
+2026-09-28T13:00:55  (11888) Number of time regimes = 3
+2026-09-28T13:00:55  (11888) CRPT memory used for histograms = 0 Mb
+2026-09-28T13:00:55  (11888) Number of periods (daq, total) = (1, 1)
+2026-09-28T13:00:55  (11888) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T13:00:55  (11888) Using 0 data into dae cards
+2026-09-28T13:00:55  (11888) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T13:00:55  (11888) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T13:00:55  (11888) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T13:00:55  (11888) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T13:00:55  (11888) TS2 Pulse Veto() is DISABLED (counted 1761) frames
+2026-09-28T13:00:55  (11888) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T13:00:55  (11888) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T13:00:55  (11888) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T13:00:55  (11888) External Veto 1() is ENABLED (vetoed 0) frames
+2026-09-28T13:00:55  (11888) External Veto 2() is DISABLED (counted 1761) frames
+2026-09-28T13:00:55  (11888) External Veto 3() is DISABLED (counted 1761) frames
+2026-09-28T13:00:55  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T13:00:57  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T13:00:57  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T13:00:57  (28544) zero last address workaround
+2026-09-28T13:00:57  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T13:00:57  (28544) Finished clear of DAE memory
+2026-09-28T13:00:57  (11888) *** Timing information for Clear histogram memory: real(2.20524) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T13:00:57  (11888) Programming Time channels
+2026-09-28T13:00:57  (11888) Global Frame sync delay = 0 us
+2026-09-28T13:00:57  (11888) Electronics delay = 0 clock pulses
+2026-09-28T13:00:57  (11888) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T13:00:57  (11888) Setting FS delay on DC 0 to 0 us
+2026-09-28T13:00:57  (11888) Global Frame sync delay = 0 us
+2026-09-28T13:00:57  (11888) Electronics delay = 0 clock pulses
+2026-09-28T13:00:57  (11888) Global Frame sync delay = 0 us
+2026-09-28T13:00:57  (11888) Electronics delay = 0 clock pulses
+2026-09-28T13:00:57  (11888) Programming POSLUT
+2026-09-28T13:00:57  (11888) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T13:00:57  (11888) MPOS: 0 to 0
+2026-09-28T13:00:57  (11888) MODN: 4 to 13
+2026-09-28T13:00:57  (11888) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T13:00:58  (11888) *** Detector Card 1 not used
+2026-09-28T13:00:58  (11888) *** Detector Card 2 not used
+2026-09-28T13:00:59  (11888) Software periods enabled
+2026-09-28T13:00:59  (11888) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T13:00:59  (11888) Disabling hardware periods
+2026-09-28T13:00:59  (11888) *** Timing information for refreshCachedValues: real(0.006534) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:00:59  (11888) Setting vetos
+2026-09-28T13:00:59  (11888) Enabling FIFO veto
+2026-09-28T13:00:59  (11888) Disabling SMP veto
+2026-09-28T13:00:59  (11888) Enabling EXTERNAL veto 0
+2026-09-28T13:00:59  (11888) Enabling EXTERNAL veto 1
+2026-09-28T13:00:59  (11888) Disabling EXTERNAL veto 2
+2026-09-28T13:00:59  (11888) Disabling EXTERNAL veto 3
+2026-09-28T13:00:59  (11888) Disabling Fermi Chopper veto 0
+2026-09-28T13:00:59  (11888) Disabling TS2 Pulse veto
+2026-09-28T13:00:59  (11888) Disabling ISIS 50Hz veto
+2026-09-28T13:00:59  (11888) Clearing frames, vetos and PPP counters
+2026-09-28T13:00:59  (11888) Current dashboard monitor spectrum = 1
+2026-09-28T13:00:59  (11888) Disabling PC delayed start
+2026-09-28T13:01:00  (11888) Previous DAE time drift (icp - dae) = 13.446300 ms
+2026-09-28T13:01:00  (11888) Time sync delay = 0.232280 ms
+2026-09-28T13:01:00  (11888) DAE time drift (icp - dae) = 0.490900 ms
+2026-09-28T13:01:00  (11888) *** Timing information for Time to compute and set new DAE time values: real(0.002002) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:01:00  (11888) Setting new DAE time to 2026-09-28T12:01:00.517
+2026-09-28T13:01:00  (11888) *** Timing information for refreshCachedValues: real(0.006792) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:01:00  (11888) *** Timing information for BEGIN: real(5.22353) thread(kernel=0.0625, user=0.421875) process(kernel=0.328125, user=0.5)
+2026-09-28T13:08:51  (11888) ENDing run 100461
+2026-09-28T13:08:51  (11888) *** Timing information for lockCRPT(): real(0.00111) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:08:51  (11888) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T13:08:51  (11888) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T13:08:51  (11888) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T13:08:51  (11888) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T13:08:51  (11888) TS2 Pulse Veto() is DISABLED (counted 4559) frames
+2026-09-28T13:08:51  (11888) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T13:08:51  (11888) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T13:08:51  (11888) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T13:08:51  (11888) External Veto 1() is ENABLED (vetoed 29) frames
+2026-09-28T13:08:51  (11888) External Veto 2() is DISABLED (counted 4559) frames
+2026-09-28T13:08:51  (11888) External Veto 3() is DISABLED (counted 4559) frames
+2026-09-28T13:08:51  (11888) Disabling PC delayed start
+2026-09-28T13:08:51  (11888) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T13:08:51  (11888) Good/Total uAH = 5.026366 / 5.058497
+2026-09-28T13:08:51  (11888) Good/Total frames = 4531 / 4560
+2026-09-28T13:08:51  (11888) *** Timing information for stopDataCollection(): real(0.021988) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:08:51  (11888) *** Timing information for endRunMain(stopDataCollection()): real(0.030765) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:08:51  (11888) *** Timing information for CRPTProxy::updateFrom: real(0.068855) thread(kernel=0, user=0.0625) process(kernel=0, user=0.0625)
+2026-09-28T13:08:51  (11888) 1 DAQ periods of size 11011 words
+2026-09-28T13:08:51  (11888) *** Timing information for CRPTProxy::zeroHistRawData: real(0) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:08:51  (11888) *** Timing information for UPDATE: real(0.014781) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T13:08:51  (11888) Average DAE transfer rate = 2979 KByte / s
+2026-09-28T13:08:51  (11888) *** Timing information for updateCRPTWithDAE: real(0.016456) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T13:08:51  (11888) *** Timing information for refreshCachedValues: real(0.005999) thread(kernel=0, user=0) process(kernel=0, user=0)

@@ -75,6 +75,7 @@ class ResolvedCalibParams:
     fit_backend: str
     mask_upper_threshold: float
     mask_lower_threshold: float
+    mask_normalize_proton_charge: bool
     min_spec: Optional[int]
     max_spec: Optional[int]
     enable_auto_mask: bool
@@ -167,6 +168,9 @@ def resolve_calib_params(request: CalibrationRequest, settings: AppSettings) -> 
         ),
         mask_lower_threshold=float(
             _pick(request.mask_lower_threshold, settings.mask_lower_threshold, preset.mask_lower_threshold)
+        ),
+        mask_normalize_proton_charge=bool(
+            _pick(request.mask_normalize_proton_charge, settings.mask_normalize_proton_charge, True)
         ),
         min_spec=request.min_spec,
         max_spec=request.max_spec,

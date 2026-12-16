@@ -125,15 +125,17 @@ def dump_toml(data: Dict[str, Any], path: str | Path) -> Path:
     return target
 
 
-def create_default_sans_toml(instrument: str = "ZOOM") -> Dict[str, Any]:
+def create_default_sans_toml(instrument: str = "LARMOR") -> Dict[str, Any]:
     """Build a minimal Mantid V1-schema-compliant ISIS SANS TOML dictionary."""
-    inst = (instrument or "ZOOM").strip().upper()
+    inst = (instrument or "LARMOR").strip().upper()
+    collimation = 4.0
     if inst == "LOQ":
         wav = {"start": 2.7, "step": 0.03, "stop": 10.5, "type": "Log"}
         centre = {"x": 0.323, "y": 0.325}
     elif inst == "LARMOR":
-        wav = {"start": 0.9, "step": 0.03, "stop": 13.0, "type": "Log"}
-        centre = {"x": 0.0, "y": 0.0}
+        wav = {"start": 0.9, "step": 0.025, "stop": 13.0, "type": "Log"}
+        centre = {"x": -0.006, "y": 0.001}
+        collimation = 5.0
     elif inst == "SANS2D":
         wav = {"start": 1.75, "step": 0.03, "stop": 16.5, "type": "Log"}
         centre = {"x": 0.0, "y": 0.0}
@@ -148,7 +150,7 @@ def create_default_sans_toml(instrument: str = "ZOOM") -> Dict[str, Any]:
             "configuration": {
                 "norm_monitor": "M1",
                 "trans_monitor": "M4",
-                "collimation_length": 4.0,
+                "collimation_length": collimation,
             },
         },
         "detector": {
@@ -196,6 +198,17 @@ def _merge_mask_files(existing: Any, additions: Iterable[str], replace: bool) ->
         if s and s not in merged:
             merged.append(s)
     return merged
+
+
+def _normalize_aperture_mm(val: Any) -> float:
+    """Ensure aperture dimension is in millimetres (mm).
+
+    If incoming value <= 0.5 (e.g. 0.020, 0.008), it is in metres and is converted to mm (* 1000.0).
+    """
+    f = float(val)
+    if 0.0 < f <= 0.5:
+        return f * 1000.0
+    return f
 
 
 def _update_with_tomlkit(
@@ -286,13 +299,15 @@ def _update_with_tomlkit(
                 if s and s not in existing:
                     mask_tbl["mask_files"].append(s)
 
-    # 5. Q resolution
+    # 5. Q resolution (all apertures strictly in millimetres)
     qres_keys = ("h1", "w1", "h2", "w2", "delta_r", "moderator")
     if any(new_values.get(k) is not None for k in qres_keys):
         qres_tbl = _ensure_doc_table(doc, "q_resolution")
-        for k in ("h1", "w1", "h2", "w2", "delta_r"):
+        for k in ("h1", "w1", "h2", "w2"):
             if new_values.get(k) is not None:
-                qres_tbl[k] = float(new_values[k])
+                qres_tbl[k] = _normalize_aperture_mm(new_values[k])
+        if new_values.get("delta_r") is not None:
+            qres_tbl["delta_r"] = float(new_values["delta_r"])
         if new_values.get("moderator") is not None:
             qres_tbl["moderator_file"] = str(new_values["moderator"])
 
@@ -314,7 +329,7 @@ def update_sans_toml(
     output_path: str | Path,
     new_values: Dict[str, Any],
     *,
-    instrument: str = "ZOOM",
+    instrument: str = "LARMOR",
     replace_mask_files: bool = False,
 ) -> Dict[str, Any]:
     """Load an existing ISIS SANS TOML (or create defaults), apply calibration updates, and save.
@@ -390,7 +405,7 @@ def update_sans_toml(
     qres_tbl = _ensure_nested(updated, "q_resolution")
     for key in ("h1", "w1", "h2", "w2"):
         if new_values.get(key) is not None:
-            qres_tbl[key] = float(new_values[key])
+            qres_tbl[key] = _normalize_aperture_mm(new_values[key])
 
     if isinstance(new_values.get("calibration_metadata"), dict):
         meta_tbl = _ensure_nested(updated, "metadata")

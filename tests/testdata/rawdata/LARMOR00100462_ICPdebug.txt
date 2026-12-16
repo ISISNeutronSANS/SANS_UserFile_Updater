@@ -1,0 +1,119 @@
+2026-09-28T13:08:52  (11888) *** Timing information for refreshCachedValues: real(0.007314) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:08:52  (11888) *** Timing information for CRPTProxy::unloadCRPT: real(0) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:08:52  (11888) *** Timing information for CRPTProxy::loadCRPT: real(0) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:08:52  (11888) *** Timing information for CRPTProxy::updateFrom: real(0.241339) thread(kernel=0.234375, user=0.015625) process(kernel=0.234375, user=0.0625)
+2026-09-28T13:08:52  (11888) *** Timing information for CRPTProxy::createFrom: real(0.244949) thread(kernel=0.234375, user=0.015625) process(kernel=0.234375, user=0.0625)
+2026-09-28T13:08:52  (11888) *** Timing information for END 100461: real(0.899663) thread(kernel=0.25, user=0.078125) process(kernel=0.265625, user=0.125)
+2026-09-28T13:08:55  (16548) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:55  (16548) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:55  (16548) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:55  (16548) Data DAE is not being used - table (re)load skipped
+2026-09-28T13:08:55  (16548) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:55  (16548) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:55  (16548) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:55  (16548) Data DAE is not being used - table (re)load skipped
+2026-09-28T13:08:55  (16548) Number of software periods changed to 1
+2026-09-28T13:08:56  (16548) Hardware period table ignored as using software periods
+2026-09-28T13:08:56  (16548) tcbcalc: TimeRegime=1 ntc=1000 start=5.000000 end=100000.000000
+2026-09-28T13:08:56  (16548) tcbcalc: TimeRegime=2 ntc=49998 start=5.000000 end=100000.000000
+2026-09-28T13:08:56  (16548) tcbcalc: TimeRegime=3 ntc=1000 start=5.000000 end=100000.000000
+2026-09-28T13:08:56  (16548) Wiring table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/wiring_dae3_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:56  (16548) Detector table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/detector_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:56  (16548) Spectra table "C:/Instrument/Settings/config/NDXLARMOR/configurations/tables/spectra_monitors_only.dat" is unchanged - reload skipped
+2026-09-28T13:08:56  (16548) Data DAE is not being used - table (re)load skipped
+2026-09-28T13:09:02  (11888) Number of software periods changed to 1
+2026-09-28T13:09:02  (11888) Hardware period table ignored as using software periods
+2026-09-28T13:09:02  (11888) *** Timing information for refreshCachedValues: real(0.008248) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:09:02  (11888) BEGIN run 100462
+2026-09-28T13:09:02  (11888) Run started in software period 1
+2026-09-28T13:09:03  (11888) *** Timing information for CRPTProxy::updateFrom: real(0.139042) thread(kernel=0.09375, user=0.046875) process(kernel=0.09375, user=0.046875)
+2026-09-28T13:09:03  (11888) Setting up DAE
+2026-09-28T13:09:03  (11888) Highest dae, detector card, crate number used = 0, 0, 0
+2026-09-28T13:09:03  (11888) Number of time regimes = 3
+2026-09-28T13:09:03  (11888) CRPT memory used for histograms = 0 Mb
+2026-09-28T13:09:03  (11888) Number of periods (daq, total) = (1, 1)
+2026-09-28T13:09:03  (11888) Resetting DAE - ignore veto counter values as not yet cleared
+2026-09-28T13:09:03  (11888) Using 0 data into dae cards
+2026-09-28T13:09:03  (11888) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T13:09:03  (11888) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T13:09:03  (11888) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T13:09:03  (11888) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T13:09:03  (11888) TS2 Pulse Veto() is DISABLED (counted 4561) frames
+2026-09-28T13:09:03  (11888) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T13:09:03  (11888) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T13:09:03  (11888) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T13:09:03  (11888) External Veto 1() is ENABLED (vetoed 29) frames
+2026-09-28T13:09:03  (11888) External Veto 2() is DISABLED (counted 4561) frames
+2026-09-28T13:09:03  (11888) External Veto 3() is DISABLED (counted 4561) frames
+2026-09-28T13:09:03  (28544) Starting clear of DAE memory try 0 on 3 cards, thread ID 28544
+2026-09-28T13:09:05  (28544) Clear DAE memory: 1/3 complete
+2026-09-28T13:09:05  (28544) Clear DAE memory: 2/3 complete
+2026-09-28T13:09:05  (28544) Clear DAE memory: 3/3 complete
+2026-09-28T13:09:05  (28544) Finished clear of DAE memory
+2026-09-28T13:09:05  (11888) *** Timing information for Clear histogram memory: real(2.20693) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:09:05  (11888) Programming Time channels
+2026-09-28T13:09:05  (11888) Global Frame sync delay = 0 us
+2026-09-28T13:09:05  (11888) Electronics delay = 0 clock pulses
+2026-09-28T13:09:05  (11888) Setting 1000 time channels from 5.000000 to 100000.000000 us on card 0
+2026-09-28T13:09:05  (11888) Setting FS delay on DC 0 to 0 us
+2026-09-28T13:09:05  (11888) Global Frame sync delay = 0 us
+2026-09-28T13:09:05  (11888) Electronics delay = 0 clock pulses
+2026-09-28T13:09:05  (11888) Global Frame sync delay = 0 us
+2026-09-28T13:09:05  (11888) Electronics delay = 0 clock pulses
+2026-09-28T13:09:05  (11888) Programming POSLUT
+2026-09-28T13:09:05  (11888) Card: 0 DAE2 Highest: 10 DAE1 low: 1 DAE1 high: 10 NPOS: 10
+2026-09-28T13:09:05  (11888) MPOS: 0 to 0
+2026-09-28T13:09:05  (11888) MODN: 4 to 13
+2026-09-28T13:09:05  (11888) Card 0 using 44044 of 4294967296 bytes of available histogram memory
+2026-09-28T13:09:06  (11888) *** Detector Card 1 not used
+2026-09-28T13:09:06  (11888) *** Detector Card 2 not used
+2026-09-28T13:09:07  (11888) Software periods enabled
+2026-09-28T13:09:07  (11888) (setting period card, if present, to 1 hardware period of 15000 frames)
+2026-09-28T13:09:07  (11888) Disabling hardware periods
+2026-09-28T13:09:07  (11888) *** Timing information for refreshCachedValues: real(0.014328) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:09:07  (11888) Setting vetos
+2026-09-28T13:09:07  (11888) Enabling FIFO veto
+2026-09-28T13:09:07  (11888) Disabling SMP veto
+2026-09-28T13:09:07  (11888) Enabling EXTERNAL veto 0
+2026-09-28T13:09:07  (11888) Enabling EXTERNAL veto 1
+2026-09-28T13:09:07  (11888) Disabling EXTERNAL veto 2
+2026-09-28T13:09:07  (11888) Disabling EXTERNAL veto 3
+2026-09-28T13:09:07  (11888) Disabling Fermi Chopper veto 0
+2026-09-28T13:09:07  (11888) Disabling TS2 Pulse veto
+2026-09-28T13:09:07  (11888) Disabling ISIS 50Hz veto
+2026-09-28T13:09:07  (11888) Clearing frames, vetos and PPP counters
+2026-09-28T13:09:07  (11888) Current dashboard monitor spectrum = 1
+2026-09-28T13:09:07  (11888) Disabling PC delayed start
+2026-09-28T13:09:07  (11888) Previous DAE time drift (icp - dae) = 21.611300 ms
+2026-09-28T13:09:07  (11888) Time sync delay = 0.244580 ms
+2026-09-28T13:09:07  (11888) DAE time drift (icp - dae) = 0.511700 ms
+2026-09-28T13:09:07  (11888) *** Timing information for Time to compute and set new DAE time values: real(0.00097) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:09:07  (11888) Setting new DAE time to 2026-09-28T12:09:07.711
+2026-09-28T13:09:07  (11888) *** Timing information for refreshCachedValues: real(0.006408) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:09:07  (11888) *** Timing information for BEGIN: real(4.81182) thread(kernel=0.125, user=0.09375) process(kernel=0.359375, user=0.15625)
+2026-09-28T13:16:43  (16548) ENDing run 100462
+2026-09-28T13:16:43  (16548) *** Timing information for lockCRPT(): real(0.000981) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:16:43  (16548) FIFO Veto() is ENABLED (vetoed 0) frames
+2026-09-28T13:16:43  (16548) SMP (chopper) Veto() is DISABLED (counted 0) frames
+2026-09-28T13:16:43  (16548) Internal Veto() is DISABLED (counted 0) frames
+2026-09-28T13:16:43  (16548) Fermi Chopper0 Veto() is DISABLED (counted 0) frames
+2026-09-28T13:16:43  (16548) TS2 Pulse Veto() is DISABLED (counted 4557) frames
+2026-09-28T13:16:43  (16548) ISIS 50 Hz Veto() is DISABLED (counted 0) frames
+2026-09-28T13:16:43  (16548) MS Mode Veto() is DISABLED (counted 0) frames
+2026-09-28T13:16:43  (16548) External Veto 0() is ENABLED (vetoed 0) frames
+2026-09-28T13:16:43  (16548) External Veto 1() is ENABLED (vetoed 30) frames
+2026-09-28T13:16:43  (16548) External Veto 2() is DISABLED (counted 4557) frames
+2026-09-28T13:16:43  (16548) External Veto 3() is DISABLED (counted 4557) frames
+2026-09-28T13:16:43  (16548) Disabling PC delayed start
+2026-09-28T13:16:43  (16548) Run stopped in period 1 (DAQ 1), sequence 0
+2026-09-28T13:16:43  (16548) Good/Total uAH = 5.024885 / 5.058213
+2026-09-28T13:16:43  (16548) Good/Total frames = 4527 / 4557
+2026-09-28T13:16:43  (16548) *** Timing information for stopDataCollection(): real(0.019573) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:16:43  (16548) *** Timing information for endRunMain(stopDataCollection()): real(0.026346) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:16:43  (16548) *** Timing information for CRPTProxy::updateFrom: real(0.072765) thread(kernel=0, user=0.0625) process(kernel=0, user=0.0625)
+2026-09-28T13:16:43  (16548) 1 DAQ periods of size 11011 words
+2026-09-28T13:16:43  (16548) *** Timing information for CRPTProxy::zeroHistRawData: real(0.001) thread(kernel=0, user=0) process(kernel=0, user=0)
+2026-09-28T13:16:43  (16548) *** Timing information for UPDATE: real(0.015539) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T13:16:43  (16548) Average DAE transfer rate = 2834 KByte / s
+2026-09-28T13:16:43  (16548) *** Timing information for updateCRPTWithDAE: real(0.01754) thread(kernel=0, user=0) process(kernel=0.015625, user=0)
+2026-09-28T13:16:44  (16548) *** Timing information for refreshCachedValues: real(0.006001) thread(kernel=0, user=0) process(kernel=0, user=0)

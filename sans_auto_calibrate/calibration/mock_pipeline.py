@@ -84,6 +84,7 @@ def run_mock_calibration(
             prefix=prefix,
             upper_threshold=params.mask_upper_threshold,
             lower_threshold=params.mask_lower_threshold,
+            normalize_by_proton_charge=params.mask_normalize_proton_charge,
             seed=seed,
             log=log,
         )
@@ -98,6 +99,9 @@ def run_mock_calibration(
             "total_spectra": mask_res.total_spectra,
             "upper_threshold": mask_res.upper_threshold,
             "lower_threshold": mask_res.lower_threshold,
+            "proton_charge_normalized": mask_res.proton_charge_normalized,
+            "qc_proton_charge": mask_res.qc_proton_charge,
+            "flood_proton_charge": mask_res.flood_proton_charge,
             "diagnostic_files": mask_res.diagnostic_files,
         }
         artifacts["mask"] = mask_info
